@@ -1,0 +1,10 @@
+{
+  "baselineFiles": 126,
+  "unchangedFiles": 125,
+  "changedFiles": [
+    "Assets/Scenes/SampleScene.unity"
+  ],
+  "allowedChange": "Assets/Scenes/SampleScene.unity",
+  "originalMetaFilesPreserved": true,
+  "modelAndAnimationAssetsPreserved": true
+}

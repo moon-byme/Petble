@@ -1,0 +1,12 @@
+{
+  "root": "ShibiCommunication",
+  "prefab": "Assets/UI/Shibi/ThoughtBubble.prefab",
+  "head": "head_jnt.40",
+  "canvas": "ScreenSpaceOverlay",
+  "referenceResolution": "1920x1080",
+  "initialNeed": "Play",
+  "existingTransformsPreserved": 229,
+  "cameraPosition": "(-256.743164, -85.12135, -148.123474)",
+  "headViewport": "(0.481007, 0.473602742, 63.01349)",
+  "noInputInterception": true
+}

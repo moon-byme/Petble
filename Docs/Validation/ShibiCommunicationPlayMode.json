@@ -1,0 +1,270 @@
+{
+  "passed": 52,
+  "firstFrame": 775,
+  "lastFrame": 1301,
+  "checks": [
+    {
+      "name": "Real Player frames advance",
+      "passed": true,
+      "detail": {
+        "first": 775,
+        "last": 805
+      }
+    },
+    {
+      "name": "Automatic single Play request in Idle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No simultaneous or unsupported needs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Decorative UI does not intercept input",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Clear fades and releases owned tail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Show configured image",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Replace sprite",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject null replacement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Hide replacement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pause freezes presentation lifetime",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Finite duration expires",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Request after clear",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pause releases owned tail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Resume restores reinforcement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Request with existing tail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Does not cancel external tail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject busy without queue: Base Layer.RestSide.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Direct bubble on animated head: Base Layer.RestSide.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Screen bounds: Base Layer.RestSide.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Body state not interrupted: Base Layer.RestSide.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject busy without queue: Base Layer.RestBelly.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Direct bubble on animated head: Base Layer.RestBelly.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Screen bounds: Base Layer.RestBelly.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Body state not interrupted: Base Layer.RestBelly.Rest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject busy without queue: Base Layer.Roll.Roll",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Direct bubble on animated head: Base Layer.Roll.Roll",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Screen bounds: Base Layer.Roll.Roll",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Body state not interrupted: Base Layer.Roll.Roll",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject busy without queue: Base Layer.GivePaw.Hold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Direct bubble on animated head: Base Layer.GivePaw.Hold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Screen bounds: Base Layer.GivePaw.Hold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Body state not interrupted: Base Layer.GivePaw.Hold",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject busy without queue: Base Layer.LookAround",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Direct bubble on animated head: Base Layer.LookAround",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Screen bounds: Base Layer.LookAround",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Body state not interrupted: Base Layer.LookAround",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Busy requests were not queued",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Active Play before external body action",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reinforcement yields to body action",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Clamp edge (0.01, 0.01)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Clamp edge (0.99, 0.01)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Clamp edge (0.01, 0.99)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Clamp edge (0.99, 0.99)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Behind camera suppresses UI",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Missing anchor safe",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Missing camera safe",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Restore request",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Disable bubble clears active need",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Missing pictogram rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Recover configured references",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Disable needs cleans up",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Re-enable restores one startup request",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

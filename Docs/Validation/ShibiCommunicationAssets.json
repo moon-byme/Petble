@@ -1,0 +1,12 @@
+{
+  "existingTransforms": 229,
+  "changedTransforms": [],
+  "validReferences": true,
+  "missingScripts": false,
+  "canvas": "ScreenSpaceOverlay",
+  "referenceResolution": "(1920.00, 1080.00)",
+  "sceneSaved": true,
+  "originalController": "Assets/Animations/Shibi/Shibi.controller",
+  "rootMotion": false,
+  "prefab": "Assets/UI/Shibi/ThoughtBubble.prefab"
+}

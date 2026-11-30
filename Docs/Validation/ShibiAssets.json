@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "checks": "curve paths, subframe extraction, loops, rig type, events, controller, tail mask",
+  "clips": [
+    {
+      "clip": "Idle",
+      "curves": 1260,
+      "frames": 34,
+      "length": 1.41666794,
+      "loop": true,
+      "sourceErrorOutsideClosure": 3.540516e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "RestSideEnter",
+      "curves": 1260,
+      "frames": 35,
+      "length": 1.45833337,
+      "loop": false,
+      "sourceErrorOutsideClosure": 1.90734863e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "RestSide",
+      "curves": 1260,
+      "frames": 26,
+      "length": 1.08333349,
+      "loop": true,
+      "sourceErrorOutsideClosure": 1.90734863e-06,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "RestSideExit",
+      "curves": 1260,
+      "frames": 43,
+      "length": 1.79166651,
+      "loop": false,
+      "sourceErrorOutsideClosure": 2.47955322e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "RestBellyEnter",
+      "curves": 1260,
+      "frames": 13,
+      "length": 0.541667,
+      "loop": false,
+      "sourceErrorOutsideClosure": 1.8119812e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "RestBelly",
+      "curves": 1260,
+      "frames": 36,
+      "length": 1.5,
+      "loop": true,
+      "sourceErrorOutsideClosure": 1.90734863e-06,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "RestBellyExit",
+      "curves": 1260,
+      "frames": 26,
+      "length": 1.083334,
+      "loop": false,
+      "sourceErrorOutsideClosure": 3.46899033e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "Roll",
+      "curves": 1260,
+      "frames": 44,
+      "length": 1.833333,
+      "loop": false,
+      "sourceErrorOutsideClosure": 5.054474e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "GivePawEnter",
+      "curves": 1260,
+      "frames": 11,
+      "length": 0.458332062,
+      "loop": false,
+      "sourceErrorOutsideClosure": 3.14712524e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "GivePawHold",
+      "curves": 1260,
+      "frames": 74,
+      "length": 3.083334,
+      "loop": false,
+      "sourceErrorOutsideClosure": 1.04904175e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "GivePawExit",
+      "curves": 1260,
+      "frames": 21,
+      "length": 0.875,
+      "loop": false,
+      "sourceErrorOutsideClosure": 2.35140324e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "LookAround",
+      "curves": 1260,
+      "frames": 177,
+      "length": 7.375002,
+      "loop": false,
+      "sourceErrorOutsideClosure": 7.70092e-05,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    },
+    {
+      "clip": "TailWag",
+      "curves": 70,
+      "frames": 34,
+      "length": 1.41666794,
+      "loop": true,
+      "sourceErrorOutsideClosure": 5.57303429e-06,
+      "seamLocalPositionError": 0.0,
+      "seamLocalAngleError": 0.0
+    }
+  ],
+  "parameters": [
+    {
+      "name": "RestMode",
+      "type": "Int"
+    },
+    {
+      "name": "Roll",
+      "type": "Trigger"
+    },
+    {
+      "name": "GivePaw",
+      "type": "Trigger"
+    },
+    {
+      "name": "LookAround",
+      "type": "Trigger"
+    },
+    {
+      "name": "TailWag",
+      "type": "Bool"
+    }
+  ]
+}

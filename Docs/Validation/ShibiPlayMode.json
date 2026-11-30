@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "realPlayerFramesAdvancing",
+      "passed": true,
+      "start": 1898,
+      "end": 1903
+    },
+    {
+      "name": "defaultIdleRepeated",
+      "passed": true
+    },
+    {
+      "name": "sideRestEnterLoopWake",
+      "passed": true
+    },
+    {
+      "name": "bellyRestEnterLoopWake",
+      "passed": true
+    },
+    {
+      "name": "Roll",
+      "passed": true,
+      "visited": [
+        "Idle",
+        "Roll.Enter",
+        "Roll.Exit",
+        "Roll.Roll"
+      ]
+    },
+    {
+      "name": "GivePaw",
+      "passed": true,
+      "visited": [
+        "GivePaw.Enter",
+        "GivePaw.Exit",
+        "GivePaw.Hold",
+        "Idle"
+      ]
+    },
+    {
+      "name": "LookAround",
+      "passed": true,
+      "visited": [
+        "Idle",
+        "LookAround"
+      ]
+    },
+    {
+      "name": "repeatedTriggerIsOneRequest",
+      "passed": true
+    },
+    {
+      "name": "tailIsolationRepeatAndStop",
+      "passed": true,
+      "tailAngle": 21.9014244,
+      "otherAngle": 0.0,
+      "otherPosition": 0.0
+    },
+    {
+      "name": "animatorPauseResume",
+      "passed": true
+    },
+    {
+      "name": "disableEnableAndRootPreservation",
+      "passed": true
+    }
+  ],
+  "manualAnimatorSteps": 2838,
+  "realFrames": 123,
+  "pawTravelInModelMeters": 0.4184744,
+  "lookHeadRotationDegrees": 13.3097486,
+  "shibiRootPosition": "(-259.10, -121.10, -217.50)",
+  "shibiRootScale": "(25.00, 25.00, 25.00)",
+  "sourceSha256": "c1217ae166550540b30641424d1f834b4461e5d1c1e0ed27407c65a92183b3eb"
+}

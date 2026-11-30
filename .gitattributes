@@ -175,3 +175,6 @@ LightingData.asset     binary
 *.GLB                   lfs
 *.gltf                  unity-json
 *.bin                   lfs
+
+# Dense skeletal animation curves use Git LFS
+Assets/Animations/Shibi/Clips/*.anim lfs

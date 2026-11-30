@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4748361991329772099, guid: d9c5a90a2a74db64db5c04ddfe20bc3c, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 221aa997cb4959745803e5a9ade7926a, type: 2}
     - target: {fileID: -3910990755373119420, guid: d9c5a90a2a74db64db5c04ddfe20bc3c, type: 3}
       propertyPath: m_LocalScale.x
       value: 25

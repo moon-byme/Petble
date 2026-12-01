@@ -1,0 +1,156 @@
+{
+  "passed": 28,
+  "continuityRetries": 0,
+  "firstFrame": 1628,
+  "lastFrame": 2256,
+  "checks": [
+    {
+      "name": "Player frames advance",
+      "passed": true,
+      "detail": {
+        "first": 1628,
+        "last": 1636
+      }
+    },
+    {
+      "name": "Request starts Play and circular target",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No response does not complete or time out",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pointer already over target cannot auto-select",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dwell shows partial progress",
+      "passed": true,
+      "detail": {
+        "Progress": 0.245352313
+      }
+    },
+    {
+      "name": "Leaving resets partial selection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Exit records technical dwell duration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Invalid input resets progress",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reacquisition requires a valid exit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Stale input is not interpreted as movement failure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pause prevents selection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Resume requires leave and re-enter",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Dwell completes once and hides request",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Existing GivePaw action is used",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Pause freezes the owned animation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reaction returns naturally to Idle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Holding pointer after completion cannot duplicate selection",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Selection duration and simulation are explicit",
+      "passed": true,
+      "detail": {
+        "selectionSeconds": 1.01149738,
+        "source": "synthetic-pointer"
+      }
+    },
+    {
+      "name": "Restart creates independent attempt and rearms safely",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Cancellation is idempotent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preparation supports pause",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Unavailable target cannot be selected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Input substitution preserves activity rules",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Cancel lets an entered body action finish without a queued repeat",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Missing required animator fails safely",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Disable cancels and restores animator speed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Re-enable and explicit restart recover",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "No clinical data or tracked motor source was produced",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

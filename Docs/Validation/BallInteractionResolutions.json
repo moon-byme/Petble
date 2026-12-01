@@ -1,0 +1,40 @@
+{
+  "resolutions": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "targetFits": true,
+      "bubbleFits": true,
+      "center": "(1174.46338, 264.535828)",
+      "radius": 135.0,
+      "visible": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "targetFits": true,
+      "bubbleFits": true,
+      "center": "(782.9756, 176.357224)",
+      "radius": 90.0,
+      "visible": true
+    },
+    {
+      "width": 800,
+      "height": 600,
+      "targetFits": true,
+      "bubbleFits": true,
+      "center": "(519.1462, 146.96434)",
+      "radius": 64.9519043,
+      "visible": true
+    },
+    {
+      "width": 720,
+      "height": 1280,
+      "targetFits": true,
+      "bubbleFits": true,
+      "center": "(614.1788, 313.523926)",
+      "radius": 90.0,
+      "visible": true
+    }
+  ]
+}

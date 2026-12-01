@@ -1,0 +1,33 @@
+using UnityEngine;
+namespace Petble.Interaction
+{
+    [DisallowMultipleComponent]
+    public sealed class BallInteractionTarget : MonoBehaviour
+    {
+        [SerializeField] private Transform visual;
+        [SerializeField] private Renderer visualRenderer;
+        [SerializeField, Min(.1f)] private float visualDiameter=7;
+        [SerializeField, Min(16)] private float interactionRadius=92;
+        [SerializeField, Min(16)] private float minimumRadiusPixels=44;
+        public float VisualDiameter => visualDiameter;
+        public Transform Visual => visual;
+        public void Configure(Transform mesh, Renderer renderer) { visual=mesh; visualRenderer=renderer; ApplySize(); }
+        public void SetVisualDiameter(float diameter) { visualDiameter=Mathf.Max(.1f,diameter);ApplySize(); }
+        private void OnValidate() => ApplySize();
+        private void Awake() => ApplySize();
+        private void ApplySize() { if(visual!=null)visual.localScale=Vector3.one*visualDiameter; }
+        public bool Project(Camera camera,float canvasScale,out Vector2 center,out float radius)
+        {
+            center=Vector2.zero;radius=0;
+            if(!isActiveAndEnabled || camera==null || visual==null || visualRenderer==null || !visualRenderer.enabled)return false;
+            Vector3 point=camera.WorldToScreenPoint(visual.position);
+            if(point.z<=camera.nearClipPlane)return false;
+            center=point;
+            radius=Mathf.Max(minimumRadiusPixels,interactionRadius*canvasScale);
+            Rect safe=Screen.safeArea;
+            // A complete interaction circle is required. A clipped target must not become an invisible hit zone.
+            return center.x-radius>=safe.xMin && center.x+radius<=safe.xMax &&
+                center.y-radius>=safe.yMin && center.y+radius<=safe.yMax && camera.pixelRect.Contains(center);
+        }
+    }
+}

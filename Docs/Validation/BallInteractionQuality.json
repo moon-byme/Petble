@@ -1,0 +1,14 @@
+{
+  "renderWidth": 720,
+  "renderHeight": 1280,
+  "windowRect": "(x:441.60, y:79.20, width:760.40, height:609.20)",
+  "previewScale": "(0.74, 0.74)",
+  "lowResolutionForAspectRatios": true,
+  "renderScale": 1.0,
+  "msaa": 1,
+  "postProcessAA": "None",
+  "dynamicResolution": false,
+  "textureMipmapLimit": 0,
+  "conclusion": "Preview zoom and render pixel coverage must be distinguished from source texture detail. MSAA reduces edge aliasing; it cannot restore texture detail.",
+  "unchangedOriginalAssets": true
+}

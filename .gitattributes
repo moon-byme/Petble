@@ -178,3 +178,6 @@ LightingData.asset     binary
 
 # Dense skeletal animation curves use Git LFS
 Assets/Animations/Shibi/Clips/*.anim lfs
+
+# Generated reusable ball mesh
+Assets/Interaction/Art/BallMesh.asset lfs

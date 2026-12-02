@@ -1,0 +1,66 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "projected": true,
+    "center": {
+      "x": 959.987549,
+      "y": 291.5922
+    },
+    "radii": {
+      "x": 232.8313,
+      "y": 62.6851654
+    },
+    "safe": true,
+    "menuClear": true,
+    "bodyIdle": true
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "projected": true,
+    "center": {
+      "x": 639.9917,
+      "y": 194.394791
+    },
+    "radii": {
+      "x": 155.220856,
+      "y": 41.7901
+    },
+    "safe": true,
+    "menuClear": true,
+    "bodyIdle": true
+  },
+  {
+    "width": 800,
+    "height": 600,
+    "projected": true,
+    "center": {
+      "x": 399.993317,
+      "y": 161.995667
+    },
+    "radii": {
+      "x": 129.350861,
+      "y": 34.82509
+    },
+    "safe": true,
+    "menuClear": true,
+    "bodyIdle": true
+  },
+  {
+    "width": 720,
+    "height": 1280,
+    "projected": true,
+    "center": {
+      "x": 359.985443,
+      "y": 345.590759
+    },
+    "radii": {
+      "x": 275.948242,
+      "y": 74.29352
+    },
+    "safe": true,
+    "menuClear": true,
+    "bodyIdle": true
+  }
+]

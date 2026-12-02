@@ -5,16 +5,16 @@ Implementação em `feature/rest-activity-and-progression`, baseada em `6eb37c51
 ## Teste manual
 
 1. Abra Assets/Scenes/SampleScene.unity e entre em Play Mode. Cada entrada inicia uma sessão técnica com 0/25 patinhas e nível 0.
-2. Aguarde o balão com cama e Zzz. O alvo é o halo dourado no tapete; a cama do fundo e o balão não são alvos.
+2. Aguarde o balão com almofada e lua crescente. O alvo é o halo dourado no tapete; a cama do fundo e o balão não são alvos.
 3. Mova o mouse para fora do halo e depois permaneça dentro dele por 1 segundo, sem clicar. O valor é configurável e foi escolhido exclusivamente para testes técnicos.
 4. Sair, perder a validade da entrada ou pausar reinicia a permanência. Após isso, é necessário sair e entrar novamente.
-5. A seleção esconde balão e halo. Shibi entra em RestBelly pelas transições existentes e permanece deitado no tapete, com pequenos Zzz.
+5. A seleção esconde balão e halo. Shibi entra em RestSide pelas transições existentes e permanece deitado no tapete, com pequenos Zzz.
 6. Quatro patinhas flutuam separadamente e viajam à barra na primeira conclusão. Contagem e preenchimento avançam conforme chegam.
 7. Após pelo menos sete segundos livres, R ou o menu de contexto Rest/Request or repeat permite solicitar outra tentativa. A repetição concluída concede uma patinha. Não há sequência automática de missões.
 
 Controles técnicos, com Game View em foco: Espaço pausa/retoma; Esc cancela e solicita a saída natural do repouso; R solicita ou repete quando permitido. Os métodos públicos equivalentes permitem controles acessíveis futuros. O menu de coração, pata e música é visual nesta versão e não executa atividades nem concede recompensas.
 
-RestBelly é repouso com a cabeça erguida. Zzz é uma convenção visual de descanso; o clipe não representa sono comprovado. A raiz do cachorro não é deslocada.
+RestSide é repouso lateral com a cabeça baixa. Zzz é uma convenção visual de descanso; não se presume sono clínico. A raiz do cachorro não é deslocada.
 
 ## Componentes e configuração
 
@@ -26,14 +26,14 @@ RestBelly é repouso com a cabeça erguida. Zzz é uma convenção visual de des
 | IDwellTarget / RestInteractionTarget | Projeção elíptica no tapete, raios configuráveis e verificação de limites da tela |
 | DwellSelector | Permanência, validade, rearme e trava contra seleção duplicada |
 | PetNeedsController / ThoughtBubbleController | Uma solicitação por vez, pictograma Rest e acompanhamento suave da cabeça |
-| RestPoseController | RestMode=2; transições naturais de entrada e saída; nenhum trigger corporal pendente |
+| RestPoseController | RestMode=1; transições naturais de entrada e saída; nenhum trigger corporal pendente |
 | RestActivityController | Preparação, seleção, repouso, intervalo, pausa, cancelamento e solicitação futura de levantar |
 | ActivityCatalog | Identificadores, obrigatoriedade e disponibilidade das atividades |
 | ProgressionModel / ProgressionController | Regras de saldo, recibos únicos, nível e evento futuro de acessório |
 | RestInterfaceView | Barra, cursor, menu visual, Zzz e fila de patinhas; não concede saldo |
 | InteractionEventLog | Eventos técnicos em memória e exportação manual |
 
-Selecione RestActivity no Hierarchy para configurar Dwell Seconds (1), Request Delay (1,5), Free Interval Seconds (mínimo 7), Rest Mode (2) e controles técnicos. RestRugTarget configura a área de interação; WarmRugHalo contém a superfície visual. RestInterface contém a apresentação e referências da UI. Os tempos de flutuação, voo e escalonamento das patinhas são configuráveis no RestInterfaceView.
+Selecione RestActivity no Hierarchy para configurar Dwell Seconds (1), Request Delay (1,5), Free Interval Seconds (mínimo 7), Rest Mode (1) e controles técnicos. RestRugTarget configura a área de interação; WarmRugHalo contém a superfície visual. RestInterface contém a apresentação e referências da UI. Os tempos de flutuação, voo e escalonamento das patinhas são configuráveis no RestInterfaceView.
 
 O halo utiliza somente uma nova superfície transparente e material próprio; não acrescenta luzes nem altera materiais do quarto. A arte é procedural. O texto usa os recursos oficiais TextMesh Pro do uGUI já instalado.
 
@@ -76,3 +76,5 @@ Ball, BallInteraction e BallDwellIndicator estão desativados; Request Play On E
 A cena já está configurada. Build interrompe se encontrar a raiz existente; não o execute novamente sobre a cena pronta. Verificações devem partir de um Play Mode novo e compilação concluída.
 
 Evidências, capturas, limitações e revisões visuais: [RestActivityValidation.md](RestActivityValidation.md).
+
+Correção atual do pictograma e repouso lateral, com capturas para aprovação e limitação em retrato: [RestAppearanceCorrection.md](RestAppearanceCorrection.md).

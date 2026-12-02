@@ -119,8 +119,8 @@ Critérios mínimos de aceitação do primeiro incremento: alvo acessível, prog
 
 ## Approved rest and progression implementation direction (2026-12-01)
 - Rest on the existing rug replaces the automatic ball request for now. Preserve ball files and disable its scene objects; do not develop a new ball.
-- Use an existing rest animation and its natural enter/exit transitions; never move Shibi, the rug, the bed or the camera to implement this activity.
-- The thought cloud shows a bed and Zzz; selection occurs on a warm soft golden rug halo with configurable dwell and a reusable paw cursor.
+- Use the existing RestSide sequence (RestMode=1) and its natural enter/exit transitions; never move Shibi, the rug, the bed or the camera to implement this activity.
+- The thought cloud shows a small cushion and crescent moon; selection occurs on a warm soft golden rug halo with configurable dwell and a reusable paw cursor.
 - Affection, GivePaw and Music menu entries are visual/technical placeholders only. They cannot complete activities or grant rewards yet.
 - Approved recreational rewards: first completion of each implemented activity +4 paws; each repeat +1. Each completion has a unique receipt. No penalties or duplicated rewards.
 - The initial HUD shows 0/25 paws and level 0. Level 1 requires all five mandatory activities implemented and completed at least once plus 25 paws. Repeated rest alone must never unlock it.

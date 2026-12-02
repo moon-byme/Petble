@@ -155,11 +155,63 @@ public static class BuildRestActivity
     }
     static void Save(string name,int w,int h,Func<Vector2,Color> pixel)
     {
+        bool preserveRestImporter=name=="Rest"&&File.Exists(Art+"/"+name+".png.meta");
         var tex=new Texture2D(w,h,TextureFormat.RGBA32,false);var colors=new Color[w*h];
         for(int y=0;y<h;y++)for(int x=0;x<w;x++)colors[y*w+x]=pixel(new Vector2((x+.5f)/w*2-1,(y+.5f)/h*2-1));
         tex.SetPixels(colors);tex.Apply();string path=Art+"/"+name+".png";File.WriteAllBytes(path,tex.EncodeToPNG());UnityEngine.Object.DestroyImmediate(tex);
-        AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);var importer=(TextureImporter)AssetImporter.GetAtPath(path);
+        AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);if(preserveRestImporter)return;var importer=(TextureImporter)AssetImporter.GetAtPath(path);
         importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;importer.mipmapEnabled=false;importer.alphaIsTransparency=true;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.maxTextureSize=1024;importer.SaveAndReimport();
+    }
+    public static string UpdateRestIllustration()
+    {
+        string path=Art+"/Rest.png";byte[] meta=File.ReadAllBytes(path+".meta");
+        var before=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        AssetDatabase.TryGetGUIDAndLocalFileIdentifier(before,out string guid,out long localId);
+        GenerateRestArt();
+        var after=AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        AssetDatabase.TryGetGUIDAndLocalFileIdentifier(after,out string nextGuid,out long nextId);
+        if(guid!=nextGuid||localId!=nextId||!meta.SequenceEqual(File.ReadAllBytes(path+".meta")))throw new Exception("Rest sprite identity or importer changed.");
+        return JsonConvert.SerializeObject(new{guid,localId,identityPreserved=true});
+    }
+    static Color Over(Color top,Color bottom)
+    {
+        float alpha=top.a+bottom.a*(1-top.a);if(alpha<.0001f)return Color.clear;
+        return new Color((top.r*top.a+bottom.r*bottom.a*(1-top.a))/alpha,(top.g*top.a+bottom.g*bottom.a*(1-top.a))/alpha,(top.b*top.a+bottom.b*bottom.a*(1-top.a))/alpha,alpha);
+    }
+    static Color SoftInk(float distance,Color fill,Color outline,float width)
+    {
+        float alpha=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.004f,.004f,distance));
+        Color color=Color.Lerp(outline,fill,Mathf.SmoothStep(0,1,Mathf.InverseLerp(-width,-width-.012f,distance)));
+        color.a=alpha;return color;
+    }
+    static void GenerateRestArt()
+    {
+        Save("Rest",512,512,p=>{
+            Vector2 q=p-new Vector2(-.07f,-.25f);
+            float angle=.10f; q=new Vector2(q.x*Mathf.Cos(angle)-q.y*Mathf.Sin(angle),q.x*Mathf.Sin(angle)+q.y*Mathf.Cos(angle));
+            float pillow=Box(q,Vector2.zero,new Vector2(.72f,.34f),.20f)-.018f*Mathf.Cos(q.x*4);
+            float shadow=Box(q+new Vector2(0,.04f),Vector2.zero,new Vector2(.73f,.34f),.21f);
+            Color c=new Color(.49f,.45f,.56f,Mathf.Exp(-Mathf.Max(0,shadow)*45)*.10f);
+            float light=Mathf.Clamp01(.55f+q.y*.75f-q.x*.12f);
+            Color fabric=Color.Lerp(new Color(.68f,.75f,.88f),new Color(.88f,.90f,.98f),light);
+            Color body=SoftInk(pillow,fabric,new Color(.53f,.47f,.54f),.019f);
+            float seam=Mathf.Abs(Box(q,Vector2.zero,new Vector2(.635f,.265f),.155f));
+            if(seam<.008f&&pillow<-.045f)body=Color.Lerp(body,new Color(.60f,.65f,.78f,body.a),.35f);
+            float highlight=Ellipse(q,new Vector2(-.20f,.10f),new Vector2(.37f,.10f));
+            if(highlight<0&&pillow<-.07f)body=Color.Lerp(body,new Color(.96f,.96f,1,body.a),.18f*(1-Mathf.Clamp01(-highlight)));
+            c=Over(body,c);
+            float outer=(p-new Vector2(.34f,.40f)).magnitude-.30f;
+            float cut=.272f-(p-new Vector2(.455f,.49f)).magnitude;
+            float crescent=Mathf.Max(outer,cut);
+            Color moon=SoftInk(crescent,new Color(1,.89f,.62f),new Color(.67f,.56f,.39f),.014f);
+            c=Over(moon,c);
+            foreach(var star in new[]{new Vector2(-.37f,.37f),new Vector2(-.12f,.62f)})
+            {
+                Vector2 d=p-star;float diamond=Mathf.Abs(d.x)*.85f+Mathf.Abs(d.y)*.60f-.028f;
+                c=Over(SoftInk(diamond,new Color(1,.90f,.67f),new Color(.78f,.67f,.51f),.005f),c);
+            }
+            return c;
+        });
     }
     static void GenerateArt()
     {
@@ -180,18 +232,7 @@ public static class BuildRestActivity
             d=Mathf.Min(d,Box(p,new Vector2(-.16f,.05f),new Vector2(.055f,.5f),.03f));
             d=Mathf.Min(d,Box(p,new Vector2(.53f,.15f),new Vector2(.055f,.5f),.03f));
             d=Mathf.Min(d,Box(p,new Vector2(.18f,.58f),new Vector2(.39f,.09f),.04f));return Ink(d,new Color(.59f,.65f,.88f),.025f);});
-        Save("Rest",512,512,p=>{
-            Color c=Color.clear;float d=Box(p,new Vector2(0,-.22f),new Vector2(.75f,.25f),.13f);if(d<.01f)c=Ink(d,new Color(.48f,.65f,.97f),.035f);
-            d=Box(p,new Vector2(0,-.5f),new Vector2(.78f,.065f),.045f);if(d<.01f)c=Ink(d,new Color(.91f,.61f,.31f),.03f);
-            d=Box(p,new Vector2(-.72f,-.2f),new Vector2(.06f,.45f),.05f);if(d<.01f)c=Ink(d,new Color(.91f,.61f,.31f),.025f);
-            d=Box(p,new Vector2(-.44f,-.12f),new Vector2(.19f,.15f),.07f);if(d<.01f)c=Ink(d,new Color(.76f,.86f,1),.02f);
-            // Three clear Z glyphs, drawn without requiring a font in the pictogram.
-            for(int i=0;i<3;i++){
-                float s=.16f+i*.025f;Vector2 q=(p-new Vector2(-.25f+i*.38f,.32f+i*.13f))/s;
-                float z=Mathf.Min(Box(q,new Vector2(0,.6f),new Vector2(.65f,.14f),.08f),Box(q,new Vector2(0,-.6f),new Vector2(.65f,.14f),.08f));
-                z=Mathf.Min(z,Mathf.Max(Mathf.Abs(q.x-q.y)*.71f-.15f,Mathf.Abs(q.y)-.6f));
-                if(z<0)c=new Color(.43f,.28f,.69f,1);
-            }return c;});
+        GenerateRestArt();
         Save("Glow",256,256,p=>new Color(1,.81f,.41f,Mathf.Exp(-p.sqrMagnitude*4)*.44f));
         Save("RingTrack",256,256,p=>new Color(1,.98f,.88f,Mathf.Exp(-Mathf.Pow((p.magnitude-.81f)/.055f,2))*.85f));
         Save("Ring",256,256,p=>new Color(1,.75f,.17f,Mathf.Exp(-Mathf.Pow((p.magnitude-.81f)/.055f,2))));

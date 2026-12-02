@@ -4,7 +4,7 @@ namespace Petble.Activities
     public sealed class RestPoseController : MonoBehaviour
     {
         [SerializeField] private Animator animator;
-        [SerializeField,Range(1,2)] private int restMode=2;
+        [SerializeField,Range(1,2)] private int restMode=1;
         private bool paused,ownsRest;
         private float previousSpeed=1;
         public Animator Animator => animator;

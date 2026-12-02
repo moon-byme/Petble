@@ -8,9 +8,9 @@ Estado: pronto para revisão técnica no Editor, com as limitações abaixo. Nã
 
 | Critério | Evidência e resultado |
 |---|---|
-| Solicitação de descanso substitui Play | Pictograma cama/Zzz; bola e fluxo anterior conservados, inativos |
+| Solicitação de descanso substitui Play | Pictograma almofada/lua; bola e fluxo anterior conservados, inativos |
 | Permanência sem clique | Progresso, saída, cancelamento, falta de resposta, perda de validade, dado antigo e rearme aprovados |
-| Repouso existente | RestMode=2, entrada → RestBelly → permanência; cancelamento usa a saída existente até Idle |
+| Repouso existente | RestMode=1, entrada → RestSide → permanência; cancelamento usa a saída existente até Idle |
 | Recompensas | Primeira conclusão +4, repetição +1; quatro chegadas individuais; recibo duplicado recusado |
 | Intervalo | Pelo menos 7 s; pausa congela o intervalo; cancelamento não permite antecipar nova recompensa |
 | Menu visual | Não executa atividades nem concede saldo |
@@ -31,6 +31,8 @@ Os testes de sessão confirmam saldo 5 conservado ao reabilitar progressão e hi
 Pedido, alvo, barra, menu e balão foram conferidos em 1920×1080, 1280×720, 800×600 e 720×1280. O menu não sobrepôs a cabeça. Repouso e Zzz foram conferidos em 1280×720 e 720×1280.
 
 [Relatório de resoluções](Validation/RestActivityResolutions.json) e [repouso nas duas orientações](Validation/RestActivityRestResolutions.json).
+
+Capturas históricas das revisões iniciais, anteriores à substituição do pictograma:
 
 Primeira revisão temática: transparência corrigida, contornos marrons, cores pastéis e halo oval no tapete. A patinha do menu tinha pouco contraste. [Captura](Images/RestActivity/Review1.png).
 
@@ -66,3 +68,5 @@ Os recursos de imagem e fonte são versionados com LFS; caches, backups e relat�
 - O Editor foi deixado fora de Play Mode, com resolução anterior restaurada e Run In Background no valor original false.
 
 Procedimento manual e Inspector: [RestActivityAndProgression.md](RestActivityAndProgression.md).
+
+Correção atual do pictograma e repouso lateral, com capturas para aprovação e limitação em retrato: [RestAppearanceCorrection.md](RestAppearanceCorrection.md).

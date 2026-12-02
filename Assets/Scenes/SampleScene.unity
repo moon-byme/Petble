@@ -3955,7 +3955,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Petble.Activities.RestPoseController
   animator: {fileID: 221987252}
-  restMode: 2
+  restMode: 1
 --- !u!114 &1912973081
 MonoBehaviour:
   m_ObjectHideFlags: 0

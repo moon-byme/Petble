@@ -75,6 +75,9 @@ public static class ValidateRestActivity
         if(!Application.isPlaying)throw new Exception("Enter Play Mode");
         Directory.CreateDirectory(Folder);checks=new List<object>();var activity=Activity;var pointer=new Pointer();
         UnityEngine.Object.FindAnyObjectByType<PointerInputRouter>().SetSource(pointer);
+        // A live mouse may have answered while this external test was compiling.
+        activity.Cancel();await Until(()=>Pose.IsIdle&&activity.State==RestActivityState.Cancelled);
+        Progress.ResetSession();await Until(()=>activity.TryRequestRest(),45);
         await Until(()=>activity.State==RestActivityState.AwaitingSelection);
         Check("Rest replaces automatic Play",UnityEngine.Object.FindAnyObjectByType<PetNeedsController>().ActiveNeed==PetNeedType.Rest);
         Check("Ball objects retained inactive",UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects().Where(g=>g.name=="Ball"||g.name=="BallInteraction").All(g=>!g.activeSelf));
@@ -103,14 +106,15 @@ public static class ValidateRestActivity
         await Arm(pointer);await Hover(pointer,()=>activity.Selector.Progress>.15f);activity.Pause();await Wait(.4f);
         Check("Pause prevents completion",activity.State==RestActivityState.Paused&&Progress.Model.Total==0&&Pose.Animator.speed==0);
         activity.Resume();await Wait(.3f);Check("Resume requires exit",!activity.Selector.IsArmed);
+        string rewardedAttempt=activity.AttemptId;
         await Arm(pointer);await Hover(pointer,()=>activity.State==RestActivityState.EnteringRest||activity.State==RestActivityState.FreeInterval);
         Check("Selection clears cloud and halo",UnityEngine.Object.FindAnyObjectByType<PetNeedsController>().ActiveNeed==null&&!Target.Available);
         await Until(()=>Progress.Model.Total==4);
-        Check("Verified RestBelly loop completes activity",Pose.IsResting&&Pose.Animator.GetInteger("RestMode")==2);
+        Check("Verified RestSide loop completes activity",Pose.IsResting&&Pose.Animator.GetInteger("RestMode")==1&&Pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Rest"));
         await Wait(.65f);await Capture("reward-four-paws");
         Check("Four distinct reward images are used",View.ActiveTokens>0&&View.ActiveTokens<=4);
         await Until(()=>View.DisplayedPaws==4);
-        Check("Count advances on individual token arrivals",View.ArrivedTokens==4&&activity.EventLog.Records.Count(e=>e.eventName=="reward_token_arrived")==4);
+        Check("Count advances on individual token arrivals",View.ArrivedTokens==4&&activity.EventLog.Records.Count(e=>e.eventName=="reward_token_arrived"&&e.attemptId==rewardedAttempt)==4);
         Check("No duplicate receipt",!Progress.Complete("rest",activity.AttemptId)&&Progress.Model.Total==4);
         Check("Free interval blocks repeat",activity.State==RestActivityState.FreeInterval&&!activity.TryRequestRest());
         activity.Pause();float animation=Pose.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime,remaining=activity.FreeSecondsRemaining;

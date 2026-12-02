@@ -82,7 +82,7 @@ Webcam estimates require validation before clinical interpretation. Never classi
 
 Future EEG: explore mu/beta ERD/ERS relative to a defined baseline, synchronize behavioral/stimulus events and document artifacts/confounds. Typically developing children's cortical patterns are a research reference, not a normalization target. Semi-supervised/coadaptive modeling is a later exploratory stage with validation and researcher oversight.
 
-Research prototype only; no validated therapy or medical device claims. Obtain ethics approval, guardian consent, age-appropriate assent where applicable, and qualified clinical supervision before involving children. Respect withdrawal, comfort and data minimization. This repository is public: never commit identifiable participant information, webcam recordings, EEG recordings, consent documents or secrets. Use synthetic test data and review data handling before real collection.
+Research prototype only; no validated therapy or medical device claims. Obtain ethics approval, guardian consent, age-appropriate assent where applicable, and qualified clinical supervision before involving children. Respect withdrawal, comfort and data minimization. The separate Unity repository moon-byme/Petble is private because of asset redistribution restrictions. Do not make it public without reviewing those licenses. In public or private copies, never commit identifiable participant information, webcam recordings, EEG recordings, consent documents or secrets. Use synthetic test data and review data handling before real collection.
 
 ## Incremental plan
 1. Verify Unity agent tools, editor access, scene, camera, lighting, URP materials, Shibi rig and clips. Preserve appearance.
@@ -101,3 +101,18 @@ Research prototype only; no validated therapy or medical device claims. Obtain e
 - Use English identifiers, modular code, explicit states, configurable parameters, documented contracts. Avoid unnecessary dependencies, additional motion sensors, mandatory fine-hand gestures and large refactors.
 - Test normal path, tracking loss, wrong target, repeat selection, no response, assisted completion, pause/reset/stop, missing asset and input substitution. Report actual tests and anything not run.
 - Report changed files, assumptions, limitations and next steps. Do not claim proposed or untested functionality is implemented. Ask before changing clinical scope or collecting real participant data.
+
+## Approved rest and progression implementation direction (2026-12-01)
+- Rest on the existing rug replaces the automatic ball request for now. Preserve ball files and disable its scene objects; do not develop a new ball.
+- Use an existing rest animation and its natural enter/exit transitions; never move Shibi, the rug, the bed or the camera to implement this activity.
+- The thought cloud shows a bed and Zzz; selection occurs on a warm soft golden rug halo with configurable dwell and a reusable paw cursor.
+- Affection, GivePaw and Music menu entries are visual/technical placeholders only. They cannot complete activities or grant rewards yet.
+- Approved recreational rewards: first completion of each implemented activity +4 paws; each repeat +1. Each completion has a unique receipt. No penalties or duplicated rewards.
+- The initial HUD shows 0/25 paws and level 0. Level 1 requires all five mandatory activities implemented and completed at least once plus 25 paws. Repeated rest alone must never unlock it.
+- The configurable provisional catalog is rest, play, affection, give-paw and music; only rest is enabled in this stage. Do not treat unimplemented activities as completed.
+- Prepare an accessory unlock event at level 1; do not equip or unlock an accessory while the gate is incomplete.
+- Show four separate gently floating reward paws on first completion, one on repeats, traveling to the badge with visual count increments on arrival.
+- Provide at least seven free seconds between completed activities, pause/resume/cancel/repeat and natural waking for future activities. Do not impose a rigid activity order or automatic mission loop.
+- Preserve the existing communication, animation and input architecture. Unity owns presentation/tasks/rewards; future Python owns tracking/calibration/motor metrics. No effective Python/EEG integration in this stage.
+- These approved reward values supersede the earlier illustrative motivation values for this implementation. Ball/fetch remains a deferred activity, not the active default.
+- Commit and push the feature branch and open a PR for user review; do not merge without review.

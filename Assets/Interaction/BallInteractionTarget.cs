@@ -2,13 +2,16 @@ using UnityEngine;
 namespace Petble.Interaction
 {
     [DisallowMultipleComponent]
-    public sealed class BallInteractionTarget : MonoBehaviour
+    public sealed class BallInteractionTarget : MonoBehaviour, IDwellTarget
     {
         [SerializeField] private Transform visual;
         [SerializeField] private Renderer visualRenderer;
         [SerializeField, Min(.1f)] private float visualDiameter=7;
         [SerializeField, Min(16)] private float interactionRadius=92;
         [SerializeField, Min(16)] private float minimumRadiusPixels=44;
+        public bool Available => isActiveAndEnabled && visual!=null && visualRenderer!=null && visualRenderer.enabled;
+        public bool ProjectArea(Camera camera,float scale,out Vector2 center,out Vector2 radii)
+        { bool valid=Project(camera,scale,out center,out float radius);radii=Vector2.one*radius;return valid; }
         public float VisualDiameter => visualDiameter;
         public Transform Visual => visual;
         public void Configure(Transform mesh, Renderer renderer) { visual=mesh; visualRenderer=renderer; ApplySize(); }

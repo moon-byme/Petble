@@ -1,0 +1,132 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using Petble.Interaction;
+using Petble.Communication;
+namespace Petble.Activities
+{
+    public enum RestActivityState { Preparing,AwaitingSelection,EnteringRest,FreeInterval,Resting,Paused,Cancelled,Unavailable,Waking }
+    [DisallowMultipleComponent]
+    public sealed class RestActivityController : MonoBehaviour
+    {
+        [SerializeField] private PetNeedsController needs;
+        [SerializeField] private DwellSelector selector;
+        [SerializeField] private RestInteractionTarget target;
+        [SerializeField] private RestPoseController pose;
+        [SerializeField] private ProgressionController progression;
+        [SerializeField] private RestInterfaceView view;
+        [SerializeField] private InteractionEventLog eventLog;
+        [SerializeField,Min(7)] private float freeIntervalSeconds=7;
+        [SerializeField,Min(0)] private float requestDelay=1.5f;
+        [SerializeField] private bool technicalKeyboardControls=true;
+        private RestActivityState beforePause;
+        private float remaining,settled,cooldown;
+        private bool completed;
+        private int sessionVersion=-1;
+        public RestActivityState State {get;private set;}
+        public string AttemptId {get;private set;}
+        public DwellSelector Selector=>selector;
+        public InteractionEventLog EventLog=>eventLog;
+        public float FreeSecondsRemaining=>remaining;
+        public void Configure(PetNeedsController n,DwellSelector s,RestInteractionTarget t,RestPoseController p,ProgressionController progress,RestInterfaceView ui,InteractionEventLog log)
+        { needs=n;selector=s;target=t;pose=p;progression=progress;view=ui;eventLog=log; }
+        private void OnEnable()
+        {if(sessionVersion!=InteractionSession.Version){sessionVersion=InteractionSession.Version;cooldown=0;}State=RestActivityState.Preparing;remaining=requestDelay;if(selector!=null){selector.Entered+=OnEnter;selector.Exited+=OnExit;selector.Selected+=OnSelected;}}
+        private void Start()
+        {
+            
+            if(needs==null||selector==null||target==null||pose==null||progression==null||view==null||eventLog==null)
+            {State=RestActivityState.Unavailable;if(target!=null)target.SetVisible(false);return;}
+            needs.ClearNeed(true);target.SetVisible(false);remaining=requestDelay;State=RestActivityState.Preparing;
+        }
+        private void OnDisable()
+        {
+            if(selector!=null){selector.StopSelection("disabled");selector.Entered-=OnEnter;selector.Exited-=OnExit;selector.Selected-=OnSelected;}
+            if(needs!=null){needs.SetPaused(false);needs.ClearNeed(true);}
+            if(target!=null)target.SetVisible(false);
+            if(pose!=null){pose.SetPaused(false);pose.WakeForFutureActivity();}
+            if(view!=null)view.SetPaused(false);
+        }
+        private void Update()
+        {
+            var keyboard=Keyboard.current;
+            if(technicalKeyboardControls&&keyboard!=null&&Application.isFocused)
+            {
+                if(keyboard.spaceKey.wasPressedThisFrame){if(State==RestActivityState.Paused)Resume();else Pause();}
+                if(keyboard.escapeKey.wasPressedThisFrame)Cancel();
+                if(keyboard.rKey.wasPressedThisFrame)TryRequestRest();
+            }
+            if(State==RestActivityState.Paused||State==RestActivityState.Unavailable)return;
+            float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);cooldown=Mathf.Max(0,cooldown-dt);
+            if(State==RestActivityState.Cancelled)return;
+            if(State==RestActivityState.Preparing)
+            { remaining-=dt;if(remaining<=0)TryRequestRest(); }
+            else if(State==RestActivityState.AwaitingSelection)
+            {
+                if(needs.ActiveNeed!=PetNeedType.Rest){Cancel();return;}
+                if(!selector.IsSelecting&&needs.ThoughtBubble.Opacity>=.99f)selector.BeginSelection();
+            }
+            else if(State==RestActivityState.EnteringRest)
+            {
+                if(pose.IsResting)
+                {
+                    settled+=dt;
+                    if(settled>=.25f&&!completed)
+                    {
+                        completed=true;
+                        if(progression.Complete("rest",AttemptId))
+                        {Log("activity_completed");Log("reward_granted",0,"recreational");}
+                        cooldown=remaining=Mathf.Max(7,freeIntervalSeconds);State=RestActivityState.FreeInterval;
+                    }
+                }
+                else settled=0;
+            }
+            else if(State==RestActivityState.FreeInterval)
+            {remaining-=dt;if(remaining<=0){remaining=0;State=RestActivityState.Resting;Log("free_interval_finished");}}
+            else if(State==RestActivityState.Waking&&pose.IsIdle)State=RestActivityState.Cancelled;
+        }
+        public bool TryRequestRest()
+        {
+            if(cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled))return false;
+            if(!pose.Ready||(!pose.IsIdle&&!pose.IsResting)||!selector.HasConfiguration)return false;
+            if(!needs.TryRequest(PetNeedType.Rest))return false;
+            AttemptId=Guid.NewGuid().ToString("N");completed=false;settled=0;
+            target.SetVisible(true);State=RestActivityState.AwaitingSelection;Log("request_presented");return true;
+        }
+        private void OnEnter(PointerSample sample)=>Log("target_entered");
+        private void OnExit(PointerSample sample,float seconds,string reason)=>Log("target_exited",seconds,reason);
+        private void OnSelected(PointerSample sample,float seconds)
+        {
+            if(State!=RestActivityState.AwaitingSelection||completed)return;
+            Log("selection_completed",seconds);needs.ClearNeed();target.SetVisible(false);
+            if(!pose.TryRest()){Cancel();return;}
+            settled=0;State=RestActivityState.EnteringRest;
+        }
+        public void Pause()
+        {
+            if(State==RestActivityState.Paused||State==RestActivityState.Unavailable||State==RestActivityState.Cancelled)return;
+            beforePause=State;State=RestActivityState.Paused;
+            selector.StopSelection("paused");needs.SetPaused(true);pose.SetPaused(true);view.SetPaused(true);Log("paused");
+        }
+        public void Resume()
+        {
+            if(State!=RestActivityState.Paused)return;
+            needs.SetPaused(false);pose.SetPaused(false);view.SetPaused(false);State=beforePause;Log("resumed");
+        }
+        public void Cancel()
+        {
+            if(State==RestActivityState.Unavailable)return;
+            if(State==RestActivityState.Paused)Resume();
+            selector.StopSelection("cancelled");needs.ClearNeed();target.SetVisible(false);Log("cancelled");
+            pose.WakeForFutureActivity();State=pose.IsIdle?RestActivityState.Cancelled:RestActivityState.Waking;
+        }
+        // Future schedulers must wait for IsIdle; no body trigger is queued.
+        public void WakeForFutureActivity()=>Cancel();
+        private void Log(string name,float duration=0,string reason="")
+        {eventLog?.Record(AttemptId??"",name,selector!=null?selector.CaptureSample():default,duration,reason,"rest");}
+        [ContextMenu("Rest/Request or repeat")] private void RequestMenu(){if(Application.isPlaying)TryRequestRest();}
+        [ContextMenu("Rest/Pause")] private void PauseMenu(){if(Application.isPlaying)Pause();}
+        [ContextMenu("Rest/Resume")] private void ResumeMenu(){if(Application.isPlaying)Resume();}
+        [ContextMenu("Rest/Cancel and wake")] private void CancelMenu(){if(Application.isPlaying)Cancel();}
+    }
+}

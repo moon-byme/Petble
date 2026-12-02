@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bc42c816c233ae46af8be654c844e96, type: 3}
+  m_Name: ActivityCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Petble.Activities.ActivityCatalog
+  activities:
+  - id: rest
+    mandatory: 1
+    implemented: 1
+  - id: play
+    mandatory: 1
+    implemented: 0
+  - id: affection
+    mandatory: 1
+    implemented: 0
+  - id: give-paw
+    mandatory: 1
+    implemented: 0
+  - id: music
+    mandatory: 1
+    implemented: 0

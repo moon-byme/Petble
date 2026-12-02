@@ -1,0 +1,34 @@
+using UnityEngine;
+namespace Petble.Activities
+{
+    public sealed class RestPoseController : MonoBehaviour
+    {
+        [SerializeField] private Animator animator;
+        [SerializeField,Range(1,2)] private int restMode=2;
+        private bool paused,ownsRest;
+        private float previousSpeed=1;
+        public Animator Animator => animator;
+        public bool IsIdle => Ready&&!animator.IsInTransition(0)&&animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Idle");
+        public bool IsResting => Ready&&!animator.IsInTransition(0)&&animator.GetCurrentAnimatorStateInfo(0).IsName(restMode==1?"Base Layer.RestSide.Rest":"Base Layer.RestBelly.Rest");
+        public bool Ready => animator!=null&&animator.isActiveAndEnabled&&animator.isInitialized&&animator.runtimeAnimatorController!=null;
+        public void Configure(Animator value) { animator=value; }
+        public bool TryRest()
+        {
+            if(paused||!Ready||(!IsIdle&&!IsResting))return false;
+            animator.SetInteger("RestMode",restMode);ownsRest=true;return true;
+        }
+        public void WakeForFutureActivity()
+        {
+            if(Ready&&ownsRest)animator.SetInteger("RestMode",0);
+            ownsRest=false;
+        }
+        public void SetPaused(bool value)
+        {
+            if(paused==value||animator==null)return;
+            paused=value;
+            if(value){previousSpeed=animator.speed;animator.speed=0;}
+            else animator.speed=previousSpeed;
+        }
+        private void OnDisable() { SetPaused(false);WakeForFutureActivity(); }
+    }
+}

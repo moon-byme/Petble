@@ -181,3 +181,6 @@ Assets/Animations/Shibi/Clips/*.anim lfs
 
 # Generated reusable ball mesh
 Assets/Interaction/Art/BallMesh.asset lfs
+
+# TMP font atlas assets
+"Assets/TextMesh Pro/Resources/Fonts & Materials/*.asset" lfs

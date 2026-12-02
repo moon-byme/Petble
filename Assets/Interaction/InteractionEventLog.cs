@@ -7,8 +7,8 @@ namespace Petble.Interaction
     [Serializable]
     public sealed class InteractionEventRecord
     {
-        public int schemaVersion=1;
-        public string sessionId,attemptId,eventName,utcTimestamp,source,dataKind,reason;
+        public int schemaVersion=2;
+        public string sessionId,attemptId,eventName,utcTimestamp,source,dataKind,reason,activityId;
         public double monotonicSeconds;
         public float selectionSeconds;
         public bool simulated,inputValid,selectionDurationAvailable;
@@ -19,14 +19,16 @@ namespace Petble.Interaction
         [SerializeField, Min(32)] private int capacity=1000;
         private readonly List<InteractionEventRecord> records=new List<InteractionEventRecord>();
         private string sessionId;
-        public IReadOnlyList<InteractionEventRecord> Records => records;
+        public IReadOnlyList<InteractionEventRecord> Records { get {EnsureSession();return records;} }
         public int DroppedRecords {get;private set;}
         public event Action<InteractionEventRecord> Recorded;
-        private void Awake() { sessionId=Guid.NewGuid().ToString("N"); }
-        public void Record(string attempt,string name,PointerSample sample,float seconds=0,string reason="")
+        private void Awake()=>EnsureSession();
+        private void OnEnable()=>EnsureSession();
+        private void EnsureSession() { if(sessionId==InteractionSession.Id)return;sessionId=InteractionSession.Id;records.Clear();DroppedRecords=0; }
+        public void Record(string attempt,string name,PointerSample sample,float seconds=0,string reason="",string activity="")
         {
-            if(sessionId==null)sessionId=Guid.NewGuid().ToString("N");
-            var item=new InteractionEventRecord {sessionId=sessionId,attemptId=attempt,eventName=name,
+            EnsureSession();
+            var item=new InteractionEventRecord {sessionId=sessionId,attemptId=attempt,eventName=name,activityId=activity,
                 utcTimestamp=DateTime.UtcNow.ToString("O"),monotonicSeconds=Time.realtimeSinceStartupAsDouble,
                 source=sample.Source??"none",dataKind=sample.Kind.ToString(),simulated=sample.Kind!=PointerDataKind.TrackedMotor,
                 selectionSeconds=seconds,reason=reason,inputValid=sample.IsFresh(Time.realtimeSinceStartupAsDouble),
@@ -35,7 +37,7 @@ namespace Petble.Interaction
             records.Add(item);Recorded?.Invoke(item);
         }
         [Serializable] private sealed class Export { public string purpose="technical-interaction-events"; public int droppedRecords; public InteractionEventRecord[] events; }
-        public string ToJson() => JsonUtility.ToJson(new Export{droppedRecords=DroppedRecords,events=records.ToArray()},true);
+        public string ToJson() { EnsureSession();return JsonUtility.ToJson(new Export{droppedRecords=DroppedRecords,events=records.ToArray()},true); }
         public string ExportTechnicalEvents()
         {
             string folder=Path.Combine(Application.persistentDataPath,"TechnicalTests");Directory.CreateDirectory(folder);

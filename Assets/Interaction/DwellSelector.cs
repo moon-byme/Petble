@@ -6,7 +6,7 @@ namespace Petble.Interaction
     public sealed class DwellSelector : MonoBehaviour
     {
         [SerializeField] private MonoBehaviour pointerSource;
-        [SerializeField] private BallInteractionTarget target;
+        [SerializeField] private MonoBehaviour target;
         [SerializeField] private Camera projectionCamera;
         [SerializeField] private Canvas canvas;
         [SerializeField, Min(.2f)] private float dwellSeconds=1;
@@ -16,7 +16,7 @@ namespace Petble.Interaction
         public event Action<PointerSample> Entered;
         public event Action<PointerSample,float,string> Exited;
         public event Action<PointerSample,float> Selected;
-        public bool HasConfiguration => target!=null && target.Visual!=null && projectionCamera!=null && canvas!=null && (source!=null || pointerSource is IInteractionPointerSource);
+        public bool HasConfiguration => target is IDwellTarget && projectionCamera!=null && canvas!=null && (source!=null || pointerSource is IInteractionPointerSource);
         public PointerSample CaptureSample()=>source!=null?source.ReadSample():default;
         public float Progress => Mathf.Clamp01(elapsed/Mathf.Max(.2f,dwellSeconds));
         public float DwellSeconds => dwellSeconds;
@@ -24,7 +24,7 @@ namespace Petble.Interaction
         public bool IsArmed => armed;
         public bool IsSelecting => active;
         public PointerSample LastSample {get;private set;}
-        public void Configure(MonoBehaviour input,BallInteractionTarget ball,Camera camera,Canvas owner)
+        public void Configure(MonoBehaviour input,MonoBehaviour ball,Camera camera,Canvas owner)
         { pointerSource=input;target=ball;projectionCamera=camera;canvas=owner;source=input as IInteractionPointerSource; }
         private void Awake() { if(source==null)source=pointerSource as IInteractionPointerSource; }
         public void SetPointerSource(IInteractionPointerSource input)
@@ -44,10 +44,10 @@ namespace Petble.Interaction
             PointerSample sample=source!=null?source.ReadSample():default;
             LastSample=sample;
             bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble) && Time.unscaledDeltaTime<=.2f &&
-                target!=null && canvas!=null && target.Project(projectionCamera,canvas.scaleFactor,out _,out _);
+                target is IDwellTarget area && canvas!=null && area.ProjectArea(projectionCamera,canvas.scaleFactor,out _,out _);
             bool hit=false;
-            if(valid && target.Project(projectionCamera,canvas.scaleFactor,out Vector2 center,out float radius))
-                hit=Vector2.Distance(Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height)),center)<=radius;
+            if(valid && ((IDwellTarget)target).ProjectArea(projectionCamera,canvas.scaleFactor,out Vector2 center,out Vector2 radii))
+            { Vector2 delta=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height))-center; hit=delta.x*delta.x/(radii.x*radii.x)+delta.y*delta.y/(radii.y*radii.y)<=1; }
             if(!valid)
             {
                 if(inside)Exited?.Invoke(sample,elapsed,"input_invalid_or_target_unavailable");

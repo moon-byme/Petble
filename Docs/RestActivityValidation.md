@@ -60,7 +60,7 @@ Os recursos de imagem e fonte são versionados com LFS; caches, backups e relat�
 - Houve indisponibilidade e timeouts da conexão CLI/Editor. A validação final utilizou diretamente o plugin Unity.
 - Antes dos testes da retomada havia dois erros de inicialização do servidor Burst (pipe indisponível) e um aviso de conta Unity. Durante a validação foram capturados dois novos avisos de autenticação Unity AI, sem erros novos. A amostragem final mostrou C# sem falha de compilação e Console visível com zero erros e avisos. O histórico foi preservado; não foi limpo pelo agente. [Relatório](Validation/RestActivityConsole.json).
 - As três opções do menu são placeholders. As demais atividades, acessório visual, persistência de progresso, assistência automática, Python/MediaPipe e EEG não foram implementados.
-- A lista de cinco atividades obrigatórias é provisória e configurável. Apenas Rest está habilitada nesta entrega.
+- As cinco atividades obrigatórias foram confirmadas nas diretrizes atuais do MVP. Apenas Rest está habilitada nesta entrega.
 - O novo fluxo foi testado automaticamente com SyntheticTest. O adaptador de mouse foi conferido no reinício; não houve nova observação acompanhada de uma seleção física por mouse nesta etapa.
 - Não foram executados build de player, testes em dispositivos móveis, testes com crianças ou validação clínica.
 - O Editor foi deixado fora de Play Mode, com resolução anterior restaurada e Run In Background no valor original false.

@@ -96,3 +96,7 @@ Build atualiza somente os assets derivados e a referência do Controller, manten
 Em Play Mode, ValidateShibiAnimations.PlayMode verifica estados, ações completas, repetição, máscara da cauda, pausa/retomada, habilitação e invariantes das raízes. Os testes usam avanço determinístico do Animator a 60 passos/s e também confirmam que os frames reais do Player estão avançando; isso não é uma medição de desempenho em tempo real.
 
 Artifacts/Shibi contém os relatórios locais detalhados e as prévias, ignorados pelo Git. [ShibiAnimationValidation.md](ShibiAnimationValidation.md) registra as evidências e limitações da execução entregue.
+
+## Expressão de repouso — camada opcional RestFace
+
+A atividade de descanso acrescenta uma terceira camada, RestFace, com peso padrão zero e AvatarMask somente em jaw_jnt.41. RestMouthClosed.anim contém quatro curvas constantes de rotação local, derivadas do quadro 341 da PixCap original (24 fps). RestPoseController mistura o peso durante o repouso e o restaura a zero no despertar. As duas camadas anteriores, parâmetros e clipes corporais permanecem preservados. Inspeção do rig, configuração e capturas: [SleepSignalsAndExpression.md](SleepSignalsAndExpression.md).

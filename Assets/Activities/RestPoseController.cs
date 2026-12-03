@@ -6,7 +6,17 @@ namespace Petble.Activities
         [SerializeField] private Animator animator;
         [SerializeField,Range(1,2)] private int restMode=1;
         private bool paused,ownsRest;
+        [SerializeField,Min(.1f)] private float facialBlendSeconds=.6f;
         private float previousSpeed=1;
+        private int facialLayer=-1;
+        public float RestFaceWeight=>Ready&&facialLayer>=0?animator.GetLayerWeight(facialLayer):0;
+        private void Start(){if(animator!=null)facialLayer=animator.GetLayerIndex("RestFace");}
+        private void Update()
+        {
+            if(paused||!Ready||facialLayer<0)return;
+            float target=ownsRest&&IsResting?1:0;
+            animator.SetLayerWeight(facialLayer,Mathf.MoveTowards(animator.GetLayerWeight(facialLayer),target,Mathf.Min(.1f,Time.unscaledDeltaTime)/facialBlendSeconds));
+        }
         public Animator Animator => animator;
         public bool IsIdle => Ready&&!animator.IsInTransition(0)&&animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Idle");
         public bool IsResting => Ready&&!animator.IsInTransition(0)&&animator.GetCurrentAnimatorStateInfo(0).IsName(restMode==1?"Base Layer.RestSide.Rest":"Base Layer.RestBelly.Rest");
@@ -22,6 +32,7 @@ namespace Petble.Activities
             if(Ready&&ownsRest)animator.SetInteger("RestMode",0);
             ownsRest=false;
         }
+        public void WakeNaturally()=>WakeForFutureActivity();
         public void SetPaused(bool value)
         {
             if(paused==value||animator==null)return;
@@ -29,6 +40,6 @@ namespace Petble.Activities
             if(value){previousSpeed=animator.speed;animator.speed=0;}
             else animator.speed=previousSpeed;
         }
-        private void OnDisable() { SetPaused(false);WakeForFutureActivity(); }
+        private void OnDisable() { SetPaused(false);WakeForFutureActivity();if(Ready&&facialLayer>=0)animator.SetLayerWeight(facialLayer,0); }
     }
 }

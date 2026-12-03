@@ -73,7 +73,7 @@ public static class ValidateRestActivity
     public static async Task<string> Run()
     {
         if(!Application.isPlaying)throw new Exception("Enter Play Mode");
-        Directory.CreateDirectory(Folder);checks=new List<object>();var activity=Activity;var pointer=new Pointer();
+        Directory.CreateDirectory(Folder);Model();checks=new List<object>();var activity=Activity;var pointer=new Pointer();
         UnityEngine.Object.FindAnyObjectByType<PointerInputRouter>().SetSource(pointer);
         // A live mouse may have answered while this external test was compiling.
         activity.Cancel();await Until(()=>Pose.IsIdle&&activity.State==RestActivityState.Cancelled);
@@ -112,6 +112,12 @@ public static class ValidateRestActivity
         await Until(()=>Progress.Model.Total==4);
         Check("Verified RestSide loop completes activity",Pose.IsResting&&Pose.Animator.GetInteger("RestMode")==1&&Pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Rest"));
         await Wait(.65f);await Capture("reward-four-paws");
+        Check("Isolated facial layer blends during rest",Pose.RestFaceWeight>.9f);
+        var letters=(TMPro.TMP_Text[])typeof(RestInterfaceView).GetField("sleepLetters",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(View);
+        var first=letters[0];Vector2 signalPosition=first.rectTransform.anchoredPosition;float signalScale=first.transform.localScale.x,signalAlpha=first.color.a;
+        await Wait(.3f);Vector2 delta=first.rectTransform.anchoredPosition-signalPosition;
+        Check("Single Z travels diagonally, grows and fades",delta.x>0&&delta.y>0&&Mathf.Abs(delta.x/delta.y-125f/165)<.01f&&first.transform.localScale.x>signalScale&&first.color.a<signalAlpha);
+        await Capture("sleeping-signals");
         Check("Four distinct reward images are used",View.ActiveTokens>0&&View.ActiveTokens<=4);
         await Until(()=>View.DisplayedPaws==4);
         Check("Count advances on individual token arrivals",View.ArrivedTokens==4&&activity.EventLog.Records.Count(e=>e.eventName=="reward_token_arrived"&&e.attemptId==rewardedAttempt)==4);
@@ -119,14 +125,20 @@ public static class ValidateRestActivity
         Check("Free interval blocks repeat",activity.State==RestActivityState.FreeInterval&&!activity.TryRequestRest());
         activity.Pause();float animation=Pose.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime,remaining=activity.FreeSecondsRemaining;
         await Wait(.4f);Check("Pause freezes rest and interval",Mathf.Abs(Pose.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime-animation)<.001f&&activity.FreeSecondsRemaining==remaining);
-        activity.Resume();await Until(()=>activity.State==RestActivityState.Resting,45);
+        float signalTime=View.SleepSignalTime;int emitted=View.EmittedSleepLetters;Vector2 pausedPosition=letters[0].rectTransform.anchoredPosition;float pausedAlpha=letters[0].color.a;
+        await Wait(.4f);Check("Pause freezes sleep emissions",View.SleepSignalTime==signalTime&&View.EmittedSleepLetters==emitted&&letters[0].rectTransform.anchoredPosition==pausedPosition&&letters[0].color.a==pausedAlpha);
+        activity.Resume();await Until(()=>activity.State==RestActivityState.Awake,45);
         await Capture("resting-complete");
-        Check("Rest stays lying, no automatic rigid next mission",Pose.IsResting&&UnityEngine.Object.FindAnyObjectByType<PetNeedsController>().ActiveNeed==null);
+        Check("Eight signals fade completely before natural wake",View.EmittedSleepLetters==8&&View.ActiveSleepLetters==0&&View.SleepSignalsFinished);
+        Check("Natural wake returns to Idle without another mission",Pose.IsIdle&&Pose.Animator.GetInteger("RestMode")==0&&UnityEngine.Object.FindAnyObjectByType<PetNeedsController>().ActiveNeed==null);
+        Check("Natural wake is not cancellation",activity.EventLog.Records.Count(e=>e.attemptId==rewardedAttempt&&e.eventName=="natural_wake_completed")==1&&!activity.EventLog.Records.Any(e=>e.attemptId==rewardedAttempt&&e.eventName=="cancelled"));
+        Check("Natural wake cannot duplicate rewards",Progress.Model.Total==4&&activity.EventLog.Records.Count(e=>e.attemptId==rewardedAttempt&&e.eventName=="reward_granted")==1);
+        Check("Facial layer restores awake expression",Pose.RestFaceWeight<.001f);
         Check("Repeat can be requested after seven seconds",activity.TryRequestRest());
         await Arm(pointer);await Hover(pointer,()=>activity.State!=RestActivityState.AwaitingSelection);
         await Until(()=>Progress.Model.Total==5);await Until(()=>View.DisplayedPaws==5);
         Check("Repeated rest adds one token",View.ArrivedTokens==5&&Progress.Model.Level==0);
-        activity.Cancel();await Until(()=>Pose.IsIdle);Check("Cancel wakes through existing exit",Pose.IsIdle&&Progress.Model.Total==5);
+        activity.Cancel();await Until(()=>Pose.IsIdle);Check("Cancel wakes through existing exit and hides signals",Pose.IsIdle&&Progress.Model.Total==5&&View.ActiveSleepLetters==0&&Pose.RestFaceWeight<.001f);
         Check("Technical events explicitly identify simulated input",activity.EventLog.Records.Where(e=>e.source=="rest-technical-test").All(e=>e.simulated&&e.dataKind=="SyntheticTest"));
         View.enabled=false;await Wait(.1f);View.enabled=true;await Wait(.1f);
         Check("Re-enabling presentation preserves committed balance",View.DisplayedPaws==5&&Progress.Model.Total==5);

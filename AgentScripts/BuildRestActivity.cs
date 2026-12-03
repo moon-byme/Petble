@@ -184,31 +184,22 @@ public static class BuildRestActivity
         Color color=Color.Lerp(outline,fill,Mathf.SmoothStep(0,1,Mathf.InverseLerp(-width,-width-.012f,distance)));
         color.a=alpha;return color;
     }
+    static float Stroke(Vector2 p,Vector2 a,Vector2 b)
+    {Vector2 v=b-a;return (p-a-v*Mathf.Clamp01(Vector2.Dot(p-a,v)/v.sqrMagnitude)).magnitude;}
     static void GenerateRestArt()
     {
+        // Original procedural glyphs: no font, watermark or cloud outline.
         Save("Rest",512,512,p=>{
-            Vector2 q=p-new Vector2(-.07f,-.25f);
-            float angle=.10f; q=new Vector2(q.x*Mathf.Cos(angle)-q.y*Mathf.Sin(angle),q.x*Mathf.Sin(angle)+q.y*Mathf.Cos(angle));
-            float pillow=Box(q,Vector2.zero,new Vector2(.72f,.34f),.20f)-.018f*Mathf.Cos(q.x*4);
-            float shadow=Box(q+new Vector2(0,.04f),Vector2.zero,new Vector2(.73f,.34f),.21f);
-            Color c=new Color(.49f,.45f,.56f,Mathf.Exp(-Mathf.Max(0,shadow)*45)*.10f);
-            float light=Mathf.Clamp01(.55f+q.y*.75f-q.x*.12f);
-            Color fabric=Color.Lerp(new Color(.68f,.75f,.88f),new Color(.88f,.90f,.98f),light);
-            Color body=SoftInk(pillow,fabric,new Color(.53f,.47f,.54f),.019f);
-            float seam=Mathf.Abs(Box(q,Vector2.zero,new Vector2(.635f,.265f),.155f));
-            if(seam<.008f&&pillow<-.045f)body=Color.Lerp(body,new Color(.60f,.65f,.78f,body.a),.35f);
-            float highlight=Ellipse(q,new Vector2(-.20f,.10f),new Vector2(.37f,.10f));
-            if(highlight<0&&pillow<-.07f)body=Color.Lerp(body,new Color(.96f,.96f,1,body.a),.18f*(1-Mathf.Clamp01(-highlight)));
-            c=Over(body,c);
-            float outer=(p-new Vector2(.34f,.40f)).magnitude-.30f;
-            float cut=.272f-(p-new Vector2(.455f,.49f)).magnitude;
-            float crescent=Mathf.Max(outer,cut);
-            Color moon=SoftInk(crescent,new Color(1,.89f,.62f),new Color(.67f,.56f,.39f),.014f);
-            c=Over(moon,c);
-            foreach(var star in new[]{new Vector2(-.37f,.37f),new Vector2(-.12f,.62f)})
+            Color c=Color.clear;
+            for(int i=0;i<3;i++)
             {
-                Vector2 d=p-star;float diamond=Mathf.Abs(d.x)*.85f+Mathf.Abs(d.y)*.60f-.028f;
-                c=Over(SoftInk(diamond,new Color(1,.90f,.67f),new Color(.78f,.67f,.51f),.005f),c);
+                float size=.23f+i*.065f;
+                Vector2 q=(p-new Vector2(-.62f+i*.59f,-.44f+i*.40f))/size;
+                float angle=-.13f;
+                q=new Vector2(q.x*Mathf.Cos(angle)-q.y*Mathf.Sin(angle),q.x*Mathf.Sin(angle)+q.y*Mathf.Cos(angle));q.x-=q.y*.08f;
+                float d=Mathf.Min(Stroke(q,new Vector2(-.62f,.72f),new Vector2(.62f,.72f)),
+                    Mathf.Min(Stroke(q,new Vector2(.62f,.72f),new Vector2(-.62f,-.72f)),Stroke(q,new Vector2(-.62f,-.72f),new Vector2(.62f,-.72f))));
+                c=Over(SoftInk((d-.13f)*size,new Color(.70f,.68f,.88f),new Color(.43f,.39f,.54f),.009f),c);
             }
             return c;
         });

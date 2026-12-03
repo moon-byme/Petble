@@ -20,6 +20,19 @@ namespace Petble.Activities
         [SerializeField] private RectTransform badge,cursor,cursorHalo,zzz;
         [SerializeField] private Image barFill,cursorProgress;
         [SerializeField] private TMP_Text counter,level;
+        [SerializeField] private TMP_Text[] sleepLetters;
+        [SerializeField,Min(.2f)] private float sleepEmissionInterval=.65f;
+        [SerializeField,Min(.5f)] private float sleepLetterLifetime=3;
+        [SerializeField] private Vector2 sleepHeadOffset=new Vector2(-25,105);
+        [SerializeField] private Vector2 sleepTravel=new Vector2(125,165);
+        private Vector2[] sleepStarts;
+        private float sleepClock;
+        private bool sleepRunning;
+        public bool HasSleepSignals=>sleepLetters!=null&&sleepLetters.Length==8&&Array.TrueForAll(sleepLetters,l=>l!=null);
+        public int EmittedSleepLetters {get;private set;}
+        public bool SleepSignalsFinished {get;private set;}
+        public float SleepSignalTime=>sleepClock;
+        public int ActiveSleepLetters {get;private set;}
         [SerializeField] private RectTransform[] menuItems;
         [SerializeField] private Image[] tokenImages;
         [SerializeField,Min(.2f)] private float floatSeconds=.65f;
@@ -44,7 +57,7 @@ namespace Petble.Activities
         private void OnDisable()
         {
             if(progression!=null){progression.Awarded-=OnAward;progression.Reset-=ResetDisplay;}
-            RestoreCursor();queue.Clear();animating=false;
+            RestoreCursor();queue.Clear();animating=false;StopSleepSignals();
             if(tokenImages!=null)foreach(var item in tokenImages)if(item!=null)item.enabled=false;
             displayed=progression!=null&&progression.Model!=null?progression.Model.Total:0;
         }
@@ -75,16 +88,7 @@ namespace Petble.Activities
             if(canvas==null)return;
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);if(!paused)visualTime+=dt;
             UpdateCursor(dt);
-            if(zzz!=null)
-            {
-                bool show=pose!=null&&pose.IsResting;
-                zzz.gameObject.SetActive(show);
-                if(show&&head!=null)
-                {
-                    Vector3 screen=worldCamera.WorldToScreenPoint(head.position);
-                    zzz.anchoredPosition=Clamp(Local(screen)+new Vector2(95,85+Mathf.Sin(visualTime*.7f)*5),65);
-                }
-            }
+            UpdateSleepSignals(dt);
             if(paused)return;
             if(!animating&&queue.Count>0)BeginTokens(queue.Dequeue());
             if(animating)UpdateTokens(dt);
@@ -92,6 +96,45 @@ namespace Petble.Activities
             if(badge!=null)badge.localScale=Vector3.one*(1+.06f*Mathf.Sin(pulse*Mathf.PI));
             fill=Mathf.MoveTowards(fill,Mathf.Clamp01((float)displayed/ProgressionController.Goal),dt*.5f);
             if(barFill!=null)barFill.fillAmount=fill;
+        }
+        public void BeginSleepSignals()
+        {
+            StopSleepSignals();SleepSignalsFinished=false;EmittedSleepLetters=0;sleepClock=0;
+            if(sleepLetters==null||sleepLetters.Length==0||head==null||worldCamera==null||canvas==null)return;
+            sleepStarts=new Vector2[sleepLetters.Length];sleepRunning=true;
+            if(zzz!=null)zzz.gameObject.SetActive(true);
+        }
+        public void StopSleepSignals()
+        {
+            sleepRunning=false;SleepSignalsFinished=false;ActiveSleepLetters=0;
+            if(sleepLetters!=null)foreach(var letter in sleepLetters)if(letter!=null)letter.enabled=false;
+        }
+        private void UpdateSleepSignals(float dt)
+        {
+            if(!sleepRunning||paused)return;
+            sleepClock+=dt;ActiveSleepLetters=0;
+            for(int i=0;i<sleepLetters.Length;i++)
+            {
+                float age=sleepClock-i*sleepEmissionInterval;
+                var letter=sleepLetters[i];if(letter==null||age<0)continue;
+                if(i>=EmittedSleepLetters)
+                {
+                    Vector3 screen=worldCamera.WorldToScreenPoint(head.position);
+                    // Keep the entire straight path inside the safe area.
+                    Vector2 start=Local(screen)+sleepHeadOffset;
+                    Vector2 end=Clamp(start+sleepTravel,55);
+                    sleepStarts[i]=Clamp(end-sleepTravel,55);EmittedSleepLetters=i+1;
+                }
+                if(age>=sleepLetterLifetime){letter.enabled=false;continue;}
+                float t=Mathf.Clamp01(age/sleepLetterLifetime);
+                letter.enabled=true;ActiveSleepLetters++;
+                letter.rectTransform.anchoredPosition=sleepStarts[i]+sleepTravel*t;
+                letter.rectTransform.localScale=Vector3.one*Mathf.Lerp(.65f,1.25f,t);
+                Color color=letter.color;
+                color.a=Mathf.SmoothStep(0,1,Mathf.Clamp01(age/.18f))*(1-Mathf.SmoothStep(0,1,t));letter.color=color;
+            }
+            if(EmittedSleepLetters==sleepLetters.Length&&ActiveSleepLetters==0)
+            {sleepRunning=false;SleepSignalsFinished=true;}
         }
         private void UpdateCursor(float dt)
         {

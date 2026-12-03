@@ -5,7 +5,7 @@ using Petble.Interaction;
 using Petble.Communication;
 namespace Petble.Activities
 {
-    public enum RestActivityState { Preparing,AwaitingSelection,EnteringRest,FreeInterval,Resting,Paused,Cancelled,Unavailable,Waking }
+    public enum RestActivityState { Preparing,AwaitingSelection,EnteringRest,FreeInterval,Resting,Paused,Cancelled,Unavailable,Waking,NaturalWaking,Awake }
     [DisallowMultipleComponent]
     public sealed class RestActivityController : MonoBehaviour
     {
@@ -35,7 +35,7 @@ namespace Petble.Activities
         private void Start()
         {
             
-            if(needs==null||selector==null||target==null||pose==null||progression==null||view==null||eventLog==null)
+            if(needs==null||selector==null||target==null||pose==null||progression==null||view==null||!view.HasSleepSignals||eventLog==null)
             {State=RestActivityState.Unavailable;if(target!=null)target.SetVisible(false);return;}
             needs.ClearNeed(true);target.SetVisible(false);remaining=requestDelay;State=RestActivityState.Preparing;
         }
@@ -45,7 +45,7 @@ namespace Petble.Activities
             if(needs!=null){needs.SetPaused(false);needs.ClearNeed(true);}
             if(target!=null)target.SetVisible(false);
             if(pose!=null){pose.SetPaused(false);pose.WakeForFutureActivity();}
-            if(view!=null)view.SetPaused(false);
+            if(view!=null){view.SetPaused(false);view.StopSleepSignals();}
         }
         private void Update()
         {
@@ -58,6 +58,11 @@ namespace Petble.Activities
             }
             if(State==RestActivityState.Paused||State==RestActivityState.Unavailable)return;
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);cooldown=Mathf.Max(0,cooldown-dt);
+            if(completed&&remaining>0&&(State==RestActivityState.FreeInterval||State==RestActivityState.Resting||State==RestActivityState.NaturalWaking||State==RestActivityState.Awake))
+            {
+                remaining=Mathf.Max(0,remaining-dt);
+                if(remaining==0){if(State==RestActivityState.FreeInterval)State=RestActivityState.Resting;Log("free_interval_finished");}
+            }
             if(State==RestActivityState.Cancelled)return;
             if(State==RestActivityState.Preparing)
             { remaining-=dt;if(remaining<=0)TryRequestRest(); }
@@ -76,19 +81,21 @@ namespace Petble.Activities
                         completed=true;
                         if(progression.Complete("rest",AttemptId))
                         {Log("activity_completed");Log("reward_granted",0,"recreational");}
-                        cooldown=remaining=Mathf.Max(7,freeIntervalSeconds);State=RestActivityState.FreeInterval;
+                        cooldown=remaining=Mathf.Max(7,freeIntervalSeconds);view.BeginSleepSignals();State=RestActivityState.FreeInterval;
                     }
                 }
                 else settled=0;
             }
-            else if(State==RestActivityState.FreeInterval)
-            {remaining-=dt;if(remaining<=0){remaining=0;State=RestActivityState.Resting;Log("free_interval_finished");}}
             else if(State==RestActivityState.Waking&&pose.IsIdle)State=RestActivityState.Cancelled;
+            else if(State==RestActivityState.NaturalWaking&&pose.IsIdle)
+            {State=RestActivityState.Awake;Log("natural_wake_completed");}
+            if((State==RestActivityState.FreeInterval||State==RestActivityState.Resting)&&view.SleepSignalsFinished)
+            {pose.WakeNaturally();State=RestActivityState.NaturalWaking;Log("natural_wake_started");}
         }
         public bool TryRequestRest()
         {
-            if(cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled))return false;
-            if(!pose.Ready||(!pose.IsIdle&&!pose.IsResting)||!selector.HasConfiguration)return false;
+            if(cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;
+            if(!pose.Ready||(!pose.IsIdle&&!pose.IsResting)||!selector.HasConfiguration||State==RestActivityState.Resting)return false;
             if(!needs.TryRequest(PetNeedType.Rest))return false;
             AttemptId=Guid.NewGuid().ToString("N");completed=false;settled=0;
             target.SetVisible(true);State=RestActivityState.AwaitingSelection;Log("request_presented");return true;
@@ -117,7 +124,7 @@ namespace Petble.Activities
         {
             if(State==RestActivityState.Unavailable)return;
             if(State==RestActivityState.Paused)Resume();
-            selector.StopSelection("cancelled");needs.ClearNeed();target.SetVisible(false);Log("cancelled");
+            selector.StopSelection("cancelled");needs.ClearNeed();target.SetVisible(false);view.StopSleepSignals();Log("cancelled");
             pose.WakeForFutureActivity();State=pose.IsIdle?RestActivityState.Cancelled:RestActivityState.Waking;
         }
         // Future schedulers must wait for IsIdle; no body trigger is queued.

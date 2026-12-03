@@ -5,10 +5,10 @@ Implementação em `feature/rest-activity-and-progression`, baseada em `6eb37c51
 ## Teste manual
 
 1. Abra Assets/Scenes/SampleScene.unity e entre em Play Mode. Cada entrada inicia uma sessão técnica com 0/25 patinhas e nível 0.
-2. Aguarde o balão com almofada e lua crescente. O alvo é o halo dourado no tapete; a cama do fundo e o balão não são alvos.
+2. Aguarde o balão com três Z crescentes. O alvo é o halo dourado no tapete; a cama do fundo e o balão não são alvos.
 3. Mova o mouse para fora do halo e depois permaneça dentro dele por 1 segundo, sem clicar. O valor é configurável e foi escolhido exclusivamente para testes técnicos.
 4. Sair, perder a validade da entrada ou pausar reinicia a permanência. Após isso, é necessário sair e entrar novamente.
-5. A seleção esconde balão e halo. Shibi entra em RestSide pelas transições existentes e permanece deitado no tapete, com pequenos Zzz.
+5. A seleção esconde balão e halo. Shibi entra em RestSide pelas transições existentes e repousa no tapete enquanto oito Z individuais sobem, crescem e desaparecem. Depois do último, RestSideExit leva a Idle automaticamente.
 6. Quatro patinhas flutuam separadamente e viajam à barra na primeira conclusão. Contagem e preenchimento avançam conforme chegam.
 7. Após pelo menos sete segundos livres, R ou o menu de contexto Rest/Request or repeat permite solicitar outra tentativa. A repetição concluída concede uma patinha. Não há sequência automática de missões.
 
@@ -78,3 +78,5 @@ A cena já está configurada. Build interrompe se encontrar a raiz existente; n�
 Evidências, capturas, limitações e revisões visuais: [RestActivityValidation.md](RestActivityValidation.md).
 
 Correção atual do pictograma e repouso lateral, com capturas para aprovação e limitação em retrato: [RestAppearanceCorrection.md](RestAppearanceCorrection.md).
+
+Refinamento atual: [sinais individuais, despertar natural e camada facial](SleepSignalsAndExpression.md).

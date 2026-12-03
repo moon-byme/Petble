@@ -109,6 +109,10 @@ public static class ValidateRestActivity
         string rewardedAttempt=activity.AttemptId;
         await Arm(pointer);await Hover(pointer,()=>activity.State==RestActivityState.EnteringRest||activity.State==RestActivityState.FreeInterval);
         Check("Selection clears cloud and halo",UnityEngine.Object.FindAnyObjectByType<PetNeedsController>().ActiveNeed==null&&!Target.Available);
+        double closureStarted=Time.realtimeSinceStartupAsDouble;
+        await Until(()=>Pose.RestFaceWeight>.99f);
+        Check("Mouth closes during entry before the rest loop",!Pose.IsResting&&Pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Enter"),new{secondsAfterSelection=Time.realtimeSinceStartupAsDouble-closureStarted,weight=Pose.RestFaceWeight});
+        await Capture("early-mouth-closure");
         await Until(()=>Progress.Model.Total==4);
         Check("Verified RestSide loop completes activity",Pose.IsResting&&Pose.Animator.GetInteger("RestMode")==1&&Pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Rest"));
         await Wait(.65f);await Capture("reward-four-paws");

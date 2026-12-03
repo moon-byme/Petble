@@ -104,13 +104,19 @@ public static class BuildSleepRefinement
         var activity=UnityEngine.Object.FindAnyObjectByType<RestActivityController>();var pose=UnityEngine.Object.FindAnyObjectByType<RestPoseController>();
         var view=UnityEngine.Object.FindAnyObjectByType<RestInterfaceView>();
         activity.Cancel();activity.enabled=false;await Until(()=>pose.IsIdle);
-        if(!pose.TryRest())throw new Exception("Cannot enter rest");await Until(()=>pose.IsResting&&pose.RestFaceWeight>.99f);
+        if(!pose.TryRest())throw new Exception("Cannot enter rest");
+        double started=Time.realtimeSinceStartupAsDouble;await Until(()=>pose.RestFaceWeight>.99f);
+        double closureSeconds=Time.realtimeSinceStartupAsDouble-started;
+        bool closedDuringEntry=!pose.IsResting&&pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Enter");
+        if(!closedDuringEntry)throw new Exception("Mouth closure still waits for the rest loop");
+        pose.SetPaused(true);await Delay(.15f);CaptureFace("early-closed");pose.SetPaused(false);
+        await Until(()=>pose.IsResting&&pose.RestFaceWeight>.99f);
         pose.SetPaused(true);await Delay(.15f);CaptureFace("face-closed");
         int layer=pose.Animator.GetLayerIndex("RestFace");pose.Animator.SetLayerWeight(layer,0);pose.Animator.Update(0);await Delay(.15f);var originalJaw=Joint(GameObject.Find("baby"),"jaw_jnt.41").localRotation;CaptureFace("face-original");
         pose.Animator.SetLayerWeight(layer,1);pose.Animator.Update(0);await Delay(.15f);var closedJaw=Joint(GameObject.Find("baby"),"jaw_jnt.41").localRotation;CaptureFace("face-closed");pose.SetPaused(false);
         view.BeginSleepSignals();await Until(()=>view.EmittedSleepLetters>=4);view.SetPaused(true);pose.SetPaused(true);
         string path=Folder+"/sleep-signals.png";if(File.Exists(path))File.Delete(path);ScreenCapture.CaptureScreenshot(path);await Until(()=>File.Exists(path));
-        var report=new{jawChangedDegrees=Quaternion.Angle(originalJaw,closedJaw),closedJaw=new{closedJaw.x,closedJaw.y,closedJaw.z,closedJaw.w},letters=view.EmittedSleepLetters,active=view.ActiveSleepLetters,faceWeight=pose.RestFaceWeight,restMode=pose.Animator.GetInteger("RestMode"),state=pose.Animator.GetCurrentAnimatorStateInfo(0).fullPathHash};
+        var report=new{closureSeconds,closedDuringEntry,jawChangedDegrees=Quaternion.Angle(originalJaw,closedJaw),closedJaw=new{closedJaw.x,closedJaw.y,closedJaw.z,closedJaw.w},letters=view.EmittedSleepLetters,active=view.ActiveSleepLetters,faceWeight=pose.RestFaceWeight,restMode=pose.Animator.GetInteger("RestMode"),state=pose.Animator.GetCurrentAnimatorStateInfo(0).fullPathHash};
         view.SetPaused(false);view.StopSleepSignals();pose.SetPaused(false);pose.WakeNaturally();await Until(()=>pose.IsIdle);activity.enabled=true;
         string json=JsonConvert.SerializeObject(report,Formatting.Indented);File.WriteAllText(Folder+"/visual-preview.json",json);return json;
     }

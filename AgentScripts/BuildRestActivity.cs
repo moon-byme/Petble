@@ -190,6 +190,8 @@ public static class BuildRestActivity
     {
         // Original procedural glyphs: no font, watermark or cloud outline.
         Save("Rest",512,512,p=>{
+            // A subtle inset preserves the composition while giving the largest glyph more air.
+            p=(p-new Vector2(-.015f,-.025f))/.95f;
             Color c=Color.clear;
             for(int i=0;i<3;i++)
             {

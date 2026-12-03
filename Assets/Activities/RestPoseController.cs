@@ -14,8 +14,17 @@ namespace Petble.Activities
         private void Update()
         {
             if(paused||!Ready||facialLayer<0)return;
-            float target=ownsRest&&IsResting?1:0;
+            // Close during the entry, retaining the existing gentle blend and final pose.
+            float target=ownsRest&&(IsEnteringRest||IsResting)?1:0;
             animator.SetLayerWeight(facialLayer,Mathf.MoveTowards(animator.GetLayerWeight(facialLayer),target,Mathf.Min(.1f,Time.unscaledDeltaTime)/facialBlendSeconds));
+        }
+        private bool IsEnteringRest
+        {
+            get
+            {
+                string state=restMode==1?"Base Layer.RestSide.Enter":"Base Layer.RestBelly.Enter";
+                return animator.GetCurrentAnimatorStateInfo(0).IsName(state)||(animator.IsInTransition(0)&&animator.GetNextAnimatorStateInfo(0).IsName(state));
+            }
         }
         public Animator Animator => animator;
         public bool IsIdle => Ready&&!animator.IsInTransition(0)&&animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Idle");

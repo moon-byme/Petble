@@ -78,6 +78,14 @@
       "evidence": null
     },
     {
+      "name": "Mouth closes during entry before the rest loop",
+      "passed": true,
+      "evidence": {
+        "secondsAfterSelection": 0.5981562000015401,
+        "weight": 0.9987075
+      }
+    },
+    {
       "name": "Verified RestSide loop completes activity",
       "passed": true,
       "evidence": null
@@ -301,6 +309,8 @@
     "sceneSaved": true
   },
   "faceComparison": {
+    "closureSeconds": 0.7005190000018047,
+    "closedDuringEntry": true,
     "jawChangedDegrees": 9.834185,
     "closedJaw": {
       "x": -0.06525677,
@@ -327,17 +337,14 @@
     }
   },
   "console": {
-    "baselineCursor": 9,
-    "finalCursor": 30,
+    "baselineCursor": 36,
+    "finalCursor": 37,
     "session": "01499a103ab84ef7a55c865475166eda",
     "compilationFailed": false,
-    "newPetbleRuntimeErrors": 0,
-    "newPipelineTransportErrorEntries": 8,
-    "newWarnings": [
-      "Unity AI Account API unavailable",
-      "Pipeline descriptor refresh failed: paging file too small"
-    ],
-    "visibleConsoleErrors": 2,
+    "newErrorEntries": 0,
+    "newWarningEntries": 0,
+    "visibleConsoleErrors": 0,
+    "visibleConsoleWarnings": 0,
     "cleared": false
   },
   "limitations": [
@@ -361,5 +368,36 @@
     "originalGameViewRestored": true,
     "runInBackground": false,
     "autoTick": false
+  },
+  "fineTuning": {
+    "icon": {
+      "beforeAlphaBounds": [
+        51,
+        77,
+        472,
+        424
+      ],
+      "afterAlphaBounds": [
+        57,
+        92,
+        457,
+        422
+      ],
+      "rightMarginPixelsBefore": 40,
+      "rightMarginPixelsAfter": 55,
+      "topMarginPixelsBefore": 77,
+      "topMarginPixelsAfter": 92,
+      "guidMetaUnchanged": true,
+      "alphaThreshold": 16,
+      "pixelOrigin": "top-left"
+    },
+    "uniformIconScale": 0.95,
+    "iconNormalizedOffset": [
+      -0.015,
+      -0.025
+    ],
+    "facialBlendSecondsUnchanged": 0.6,
+    "faceActiveDuringEnter": true,
+    "sceneBytesUnchanged": true
   }
 }

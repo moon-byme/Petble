@@ -41,6 +41,11 @@ namespace Petble.Activities
         private readonly Queue<RewardGrant> queue=new Queue<RewardGrant>();
         private RewardGrant grant;
         private Vector2[] starts;
+        private Mesh rewardPoseMesh;
+        private SkinnedMeshRenderer rewardRenderer;
+        private readonly List<Vector3> rewardVertices=new List<Vector3>();
+        private Rect rewardBodyRect,rewardFaceRect;
+        private readonly List<Vector2> rewardProjectedVertices=new List<Vector2>();
         private float clock,pulse,fill,visualTime;
         private int arrived,displayed;
         private bool animating,paused,originalCursorVisible,cursorOwned;
@@ -57,7 +62,7 @@ namespace Petble.Activities
         private void OnDisable()
         {
             if(progression!=null){progression.Awarded-=OnAward;progression.Reset-=ResetDisplay;}
-            RestoreCursor();queue.Clear();animating=false;StopSleepSignals();
+            RestoreCursor();queue.Clear();animating=false;StopSleepSignals();ReleaseRewardPoseMesh();
             if(tokenImages!=null)foreach(var item in tokenImages)if(item!=null)item.enabled=false;
             displayed=progression!=null&&progression.Model!=null?progression.Model.Total:0;
         }
@@ -159,15 +164,76 @@ namespace Petble.Activities
             if(cursorProgress!=null){cursorProgress.fillAmount=selector!=null?selector.Progress:0;cursorProgress.enabled=selector!=null&&selector.Progress>0;}
         }
         private void RestoreCursor(){if(cursorOwned){Cursor.visible=originalCursorVisible;cursorOwned=false;}}
+        private Rect CurrentRewardBodyRect()
+        {
+            if(rewardRenderer==null&&pose!=null&&pose.Animator!=null)rewardRenderer=pose.Animator.GetComponentInChildren<SkinnedMeshRenderer>();
+            if(rewardRenderer!=null)
+            {
+                if(rewardPoseMesh==null)rewardPoseMesh=new Mesh{name="RewardPoseSnapshot",hideFlags=HideFlags.HideAndDontSave};
+                // Read the current deformed pose once per reward, compensating the imported Renderer scale.
+                rewardRenderer.BakeMesh(rewardPoseMesh,true);rewardPoseMesh.GetVertices(rewardVertices);
+                Vector2 min=new Vector2(float.PositiveInfinity,float.PositiveInfinity),max=-min;
+                rewardProjectedVertices.Clear();
+                foreach(var vertex in rewardVertices)
+                {
+                    Vector3 point=worldCamera.WorldToScreenPoint(rewardRenderer.transform.TransformPoint(vertex));
+                    if(point.z<=0)continue;
+                    Vector2 local=Local(point);rewardProjectedVertices.Add(local);
+                    min=Vector2.Min(min,local);max=Vector2.Max(max,local);
+                }
+                if(!float.IsInfinity(min.x))
+                {
+                    Vector2 faceMin=new Vector2(float.PositiveInfinity,float.PositiveInfinity),faceMax=-faceMin;
+                    foreach(var joint in head.GetComponentsInChildren<Transform>(true))
+                    {Vector2 point=Local(worldCamera.WorldToScreenPoint(joint.position));faceMin=Vector2.Min(faceMin,point);faceMax=Vector2.Max(faceMax,point);}
+                    rewardFaceRect=Rect.MinMaxRect(faceMin.x-12,faceMin.y-12,faceMax.x+12,faceMax.y+12);
+                    return Rect.MinMaxRect(min.x,min.y,max.x,max.y);
+                }
+            }
+            Vector2 fallback=Local(worldCamera.WorldToScreenPoint(head.position));
+            return new Rect(fallback-new Vector2(120,70),new Vector2(240,140));
+        }
+        private void ReleaseRewardPoseMesh()
+        {
+            if(rewardPoseMesh==null)return;
+            if(Application.isPlaying)Destroy(rewardPoseMesh);else DestroyImmediate(rewardPoseMesh);
+            rewardPoseMesh=null;
+        }
+        private void OnDestroy()=>ReleaseRewardPoseMesh();
         private void BeginTokens(RewardGrant value)
         {
             grant=value;clock=0;arrived=0;animating=true;starts=new Vector2[value.Amount];
-            Vector3 screen=worldCamera.WorldToScreenPoint(head.position);
-            Vector2 origin=Local(screen);
-            Vector2[] offsets={new Vector2(-175,-110),new Vector2(180,-130),new Vector2(-205,-245),new Vector2(205,-255)};
+            rewardBodyRect=CurrentRewardBodyRect();Vector2 origin=rewardBodyRect.center;
+            Vector2 half=tokenImages[0].rectTransform.sizeDelta*.5f;
+            const float distanceScale=.6f,gap=12;
+            Vector2 radii=new Vector2(Mathf.Max(205*distanceScale,rewardBodyRect.width*.5f+half.x+gap),
+                Mathf.Max(255*distanceScale,rewardBodyRect.height*.5f+half.y+gap+floatSeconds*22));
+            float[] angles={53,130,193,317};
             for(int i=0;i<value.Amount;i++)
             {
-                starts[i]=Clamp(origin+offsets[i%offsets.Length],80);
+                float angle=angles[i%angles.Length]*Mathf.Deg2Rad;
+                Vector2 offset=new Vector2(Mathf.Cos(angle)*radii.x,Mathf.Sin(angle)*radii.y);
+                for(int attempt=0;attempt<12;attempt++)
+                {
+                    Vector2 point=origin+offset;
+                    Rect faceCheck=new Rect(point-half,half*2);
+                    Vector2 coreHalf=half*.65f+Vector2.one*4;
+                    Rect bodyCheck=new Rect(point-coreHalf,coreHalf*2+Vector2.up*(floatSeconds*22));
+                    bool blocked=faceCheck.Overlaps(rewardFaceRect);
+                    if(!blocked)foreach(var vertex in rewardProjectedVertices)if(bodyCheck.Contains(vertex)){blocked=true;break;}
+                    if(!blocked)break;
+                    offset*=1.06f;
+                }
+                starts[i]=origin+offset;
+            }
+            // Move the complete group at screen edges so clamping cannot merge two paws.
+            Vector2 low=Local(Screen.safeArea.min)+Vector2.one*80,high=Local(Screen.safeArea.max)-Vector2.one*80;
+            Vector2 groupMin=starts[0],groupMax=starts[0];
+            foreach(var point in starts){groupMin=Vector2.Min(groupMin,point);groupMax=Vector2.Max(groupMax,point);}
+            Vector2 shift=Vector2.Max(low-groupMin,Vector2.zero)+Vector2.Min(high-groupMax,Vector2.zero);
+            for(int i=0;i<value.Amount;i++)
+            {
+                starts[i]+=shift;
                 tokenImages[i].enabled=false;tokenImages[i].rectTransform.anchoredPosition=starts[i];
             }
         }

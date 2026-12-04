@@ -72,3 +72,5 @@ Procedimento manual e Inspector: [RestActivityAndProgression.md](RestActivityAnd
 Correção atual do pictograma e repouso lateral, com capturas para aprovação e limitação em retrato: [RestAppearanceCorrection.md](RestAppearanceCorrection.md).
 
 Refinamento atual: [Z individuais, despertar automático e boca fechada](SleepSignalsAndExpression.md), com 36 verificações do fluxo e 10 de progressão aprovadas. As capturas e descrições anteriores são históricas.
+
+Distribuição atual das recompensas: [patinhas ao redor do Shibi](RewardPawLayout.md), com nova captura e validação das posições.

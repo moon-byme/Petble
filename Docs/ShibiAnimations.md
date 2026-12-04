@@ -103,4 +103,4 @@ A atividade de descanso acrescenta uma terceira camada, RestFace, com peso padr�
 
 ## Suavização atual de RestSide.Enter
 
-O clipe bruto permanece com 1,458 s e curvas intactas. No Animator, Enter usa velocidade 0,6; a entrada a partir de Idle usa blend 0,24 s e a emenda para Rest, 0,28 s. O repouso estável foi atingido em 2,733 s. Demais estados, clipes, saída e camada facial preservados. Gravações, validação e reaplicação focada: [RestEntrySmoothing.md](RestEntrySmoothing.md).
+O clipe bruto permanece com 1,458 s e curvas intactas. No Animator, Enter usa velocidade 0,6489; a entrada a partir de Idle usa blend 0,24 s e a emenda para Rest, 0,28 s. O repouso estável foi atingido em 2,533 s. Demais estados, clipes, saída e camada facial preservados. Gravações, validação e reaplicação focada: [RestEntrySmoothing.md](RestEntrySmoothing.md).

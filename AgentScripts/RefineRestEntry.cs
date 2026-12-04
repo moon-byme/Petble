@@ -55,7 +55,7 @@ public static class RefineRestEntry
         if(EditorApplication.isPlaying)throw new Exception("Stop Play Mode");
         var enter=Side.states.Single(s=>s.state.name=="Enter").state;
         var idle=Controller.layers[0].stateMachine.states.Single(s=>s.state.name=="Idle").state;
-        enter.speed=.6f;
+        enter.speed=.6489f;
         var incoming=idle.transitions.Single(t=>t.destinationStateMachine==Side);incoming.duration=.24f;
         var outgoing=enter.transitions.Single(t=>t.destinationState!=null&&t.destinationState.name=="Rest");outgoing.duration=.28f;
         EditorUtility.SetDirty(enter);EditorUtility.SetDirty(incoming);EditorUtility.SetDirty(outgoing);AssetDatabase.SaveAssets();

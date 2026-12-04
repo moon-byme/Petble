@@ -75,4 +75,4 @@ Refinamento atual: [Z individuais, despertar automático e boca fechada](SleepSi
 
 Distribuição atual das recompensas: [patinhas ao redor do Shibi](RewardPawLayout.md), com nova captura e validação das posições.
 
-Entrada suavizada para avaliação: [gravações reais e relatório](RestEntrySmoothing.md), com 2,733 s até o repouso estável e limitações de contato da fonte documentadas.
+Entrada suavizada para avaliação: [gravações reais e relatório](RestEntrySmoothing.md), com 2,533 s até o repouso estável e limitações de contato da fonte documentadas.

@@ -47,14 +47,26 @@
     ]
   },
   "configuration": {
-    "speed": 0.6,
+    "speed": 0.6489,
     "incoming": 0.24,
     "outgoing": 0.28,
     "clip": 1.45833337,
-    "expectedEntrySeconds": 2.43055558
+    "expectedEntrySeconds": 2.24739313,
+    "speedAdjustments": [
+      {
+        "from": 0.6,
+        "relativeIncrease": 0.05,
+        "to": 0.63
+      },
+      {
+        "from": 0.63,
+        "relativeIncrease": 0.03,
+        "to": 0.6489
+      }
+    ]
   },
   "validation": {
-    "activeEntrySeconds": 2.733142399998542,
+    "activeEntrySeconds": 2.5504679000005126,
     "pauseFrozen": true,
     "mouthClosedAtRest": true,
     "rootPreserved": true,
@@ -170,7 +182,7 @@
       "name": "Mouth closes during entry before the rest loop",
       "passed": true,
       "evidence": {
-        "secondsAfterSelection": 0.6071861999989778,
+        "secondsAfterSelection": 0.6025879999997414,
         "weight": 1.0
       }
     },
@@ -376,15 +388,15 @@
   },
   "capture": {
     "beforeStableEntrySeconds": 1.56666672,
-    "stableEntrySeconds": 2.73333335,
-    "minimumMeshY": -121.453506,
+    "stableEntrySeconds": 2.5333333,
+    "minimumMeshY": -121.53437,
     "fps": 30,
     "frames": 180,
     "seconds": 6,
     "gifFrames": 90,
     "gifDurationMs": 6000,
     "beforePeakVerticalHeadSpeed": 67.15248000000003,
-    "afterPeakVerticalHeadSpeed": 46.87088999999972
+    "afterPeakVerticalHeadSpeed": 50.94978000000026
   },
   "protectedFilesUnchanged": {
     "Assets/Animations/Shibi/Clips/RestSideEnter.anim": true,
@@ -413,7 +425,9 @@
       "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. Artifacts/RestEntry/final.mp4",
       "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. Artifacts/RestEntry/final-detail.mp4"
     ],
-    "cleared": false
+    "cleared": false,
+    "followUpNoNewEntries": true,
+    "followUpCursor": 31
   },
   "editorCleanup": {
     "stopped": true,

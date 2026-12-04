@@ -1,0 +1,16 @@
+[
+  {
+    "x": 1280,
+    "y": 720,
+    "headVisible": true,
+    "zzzInside": true,
+    "restLoop": true
+  },
+  {
+    "x": 720,
+    "y": 1280,
+    "headVisible": true,
+    "zzzInside": true,
+    "restLoop": true
+  }
+]

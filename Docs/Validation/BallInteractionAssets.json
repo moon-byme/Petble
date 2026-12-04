@@ -1,0 +1,12 @@
+{
+  "originalTransforms": 236,
+  "fixedTransformsCompared": 235,
+  "drivenCanvasChanges": [
+    "/ShibiCommunication/"
+  ],
+  "changedTransforms": [],
+  "missingScripts": false,
+  "sceneSaved": true,
+  "ballPrefab": "Assets/Interaction/Ball.prefab",
+  "controller": "Assets/Animations/Shibi/Shibi.controller"
+}

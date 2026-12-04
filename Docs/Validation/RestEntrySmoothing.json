@@ -1,0 +1,439 @@
+{
+  "inspection": {
+    "length": 1.45833337,
+    "speed": 1.0,
+    "curveCount": 1260,
+    "keyCounts": [
+      2,
+      36
+    ],
+    "incoming": [
+      {
+        "duration": 0.16,
+        "hasFixedDuration": true,
+        "hasExitTime": false
+      }
+    ],
+    "outgoing": [
+      {
+        "duration": 0.08,
+        "exitTime": 1.0,
+        "hasExitTime": true,
+        "destination": "Rest"
+      }
+    ],
+    "paws": [
+      "L_foot_jnt.27",
+      "R_foot_jnt.17",
+      "L_hand_jnt.108",
+      "R_hand_jnt.118"
+    ],
+    "encoderConstructors": [
+      "Void .ctor(System.String, UnityEditor.Media.VideoTrackAttributes, UnityEditor.Media.AudioTrackAttributes[])",
+      "Void .ctor(System.String, UnityEditor.Media.VideoTrackEncoderAttributes, UnityEditor.Media.AudioTrackAttributes[])",
+      "Void .ctor(System.String, UnityEditor.Media.VideoTrackEncoderAttributes, UnityEditor.Media.AudioTrackAttributes)",
+      "Void .ctor(System.String, UnityEditor.Media.VideoTrackEncoderAttributes)",
+      "Void .ctor(System.String, UnityEditor.Media.VideoTrackAttributes, UnityEditor.Media.AudioTrackAttributes)",
+      "Void .ctor(System.String, UnityEditor.Media.VideoTrackAttributes)",
+      "Void .ctor(System.String, UnityEditor.Media.AudioTrackAttributes[])",
+      "Void .ctor(System.String, UnityEditor.Media.AudioTrackAttributes)"
+    ],
+    "videoFields": [
+      "frameRate:MediaRational",
+      "width:UInt32",
+      "height:UInt32",
+      "includeAlpha:Boolean",
+      "bitRateMode:VideoBitrateMode"
+    ]
+  },
+  "configuration": {
+    "speed": 0.6489,
+    "incoming": 0.24,
+    "outgoing": 0.28,
+    "clip": 1.45833337,
+    "expectedEntrySeconds": 2.24739313,
+    "speedAdjustments": [
+      {
+        "from": 0.6,
+        "relativeIncrease": 0.05,
+        "to": 0.63
+      },
+      {
+        "from": 0.63,
+        "relativeIncrease": 0.03,
+        "to": 0.6489
+      }
+    ]
+  },
+  "validation": {
+    "activeEntrySeconds": 2.5504679000005126,
+    "pauseFrozen": true,
+    "mouthClosedAtRest": true,
+    "rootPreserved": true,
+    "returnedToIdle": true,
+    "videos": [
+      {
+        "name": "before.mp4",
+        "width": 1280,
+        "height": 720,
+        "frameCount": 180,
+        "frameRate": 30.0,
+        "length": 6.0,
+        "prepared": true
+      },
+      {
+        "name": "final.mp4",
+        "width": 1280,
+        "height": 720,
+        "frameCount": 180,
+        "frameRate": 30.0,
+        "length": 6.0,
+        "prepared": true
+      },
+      {
+        "name": "final-detail.mp4",
+        "width": 384,
+        "height": 368,
+        "frameCount": 180,
+        "frameRate": 30.0,
+        "length": 6.0,
+        "prepared": true
+      }
+    ],
+    "captureDeltaRestored": true
+  },
+  "playModeChecks": [
+    {
+      "name": "Rest replaces automatic Play",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Ball objects retained inactive",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No response does not award or time out",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Menu placeholders do not complete or award",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancelling unanswered request grants nothing",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Missing pictogram prevents request safely",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Request can restart after cancellation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pointer already over target cannot auto-select",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Stale samples cannot select",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Leaving cancels dwell",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Tracking invalidity resets dwell",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Reacquisition over target requires exit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause prevents completion",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Resume requires exit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Selection clears cloud and halo",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Mouth closes during entry before the rest loop",
+      "passed": true,
+      "evidence": {
+        "secondsAfterSelection": 0.6025879999997414,
+        "weight": 1.0
+      }
+    },
+    {
+      "name": "Verified RestSide loop completes activity",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Isolated facial layer blends during rest",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Single Z travels diagonally, grows and fades",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Four distinct reward images are used",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Count advances on individual token arrivals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No duplicate receipt",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Free interval blocks repeat",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause freezes rest and interval",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause freezes sleep emissions",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Eight signals fade completely before natural wake",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake returns to Idle without another mission",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake is not cancellation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake cannot duplicate rewards",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Facial layer restores awake expression",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeat can be requested after seven seconds",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeated rest adds one token",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancel wakes through existing exit and hides signals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Technical events explicitly identify simulated input",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Re-enabling presentation preserves committed balance",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancel retains cooldown against rapid rest farming",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "progressionChecks": [
+    {
+      "name": "Starts 0/25, level 0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "First rest grants four",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Duplicate completion does not grant again",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Unimplemented and unknown activities rejected",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeated rest grants one",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Rest repetitions cannot bypass five-activity gate",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Five first completions alone give 20, no premature unlock",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Future enabled catalog unlocks exactly at 25 and all five",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Invalid receipt rejected",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Catalog mutation cannot change active model",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "floorProbe": {
+    "readableRoomMeshes": 86,
+    "samples": [
+      {
+        "frame": 35,
+        "minimum": -121.167992,
+        "floor": -121.142075,
+        "gap": -0.0259170532
+      },
+      {
+        "frame": 40,
+        "minimum": -121.306549,
+        "floor": -121.142075,
+        "gap": -0.164474487
+      },
+      {
+        "frame": 46,
+        "minimum": -121.471809,
+        "floor": -121.142067,
+        "gap": -0.329742432
+      },
+      {
+        "frame": 50,
+        "minimum": -121.286858,
+        "floor": -121.142075,
+        "gap": -0.14478302
+      },
+      {
+        "frame": 55,
+        "minimum": -121.19046,
+        "floor": -121.142082,
+        "gap": -0.04837799
+      },
+      {
+        "frame": 70,
+        "minimum": -121.258789,
+        "floor": -121.142082,
+        "gap": -0.116706848
+      },
+      {
+        "frame": 106,
+        "minimum": -121.264488,
+        "floor": -121.142082,
+        "gap": -0.122406006
+      }
+    ]
+  },
+  "capture": {
+    "beforeStableEntrySeconds": 1.56666672,
+    "stableEntrySeconds": 2.5333333,
+    "minimumMeshY": -121.53437,
+    "fps": 30,
+    "frames": 180,
+    "seconds": 6,
+    "gifFrames": 90,
+    "gifDurationMs": 6000,
+    "beforePeakVerticalHeadSpeed": 67.15248000000003,
+    "afterPeakVerticalHeadSpeed": 50.94978000000026
+  },
+  "protectedFilesUnchanged": {
+    "Assets/Animations/Shibi/Clips/RestSideEnter.anim": true,
+    "Assets/Animations/Shibi/Clips/RestSideEnter.anim.meta": true,
+    "Assets/Animations/Shibi/Shibi.controller.meta": true,
+    "Assets/Scenes/SampleScene.unity": true
+  },
+  "runtimePreservation": {
+    "originalTransforms": 243,
+    "drivenCanvasChanges": [
+      "ShibiCommunication/"
+    ],
+    "fixedChanges": [],
+    "missingScripts": false,
+    "ballRetainedInactive": true,
+    "sceneSaved": true
+  },
+  "console": {
+    "baselineCursor": 28,
+    "finalCursor": 31,
+    "session": "c43b295d0cf44a28abfd1e2203425d76",
+    "compilationFailed": false,
+    "newErrors": 0,
+    "newWarnings": [
+      "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. Artifacts/RestEntry/before.mp4",
+      "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. Artifacts/RestEntry/final.mp4",
+      "Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. Artifacts/RestEntry/final-detail.mp4"
+    ],
+    "cleared": false,
+    "followUpNoNewEntries": true,
+    "followUpCursor": 31
+  },
+  "editorCleanup": {
+    "stopped": true,
+    "gameViewRestored": true,
+    "runInBackground": false,
+    "autoTick": false,
+    "captureDeltaTime": 0
+  }
+}

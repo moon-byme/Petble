@@ -1,0 +1,320 @@
+{
+  "layoutValidation": {
+    "layout": {
+      "clearOfFace": true,
+      "clearOfBodyDuringFloat": true,
+      "noPawnOverlap": true,
+      "sizeUnchanged": true,
+      "usesRestingPose": true,
+      "previousMeanDistanceCanvas": 282.4870300292969,
+      "meanDistanceCanvas": 200.5616912841797,
+      "reductionPercent": 29.001451407032974,
+      "body": {
+        "x": -333.590027,
+        "y": -320.6097,
+        "width": 342.2111,
+        "height": 213.491867
+      },
+      "starts": [
+        {
+          "x": -29.4198456,
+          "y": -77.26041
+        },
+        {
+          "x": -304.6084,
+          "y": -82.83499
+        },
+        {
+          "x": -377.9231,
+          "y": -252.340729
+        },
+        {
+          "x": -0.778091431,
+          "y": -330.516785
+        }
+      ],
+      "floatSeconds": 0.65,
+      "flightSeconds": 1.15,
+      "tokenStagger": 0.16,
+      "source": "SyntheticTest",
+      "previousMaximumDistanceCanvas": 391.23744258605217,
+      "maximumDistanceCanvas": 218.8476111895273,
+      "maximumDistanceReductionPercent": 44.062712979882534
+    },
+    "arrivedTokens": 4,
+    "displayedPaws": 4,
+    "duplicateRejected": true,
+    "returnedToIdle": true
+  },
+  "playModeChecks": [
+    {
+      "name": "Rest replaces automatic Play",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Ball objects retained inactive",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No response does not award or time out",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Menu placeholders do not complete or award",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancelling unanswered request grants nothing",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Missing pictogram prevents request safely",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Request can restart after cancellation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pointer already over target cannot auto-select",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Stale samples cannot select",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Leaving cancels dwell",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Tracking invalidity resets dwell",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Reacquisition over target requires exit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause prevents completion",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Resume requires exit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Selection clears cloud and halo",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Mouth closes during entry before the rest loop",
+      "passed": true,
+      "evidence": {
+        "secondsAfterSelection": 0.6029379000010522,
+        "weight": 1.0
+      }
+    },
+    {
+      "name": "Verified RestSide loop completes activity",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Isolated facial layer blends during rest",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Single Z travels diagonally, grows and fades",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Four distinct reward images are used",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Count advances on individual token arrivals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No duplicate receipt",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Free interval blocks repeat",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause freezes rest and interval",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause freezes sleep emissions",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Eight signals fade completely before natural wake",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake returns to Idle without another mission",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake is not cancellation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake cannot duplicate rewards",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Facial layer restores awake expression",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeat can be requested after seven seconds",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeated rest adds one token",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancel wakes through existing exit and hides signals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Technical events explicitly identify simulated input",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Re-enabling presentation preserves committed balance",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancel retains cooldown against rapid rest farming",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "progressionChecks": [
+    {
+      "name": "Starts 0/25, level 0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "First rest grants four",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Duplicate completion does not grant again",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Unimplemented and unknown activities rejected",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeated rest grants one",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Rest repetitions cannot bypass five-activity gate",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Five first completions alone give 20, no premature unlock",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Future enabled catalog unlocks exactly at 25 and all five",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Invalid receipt rejected",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Catalog mutation cannot change active model",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "runtimePreservation": {
+    "originalTransforms": 243,
+    "drivenCanvasChanges": [
+      "ShibiCommunication/"
+    ],
+    "fixedChanges": [],
+    "missingScripts": false,
+    "ballRetainedInactive": true,
+    "sceneSaved": true
+  },
+  "animationMethodByteIdentical": true,
+  "console": {
+    "baselineCursor": 6,
+    "finalCursor": 28,
+    "session": "c43b295d0cf44a28abfd1e2203425d76",
+    "compilationFailed": false,
+    "newErrors": 0,
+    "newWarnings": [
+      "Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus."
+    ],
+    "visibleErrors": 0,
+    "cleared": false
+  },
+  "resolution": [
+    1280,
+    720
+  ],
+  "input": "SyntheticTest",
+  "editorCleanup": {
+    "playMode": "stopped",
+    "gameViewRestored": true,
+    "runInBackground": false,
+    "autoTick": false
+  }
+}

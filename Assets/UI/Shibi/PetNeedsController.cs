@@ -11,6 +11,8 @@ namespace Petble.Communication
         [SerializeField] private ThoughtBubbleController thoughtBubble;
         [SerializeField] private Animator animator;
         [SerializeField] private Sprite playPictogram;
+        [SerializeField] private Sprite restPictogram;
+        private PetNeedType currentNeed;
         [SerializeField] private bool requestPlayOnEnable = true;
         [SerializeField, Min(0)] private float initialDelay = 1.5f;
         [SerializeField, Min(-1)] private float playRequestDuration = -1;
@@ -22,7 +24,7 @@ namespace Petble.Communication
         private bool hasTailParameter, ownsTail, active, paused, startupPending;
         private float startupRemaining;
 
-        public PetNeedType? ActiveNeed => active ? PetNeedType.Play : (PetNeedType?)null;
+        public PetNeedType? ActiveNeed => active ? currentNeed : (PetNeedType?)null;
         public PetNeedsState State => paused ? PetNeedsState.Paused : active ? PetNeedsState.Requesting : PetNeedsState.Idle;
         public ThoughtBubbleController ThoughtBubble => thoughtBubble;
         public Sprite PlayPictogram => playPictogram;
@@ -63,12 +65,15 @@ namespace Petble.Communication
         public bool TryRequest(PetNeedType need)
         {
             // Other enum values are architecture only. No simultaneous needs or pending queue.
-            if (need != PetNeedType.Play || !isActiveAndEnabled || paused || active) return false;
+            if ((need != PetNeedType.Play && need != PetNeedType.Rest) || !isActiveAndEnabled || paused || active) return false;
             startupPending = false;
-            if (thoughtBubble == null || playPictogram == null || !IsBodyIdle ||
-                !thoughtBubble.Show(playPictogram, playRequestDuration)) return false;
-            active = true;
-            if (reinforcePlayWithTail && animator != null && hasTailParameter && !animator.GetBool(TailWag))
+            Sprite icon=need==PetNeedType.Rest?restPictogram:playPictogram;
+            bool stableRest=need==PetNeedType.Rest&&animator!=null&&animator.isInitialized&&!animator.IsInTransition(0)&&
+                (animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestBelly.Rest")||animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Rest"));
+            if (thoughtBubble == null || icon == null || (!IsBodyIdle&&!stableRest) ||
+                !thoughtBubble.Show(icon, playRequestDuration)) return false;
+            currentNeed=need; active = true;
+            if (need==PetNeedType.Play && reinforcePlayWithTail && animator != null && hasTailParameter && !animator.GetBool(TailWag))
             { ownsTail = true; animator.SetBool(TailWag, true); }
             return true;
         }

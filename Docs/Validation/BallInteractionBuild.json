@@ -1,0 +1,13 @@
+{
+  "prefab": "Assets/Interaction/Ball.prefab",
+  "position": "(-274.544281, -117.612061, -199.6691)",
+  "floor": "(-274.544281, -121.142059, -199.6691)",
+  "visualDiameter": 7.0,
+  "interactionRadiusReferencePixels": 92,
+  "dwellSeconds": 1.0,
+  "viewport": "(0.6116997, 0.244940579, 59.47055)",
+  "existingTransformsPreserved": 236,
+  "originalCameraUnchanged": true,
+  "proceduralMeshVertices": 6305,
+  "triangles": 12288
+}

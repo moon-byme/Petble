@@ -1,0 +1,267 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: RestFace
+  m_Mask: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000u
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Playful dog
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/geo.1
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/geo.1/shiba_inu.2
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/Mesh_0
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/central_corrective.34
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/L_ankle_jnt.26
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/L_ankle_jnt.26/L_foot_jnt.27
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/L_ankle_jnt.26/L_foot_jnt.27/LB_toes_jnt.28
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/L_ankle_jnt.26/L_foot_jnt.27/LB_toes_jnt.28/LB_index_jnt.32
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/L_ankle_jnt.26/L_foot_jnt.27/LB_toes_jnt.28/LB_mid_jnt.31
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/L_ankle_jnt.26/L_foot_jnt.27/LB_toes_jnt.28/LB_pinkie_jnt.30
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/L_ankle_jnt.26/L_foot_jnt.27/LB_toes_jnt.28/LB_ring_jnt.29
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/L_hip_jnt.24/L_knee_jnt.25/l_leg_corrective.33
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/R_ankle_jnt.16
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/R_ankle_jnt.16/R_foot_jnt.17
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/R_ankle_jnt.16/R_foot_jnt.17/RB_toes_jnt.18
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/R_ankle_jnt.16/R_foot_jnt.17/RB_toes_jnt.18/RB_index_jnt.22
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/R_ankle_jnt.16/R_foot_jnt.17/RB_toes_jnt.18/RB_mid_jnt.21
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/R_ankle_jnt.16/R_foot_jnt.17/RB_toes_jnt.18/RB_pinkie_jnt.20
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/R_ankle_jnt.16/R_foot_jnt.17/RB_toes_jnt.18/RB_ring_jnt.19
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/R_hip_jnt.14/R_knee_jnt.15/r_leg_corrective.23
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/tail_1_jnt.7
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/tail_1_jnt.7/tail_2_jnt.8
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/tail_1_jnt.7/tail_2_jnt.8/tail_3_jnt.9
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/tail_1_jnt.7/tail_2_jnt.8/tail_3_jnt.9/tail_4_jnt.10
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/tail_1_jnt.7/tail_2_jnt.8/tail_3_jnt.9/tail_4_jnt.10/tail_5_jnt.11
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/tail_1_jnt.7/tail_2_jnt.8/tail_3_jnt.9/tail_4_jnt.10/tail_5_jnt.11/tail_6_jnt.12
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/pelvis_jnt.6/tail_1_jnt.7/tail_2_jnt.8/tail_3_jnt.9/tail_4_jnt.10/tail_5_jnt.11/tail_6_jnt.12/tail_7_jnt.13
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/breathe_jnt.124
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106/L_wrist_jnt.107
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106/L_wrist_jnt.107/L_hand_jnt.108
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106/L_wrist_jnt.107/L_hand_jnt.108/LF_toes_jnt.109
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106/L_wrist_jnt.107/L_hand_jnt.108/LF_toes_jnt.109/LF_index_jnt.113
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106/L_wrist_jnt.107/L_hand_jnt.108/LF_toes_jnt.109/LF_mid_jnt.112
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106/L_wrist_jnt.107/L_hand_jnt.108/LF_toes_jnt.109/LF_pinkie_jnt.110
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/L_clavicle_jnt.104/L_shoulder_jnt.105/L_elbow_jnt.106/L_wrist_jnt.107/L_hand_jnt.108/LF_toes_jnt.109/LF_ring_jnt.111
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_fat_jnt.103
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41
+    m_Weight: 1
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/L_lower_lip_1_jnt.53
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/L_lower_lip_2_jnt.54
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/L_lower_lip_3_jnt.55
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/L_lower_lip_4_jnt.56
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/L_lower_lip_5_jnt.57
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/R_lower_lip_1_jnt.52
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/R_lower_lip_2_jnt.51
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/R_lower_lip_3_jnt.50
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/R_lower_lip_4_jnt.49
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/R_lower_lip_5_jnt.48
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/tongue_1_jnt.42
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/tongue_1_jnt.42/tongue_2_jnt.43
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/tongue_1_jnt.42/tongue_2_jnt.43/tongue_3_jnt.44
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/tongue_1_jnt.42/tongue_2_jnt.43/tongue_3_jnt.44/tongue_4_jnt.45
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/tongue_1_jnt.42/tongue_2_jnt.43/tongue_3_jnt.44/tongue_4_jnt.45/tongue_5_jnt.46
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41/tongue_1_jnt.42/tongue_2_jnt.43/tongue_3_jnt.44/tongue_4_jnt.45/tongue_5_jnt.46/tongue_6_jnt.47
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_brow_1_jnt.81
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_brow_2_jnt.80
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_brow_3_jnt.79
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_brow_4_jnt.78
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_brow_5_jnt.77
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_ear_base_jnt.66
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_ear_base_jnt.66/L_ear_tip_jnt.67
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_eye_jnt.71
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_lower_lid_base_jnt.62
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_lower_lid_base_jnt.62/L_lower_lid_jnt.63
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_mouth_corner_jnt.97
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_squint_jnt.59
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_upper_lid_base_jnt.60
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_upper_lid_base_jnt.60/L_upper_lid_jnt.61
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_upperlip_1_jnt.92
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_upperlip_2_jnt.93
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_upperlip_3_jnt.94
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_upperlip_4_jnt.95
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_upperlip_5_jnt.96
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_whisker_base_jnt.101
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/L_whisker_base_jnt.101/L_whisker_tip_jnt.102
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/nose_jnt.68
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/nose_jnt.68/L_nostril_jnt.70
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/nose_jnt.68/R_nostril_jnt.69
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_brow_1_jnt.82
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_brow_2_jnt.83
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_brow_3_jnt.84
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_brow_4_jnt.85
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_brow_5_jnt.86
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_ear_base_jnt.64
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_ear_base_jnt.64/R_ear_tip_jnt.65
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_eye_jnt.72
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_lower_lid_base_jnt.75
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_lower_lid_base_jnt.75/R_lower_lid_jnt.76
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_mouth_corner_jnt.98
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_squint_jnt.58
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_upper_lid_base_jnt.73
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_upper_lid_base_jnt.73/R_upper_lid_jnt.74
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_upperlip_1_jnt.91
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_upperlip_2_jnt.90
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_upperlip_3_jnt.89
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_upperlip_4_jnt.88
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_upperlip_5_jnt.87
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_whisker_base_jnt.99
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/R_whisker_base_jnt.99/R_whisker_tip_jnt.100
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116/R_wrist_jnt.117
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116/R_wrist_jnt.117/R_hand_jnt.118
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116/R_wrist_jnt.117/R_hand_jnt.118/RF_toes_jnt.119
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116/R_wrist_jnt.117/R_hand_jnt.118/RF_toes_jnt.119/RF_index_jnt.123
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116/R_wrist_jnt.117/R_hand_jnt.118/RF_toes_jnt.119/RF_mid_jnt.122
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116/R_wrist_jnt.117/R_hand_jnt.118/RF_toes_jnt.119/RF_pinkie_jnt.120
+    m_Weight: 0
+  - m_Path: Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/R_clavicle_jnt.114/R_shoulder_jnt.115/R_elbow_jnt.116/R_wrist_jnt.117/R_hand_jnt.118/RF_toes_jnt.119/RF_ring_jnt.121
+    m_Weight: 0

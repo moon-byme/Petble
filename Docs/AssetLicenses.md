@@ -38,3 +38,11 @@ A cópia no repositório privado da titular serve à preservação do projeto, s
 Assets/TutorialInfo e Assets/Settings vieram do template Unity URP. Manter as condições aplicáveis ao Unity e ao conteúdo do template; elas não concedem direitos sobre os modelos externos.
 
 O repositório moon-byme/Petble foi confirmado como privado. A verificação autoriza o fluxo solicitado de preservação privada, não a redistribuição pública do quarto. Não publicar credenciais, dados de participantes ou caches.
+
+## Interface de descanso e progressão
+
+Os pictogramas, contornos, halo, cursor e patinhas desta etapa foram gerados proceduralmente no Unity por AgentScripts/BuildRestActivity.cs, como arte própria do projeto. As imagens fornecidas pela responsável foram referências de composição; não foram incorporadas como assets. Nenhum modelo do quarto foi usado em geração de imagens por IA.
+
+Os recursos TextMesh Pro foram importados do pacote uGUI 2.6.0 já instalado, sem adicionar ou atualizar pacotes. A fonte Liberation Sans acompanha SIL Open Font License 1.1; o aviso integral é preservado em Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt. Manter também os avisos e termos dos recursos oficiais Unity/TMP. Essa importação não altera as licenças dos modelos originais.
+
+O envio desta etapa permanece limitado ao repositório privado da titular.

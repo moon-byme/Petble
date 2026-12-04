@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Starts 0/25, level 0",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "First rest grants four",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Duplicate completion does not grant again",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Unimplemented and unknown activities rejected",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Repeated rest grants one",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Rest repetitions cannot bypass five-activity gate",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Five first completions alone give 20, no premature unlock",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Future enabled catalog unlocks exactly at 25 and all five",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Invalid receipt rejected",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Catalog mutation cannot change active model",
+    "passed": true,
+    "evidence": null
+  }
+]

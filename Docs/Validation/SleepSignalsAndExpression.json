@@ -1,0 +1,403 @@
+{
+  "unityVersion": "6000.6.3f1",
+  "branch": "feature/rest-activity-and-progression",
+  "playModeChecks": [
+    {
+      "name": "Rest replaces automatic Play",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Ball objects retained inactive",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No response does not award or time out",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Menu placeholders do not complete or award",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancelling unanswered request grants nothing",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Missing pictogram prevents request safely",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Request can restart after cancellation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pointer already over target cannot auto-select",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Stale samples cannot select",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Leaving cancels dwell",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Tracking invalidity resets dwell",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Reacquisition over target requires exit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause prevents completion",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Resume requires exit",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Selection clears cloud and halo",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Mouth closes during entry before the rest loop",
+      "passed": true,
+      "evidence": {
+        "secondsAfterSelection": 0.5981562000015401,
+        "weight": 0.9987075
+      }
+    },
+    {
+      "name": "Verified RestSide loop completes activity",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Isolated facial layer blends during rest",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Single Z travels diagonally, grows and fades",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Four distinct reward images are used",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Count advances on individual token arrivals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "No duplicate receipt",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Free interval blocks repeat",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause freezes rest and interval",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Pause freezes sleep emissions",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Eight signals fade completely before natural wake",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake returns to Idle without another mission",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake is not cancellation",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Natural wake cannot duplicate rewards",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Facial layer restores awake expression",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeat can be requested after seven seconds",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeated rest adds one token",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancel wakes through existing exit and hides signals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Technical events explicitly identify simulated input",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Re-enabling presentation preserves committed balance",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Cancel retains cooldown against rapid rest farming",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "progressionChecks": [
+    {
+      "name": "Starts 0/25, level 0",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "First rest grants four",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Duplicate completion does not grant again",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Unimplemented and unknown activities rejected",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Repeated rest grants one",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Rest repetitions cannot bypass five-activity gate",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Five first completions alone give 20, no premature unlock",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Future enabled catalog unlocks exactly at 25 and all five",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Invalid receipt rejected",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "Catalog mutation cannot change active model",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "rig": {
+    "jointCount": 121,
+    "blendShapes": 0,
+    "jaw": "jaw_jnt.41",
+    "jawPath": "Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41",
+    "sideJaw": {
+      "x": 0.007551192,
+      "y": 0.03650892,
+      "z": -0.0300260279,
+      "w": 0.9988536
+    },
+    "minimumLipGapFrame": 341,
+    "minimumLipGapSourceSeconds": 14.208333,
+    "minimumLipGap": 0.337405056,
+    "closedJaw": {
+      "x": -0.06525675,
+      "y": 0.0008591504,
+      "z": -0.00196045917,
+      "w": 0.9978662
+    },
+    "facialJoints": [
+      "jaw_jnt.41",
+      "L_lower_lip_1_jnt.53",
+      "L_lower_lip_2_jnt.54",
+      "L_lower_lip_3_jnt.55",
+      "L_lower_lip_4_jnt.56",
+      "L_lower_lip_5_jnt.57",
+      "R_lower_lip_1_jnt.52",
+      "R_lower_lip_2_jnt.51",
+      "R_lower_lip_3_jnt.50",
+      "R_lower_lip_4_jnt.49",
+      "R_lower_lip_5_jnt.48",
+      "tongue_1_jnt.42",
+      "tongue_2_jnt.43",
+      "tongue_3_jnt.44",
+      "tongue_4_jnt.45",
+      "tongue_5_jnt.46",
+      "tongue_6_jnt.47",
+      "L_eye_jnt.71",
+      "L_lower_lid_base_jnt.62",
+      "L_lower_lid_jnt.63",
+      "L_upper_lid_base_jnt.60",
+      "L_upper_lid_jnt.61",
+      "L_upperlip_1_jnt.92",
+      "L_upperlip_2_jnt.93",
+      "L_upperlip_3_jnt.94",
+      "L_upperlip_4_jnt.95",
+      "L_upperlip_5_jnt.96",
+      "R_eye_jnt.72",
+      "R_lower_lid_base_jnt.75",
+      "R_lower_lid_jnt.76",
+      "R_upper_lid_base_jnt.73",
+      "R_upper_lid_jnt.74",
+      "R_upperlip_1_jnt.91",
+      "R_upperlip_2_jnt.90",
+      "R_upperlip_3_jnt.89",
+      "R_upperlip_4_jnt.88",
+      "R_upperlip_5_jnt.87"
+    ]
+  },
+  "configuration": {
+    "faceLayer": 2,
+    "path": "Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41",
+    "curves": 4,
+    "maskActive": [
+      "Playful dog/Playful dog Skeleton/skeletal.3/root.4/COG_jnt.5/spine_1_jnt.35/spine_2_jnt.36/chest_jnt.37/neck_base_jnt.38/neck_mid_jnt.39/head_jnt.40/jaw_jnt.41"
+    ],
+    "letters": 8,
+    "sceneSaved": true
+  },
+  "faceComparison": {
+    "closureSeconds": 0.7005190000018047,
+    "closedDuringEntry": true,
+    "jawChangedDegrees": 9.834185,
+    "closedJaw": {
+      "x": -0.06525677,
+      "y": 0.0008591504,
+      "z": -0.00196045963,
+      "w": 0.9978662
+    },
+    "letters": 4,
+    "active": 4,
+    "faceWeight": 1.0,
+    "restMode": 1,
+    "state": 1306021081
+  },
+  "preservation": {
+    "changedExistingControllerObjects": [
+      "9100000"
+    ],
+    "originalScene3DTransforms": 8,
+    "changedOriginal3DTransforms": [],
+    "restMetaPreserved": true,
+    "models": {
+      "Assets\\Molder\\Dog\\baby.glb": "c1217ae166550540b30641424d1f834b4461e5d1c1e0ed27407c65a92183b3eb",
+      "Assets\\Molder\\Room\\room_clean.glb": "e9fb1ab17528c2253aeffe197756d99b54cd836333589683da56acce460998d8"
+    }
+  },
+  "console": {
+    "baselineCursor": 36,
+    "finalCursor": 37,
+    "session": "01499a103ab84ef7a55c865475166eda",
+    "compilationFailed": false,
+    "newErrorEntries": 0,
+    "newWarningEntries": 0,
+    "visibleConsoleErrors": 0,
+    "visibleConsoleWarnings": 0,
+    "cleared": false
+  },
+  "limitations": [
+    "No player build performed",
+    "SyntheticTest input; no real motor tracking",
+    "Original camera preserved; prior portrait muzzle crop remains",
+    "Eyes and eyelids unchanged"
+  ],
+  "runtimePreservation": {
+    "originalTransforms": 243,
+    "drivenCanvasChanges": [
+      "ShibiCommunication/"
+    ],
+    "fixedChanges": [],
+    "missingScripts": false,
+    "ballRetainedInactive": true,
+    "sceneSaved": true
+  },
+  "editorCleanup": {
+    "playMode": "stopped",
+    "originalGameViewRestored": true,
+    "runInBackground": false,
+    "autoTick": false
+  },
+  "fineTuning": {
+    "icon": {
+      "beforeAlphaBounds": [
+        51,
+        77,
+        472,
+        424
+      ],
+      "afterAlphaBounds": [
+        57,
+        92,
+        457,
+        422
+      ],
+      "rightMarginPixelsBefore": 40,
+      "rightMarginPixelsAfter": 55,
+      "topMarginPixelsBefore": 77,
+      "topMarginPixelsAfter": 92,
+      "guidMetaUnchanged": true,
+      "alphaThreshold": 16,
+      "pixelOrigin": "top-left"
+    },
+    "uniformIconScale": 0.95,
+    "iconNormalizedOffset": [
+      -0.015,
+      -0.025
+    ],
+    "facialBlendSecondsUnchanged": 0.6,
+    "faceActiveDuringEnter": true,
+    "sceneBytesUnchanged": true
+  }
+}

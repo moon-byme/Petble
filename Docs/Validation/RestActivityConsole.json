@@ -1,0 +1,50 @@
+{
+  "validationDate": "2026-12-02",
+  "baseline": {
+    "session": "3ca89a4471de42b3928cb606f624c52e",
+    "cursor": 9,
+    "capturedErrors": 2,
+    "capturedWarnings": 1,
+    "compilationFailed": false,
+    "issues": [
+      "Burst compiler server failed to start: named pipe unavailable (two startup errors).",
+      "Unity AI Account API unavailable (one startup warning)."
+    ]
+  },
+  "final": {
+    "cursor": 11,
+    "capturedCounts": {
+      "error": 2,
+      "warn": 3,
+      "log": 6
+    },
+    "groundTruth": {
+      "sampledUtc": "2026-12-02T17:18:16.1133065Z",
+      "ageMs": 55,
+      "compilationFailed": false,
+      "compiling": false,
+      "consoleErrors": 0,
+      "consoleWarnings": 0,
+      "consoleLogs": 0,
+      "seeded": true
+    },
+    "editor": {
+      "status": "ready",
+      "playMode": "stopped",
+      "runInBackground": false,
+      "compiling": false
+    }
+  },
+  "newErrors": [],
+  "newWarnings": [
+    {
+      "seq": 10,
+      "category": "Unity AI authentication refresh timeout; cached account access used."
+    },
+    {
+      "seq": 11,
+      "category": "Unity AI authentication refresh timeout; cached account access used."
+    }
+  ],
+  "consoleClearedByAgent": false
+}

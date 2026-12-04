@@ -1,0 +1,142 @@
+[
+  {
+    "name": "Rest replaces automatic Play",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Ball objects retained inactive",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "No response does not award or time out",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Menu placeholders do not complete or award",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Cancelling unanswered request grants nothing",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Missing pictogram prevents request safely",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Request can restart after cancellation",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Pointer already over target cannot auto-select",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Stale samples cannot select",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Leaving cancels dwell",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Tracking invalidity resets dwell",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Reacquisition over target requires exit",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Pause prevents completion",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Resume requires exit",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Selection clears cloud and halo",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Verified RestSide loop completes activity",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Four distinct reward images are used",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Count advances on individual token arrivals",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "No duplicate receipt",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Free interval blocks repeat",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Pause freezes rest and interval",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Rest stays lying, no automatic rigid next mission",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Repeat can be requested after seven seconds",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Repeated rest adds one token",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Cancel wakes through existing exit",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Technical events explicitly identify simulated input",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Re-enabling presentation preserves committed balance",
+    "passed": true,
+    "evidence": null
+  },
+  {
+    "name": "Cancel retains cooldown against rapid rest farming",
+    "passed": true,
+    "evidence": null
+  }
+]

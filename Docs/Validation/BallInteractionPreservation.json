@@ -1,0 +1,20 @@
+{
+  "baselineCommit": "adc35f95f62f6b1a220674a3d6202f29e6470e45",
+  "baselineAssetFiles": 96,
+  "originalAssetMismatches": [],
+  "originalMetaFiles": 56,
+  "changedFiles": [
+    ".gitattributes",
+    "Assets/Scenes/SampleScene.unity"
+  ],
+  "textEolOnly": [
+    "Docs/Validation/ShibiCommunicationAssets.json",
+    "Docs/Validation/ShibiCommunicationBuild.json",
+    "Docs/Validation/ShibiCommunicationPlayMode.json",
+    "Docs/Validation/ShibiCommunicationPreservation.json",
+    "Docs/Validation/ShibiCommunicationResolutions.json",
+    "Docs/Validation/ShibiPreservation.json"
+  ],
+  "originalCanvasSerializedTransformPreserved": true,
+  "urpAutomaticFolderMetadataRestored": true
+}

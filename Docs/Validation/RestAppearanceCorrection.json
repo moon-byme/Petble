@@ -1,0 +1,30 @@
+{
+  "spriteGuid": "2a18d7c1173270e4e8b76eb5da593320",
+  "spriteFileId": 21300000,
+  "spriteMetaByteIdentical": true,
+  "onlySceneChange": "RestPoseController.restMode: 2 to 1",
+  "animationAssetsAndModelsUnchanged": true,
+  "selectionRewardsProgressionAndBubbleCodeUnchanged": true,
+  "preview": {
+    "entered": true,
+    "exited": true,
+    "returnedToIdle": true,
+    "idleHeadY": -102.710793,
+    "sideHeadY": -117.69471,
+    "rootPositionUnchanged": true,
+    "rootScaleUnchanged": true
+  },
+  "regressionChecksPassed": 28,
+  "landscapePoseComplete": true,
+  "portrait720x1280MuzzleClipped": true,
+  "console": {
+    "compilationFailed": false,
+    "visibleErrors": 0,
+    "visibleWarnings": 1,
+    "warningCategory": "Pipeline descriptor refresh access denied"
+  },
+  "modelAssetSha256": {
+    "Assets/Molder/Dog/baby.glb": "c1217ae166550540b30641424d1f834b4461e5d1c1e0ed27407c65a92183b3eb",
+    "Assets/Molder/Room/room_clean.glb": "e9fb1ab17528c2253aeffe197756d99b54cd836333589683da56acce460998d8"
+  }
+}

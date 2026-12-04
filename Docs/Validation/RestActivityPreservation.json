@@ -1,0 +1,12 @@
+{
+  "base": "6eb37c51a378731e74e23703f5004c6fcd638190",
+  "serializedOriginalTransformsCameraAndLightsUnchanged": true,
+  "changedOriginalBlockIds": [],
+  "changedExistingMetaFiles": [],
+  "changedProtectedAssets": [],
+  "glbSha256": {
+    "Assets/Molder/Dog/baby.glb": "c1217ae166550540b30641424d1f834b4461e5d1c1e0ed27407c65a92183b3eb",
+    "Assets/Molder/Room/room_clean.glb": "e9fb1ab17528c2253aeffe197756d99b54cd836333589683da56acce460998d8"
+  },
+  "originalRendererMeshAnimatorAndRenderSettingsUnchanged": true
+}

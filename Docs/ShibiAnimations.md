@@ -100,3 +100,7 @@ Artifacts/Shibi contém os relatórios locais detalhados e as prévias, ignorado
 ## Expressão de repouso — camada opcional RestFace
 
 A atividade de descanso acrescenta uma terceira camada, RestFace, com peso padrão zero e AvatarMask somente em jaw_jnt.41. RestMouthClosed.anim contém quatro curvas constantes de rotação local, derivadas do quadro 341 da PixCap original (24 fps). RestPoseController mistura o peso durante o repouso e o restaura a zero no despertar. As duas camadas anteriores, parâmetros e clipes corporais permanecem preservados. Inspeção do rig, configuração e capturas: [SleepSignalsAndExpression.md](SleepSignalsAndExpression.md).
+
+## Suavização atual de RestSide.Enter
+
+O clipe bruto permanece com 1,458 s e curvas intactas. No Animator, Enter usa velocidade 0,6; a entrada a partir de Idle usa blend 0,24 s e a emenda para Rest, 0,28 s. O repouso estável foi atingido em 2,733 s. Demais estados, clipes, saída e camada facial preservados. Gravações, validação e reaplicação focada: [RestEntrySmoothing.md](RestEntrySmoothing.md).

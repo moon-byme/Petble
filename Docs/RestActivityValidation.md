@@ -74,3 +74,5 @@ Correção atual do pictograma e repouso lateral, com capturas para aprovação 
 Refinamento atual: [Z individuais, despertar automático e boca fechada](SleepSignalsAndExpression.md), com 36 verificações do fluxo e 10 de progressão aprovadas. As capturas e descrições anteriores são históricas.
 
 Distribuição atual das recompensas: [patinhas ao redor do Shibi](RewardPawLayout.md), com nova captura e validação das posições.
+
+Entrada suavizada para avaliação: [gravações reais e relatório](RestEntrySmoothing.md), com 2,733 s até o repouso estável e limitações de contato da fonte documentadas.

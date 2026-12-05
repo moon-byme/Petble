@@ -8,6 +8,7 @@ namespace Petble.Activities
     {
         private static readonly string[] Ids={"rest","affection","give-paw","music","play"};
         private const float Spacing=134, RowWidth=652, RowHeight=123;
+        private const float PictogramScale=1.16f;
         private readonly RectTransform canvas,root,pawItem;
         private Rect safeArea;
         private Vector2 canvasSize;
@@ -31,6 +32,9 @@ namespace Petble.Activities
                 item.SetParent(root,false);
                 item.anchorMin=item.anchorMax=Vector2.zero;
                 item.anchoredPosition=new Vector2(58+i*Spacing,58);
+                var pictogram=item.Find("Icon").GetComponent<Image>();
+                pictogram.rectTransform.sizeDelta*=PictogramScale;
+                pictogram.preserveAspect=true;
                 item.gameObject.SetActive(true);
             }
 
@@ -42,7 +46,6 @@ namespace Petble.Activities
             var copy=UnityEngine.Object.Instantiate(original);
             var image=copy.Find("Icon").GetComponent<Image>();
             image.sprite=icon;
-            image.preserveAspect=true;
             return copy;
         }
 

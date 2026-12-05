@@ -107,14 +107,14 @@ public static class ValidateRestActivity
         Check("Pause prevents completion",activity.State==RestActivityState.Paused&&Progress.Model.Total==0&&Pose.Animator.speed==0);
         activity.Resume();await Wait(.3f);Check("Resume requires exit",!activity.Selector.IsArmed);
         string rewardedAttempt=activity.AttemptId;
-        await Arm(pointer);await Hover(pointer,()=>activity.State==RestActivityState.EnteringRest||activity.State==RestActivityState.FreeInterval);
+        await Arm(pointer);await Hover(pointer,()=>activity.State==RestActivityState.EnteringRest||activity.State==RestActivityState.Resting);
         Check("Selection clears cloud and halo",UnityEngine.Object.FindAnyObjectByType<PetNeedsController>().ActiveNeed==null&&!Target.Available);
         double closureStarted=Time.realtimeSinceStartupAsDouble;
         await Until(()=>Pose.RestFaceWeight>.99f);
         Check("Mouth closes during entry before the rest loop",!Pose.IsResting&&Pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Enter"),new{secondsAfterSelection=Time.realtimeSinceStartupAsDouble-closureStarted,weight=Pose.RestFaceWeight});
         await Capture("early-mouth-closure");
         await Until(()=>Progress.Model.Total==4);
-        Check("Verified RestSide loop completes activity",Pose.IsResting&&Pose.Animator.GetInteger("RestMode")==1&&Pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Rest"));
+        Check("Verified RestSide loop grants the reward",Pose.IsResting&&Pose.Animator.GetInteger("RestMode")==1&&Pose.Animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Rest"));
         await Wait(.65f);await Capture("reward-four-paws");
         Check("Isolated facial layer blends during rest",Pose.RestFaceWeight>.9f);
         var letters=(TMPro.TMP_Text[])typeof(RestInterfaceView).GetField("sleepLetters",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(View);
@@ -126,7 +126,7 @@ public static class ValidateRestActivity
         await Until(()=>View.DisplayedPaws==4);
         Check("Count advances on individual token arrivals",View.ArrivedTokens==4&&activity.EventLog.Records.Count(e=>e.eventName=="reward_token_arrived"&&e.attemptId==rewardedAttempt)==4);
         Check("No duplicate receipt",!Progress.Complete("rest",activity.AttemptId)&&Progress.Model.Total==4);
-        Check("Free interval blocks repeat",activity.State==RestActivityState.FreeInterval&&!activity.TryRequestRest());
+        Check("Sleep blocks repeats before the free interval starts",activity.State==RestActivityState.Resting&&activity.FreeSecondsRemaining==0&&!activity.TryRequestRest());
         activity.Pause();float animation=Pose.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime,remaining=activity.FreeSecondsRemaining;
         await Wait(.4f);Check("Pause freezes rest and interval",Mathf.Abs(Pose.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime-animation)<.001f&&activity.FreeSecondsRemaining==remaining);
         float signalTime=View.SleepSignalTime;int emitted=View.EmittedSleepLetters;Vector2 pausedPosition=letters[0].rectTransform.anchoredPosition;float pausedAlpha=letters[0].color.a;
@@ -138,6 +138,10 @@ public static class ValidateRestActivity
         Check("Natural wake is not cancellation",activity.EventLog.Records.Count(e=>e.attemptId==rewardedAttempt&&e.eventName=="natural_wake_completed")==1&&!activity.EventLog.Records.Any(e=>e.attemptId==rewardedAttempt&&e.eventName=="cancelled"));
         Check("Natural wake cannot duplicate rewards",Progress.Model.Total==4&&activity.EventLog.Records.Count(e=>e.attemptId==rewardedAttempt&&e.eventName=="reward_granted")==1);
         Check("Facial layer restores awake expression",Pose.RestFaceWeight<.001f);
+        Check("Stable Idle starts the free interval",activity.FreeSecondsRemaining>0&&!activity.TryRequestRest());
+        await Until(()=>activity.FreeSecondsRemaining==0);
+        var givePaw=UnityEngine.Object.FindAnyObjectByType<GivePawActivity>();
+        if(givePaw!=null&&givePaw.IsActive)givePaw.Cancel();
         Check("Repeat can be requested after seven seconds",activity.TryRequestRest());
         await Arm(pointer);await Hover(pointer,()=>activity.State!=RestActivityState.AwaitingSelection);
         await Until(()=>Progress.Model.Total==5);await Until(()=>View.DisplayedPaws==5);
@@ -155,7 +159,7 @@ public static class ValidateRestActivity
     {
         var pointer=new Pointer();UnityEngine.Object.FindAnyObjectByType<PointerInputRouter>().SetSource(pointer);
         Progress.ResetSession();await Until(()=>Activity.State==RestActivityState.AwaitingSelection);
-        await Arm(pointer);await Hover(pointer,()=>Activity.State==RestActivityState.EnteringRest||Activity.State==RestActivityState.FreeInterval);
+        await Arm(pointer);await Hover(pointer,()=>Activity.State==RestActivityState.EnteringRest||Activity.State==RestActivityState.Resting);
         await Until(()=>Progress.Model.Total==4);await Wait(.65f);await Capture("final-four-paws");
         await Until(()=>View.DisplayedPaws==4);await Wait(.4f);await Capture("final-rest");
         var fill=View.transform.Find("Progression/Bar/Fill").GetComponent<UnityEngine.UI.Image>();

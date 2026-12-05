@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
 using Petble.Interaction;
 namespace Petble.Activities
@@ -149,6 +150,7 @@ namespace Petble.Activities
         {
             if(pointer==null||cursor==null)return;
             var sample=pointer.ReadSample();bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble);
+            if(valid) TryRequestGivePawFromMenu();
             bool hand = GivePaw != null && GivePaw.UsesHand;
             cursor.gameObject.SetActive(valid && (!hand || GivePaw.FollowsPointer));
             var pawIcon = cursor.Find("Paw");
@@ -171,6 +173,21 @@ namespace Petble.Activities
             if(cursorHalo!=null)cursorHalo.localScale=Vector3.one*(hover?1.08f:1);
             if(cursorProgress!=null){cursorProgress.fillAmount=selector!=null?selector.Progress:0;cursorProgress.enabled=selector!=null&&selector.Progress>0;}
         }
+        private void TryRequestGivePawFromMenu()
+        {
+            var mouse = Mouse.current;
+            if(paused || !Application.isFocused || GivePaw == null || menuItems == null ||
+                mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
+
+            foreach(var item in menuItems)
+            {
+                if(item == null || item.name != "GivePaw" || !item.gameObject.activeInHierarchy) continue;
+                if(RectTransformUtility.RectangleContainsScreenPoint(item, mouse.position.ReadValue(), null))
+                    GivePaw.TryRequest();
+                return;
+            }
+        }
+
         private void RestoreCursor(){if(cursorOwned){Cursor.visible=originalCursorVisible;cursorOwned=false;}}
         private Rect CurrentRewardBodyRect()
         {

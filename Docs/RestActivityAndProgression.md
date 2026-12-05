@@ -10,9 +10,10 @@ Implementação em `feature/rest-activity-and-progression`, baseada em `6eb37c51
 4. Sair, perder a validade da entrada ou pausar reinicia a permanência. Após isso, é necessário sair e entrar novamente.
 5. A seleção esconde balão e halo. Shibi entra em RestSide pelas transições existentes e repousa no tapete enquanto oito Z individuais sobem, crescem e desaparecem. Depois do último, RestSideExit leva a Idle automaticamente.
 6. Quatro patinhas flutuam separadamente e viajam à barra na primeira conclusão. Contagem e preenchimento avançam conforme chegam.
-7. Após pelo menos sete segundos livres, R ou o menu de contexto Rest/Request or repeat permite solicitar outra tentativa. A repetição concluída concede uma patinha. Não há sequência automática de missões.
+7. O Descanso termina quando o Animator confirma o retorno a `Base Layer.Idle` sem transição na camada base. Só então começa o intervalo livre de pelo menos sete segundos. Durante o intervalo, nenhum convite novo pode ser apresentado, inclusive por solicitação manual. A pausa suspende a contagem e a retomada continua do valor restante.
+8. Ao fim do primeiro intervalo após um despertar natural, Shibi pode oferecer Dar patinha uma vez por sessão. As solicitações manuais continuam disponíveis após o intervalo. Uma repetição concluída de Descanso concede uma patinha.
 
-Controles técnicos, com Game View em foco: Espaço pausa/retoma; Esc cancela e solicita a saída natural do repouso; R solicita ou repete quando permitido. Os métodos públicos equivalentes permitem controles acessíveis futuros. O menu de coração, pata e música é visual nesta versão e não executa atividades nem concede recompensas.
+Controles técnicos, com Game View em foco: Espaço pausa/retoma; Esc cancela e solicita a saída natural do repouso; R solicita ou repete quando permitido. Os métodos públicos equivalentes permitem controles acessíveis futuros. O ícone de pata solicita Dar patinha quando disponível. Os ícones de coração e música são visuais.
 
 RestSide é repouso lateral com a cabeça baixa. Zzz é uma convenção visual de descanso; não se presume sono clínico. A raiz do cachorro não é deslocada.
 
@@ -56,7 +57,7 @@ O contrato da entrada permanece: coordenadas normalizadas [0,1] no viewport comp
 
 Não há comunicação efetiva com Python/MediaPipe ou EEG. MouseSimulation e SyntheticTest não são medidas clínicas. Recompilar durante o Play Mode pode reinicializar objetos; conclua a compilação antes de uma sessão técnica.
 
-O schemaVersion=2 mantém os campos anteriores e acrescenta activityId. Eventos: request_presented, target_entered, target_exited, selection_completed, activity_completed, reward_granted, reward_token_arrived, free_interval_finished, paused, resumed e cancelled. AttemptId é o recibo da conclusão. UTC e tempo monotônico são registrados; duração de seleção é aplicável somente à saída/conclusão do alvo. A exportação pelo InteractionEventLog é manual, sem coleta automática em disco e sem dados pessoais.
+O schemaVersion=2 mantém os campos anteriores e acrescenta activityId. Eventos: request_presented, target_entered, target_exited, selection_completed, activity_completed, reward_granted, reward_token_arrived, activity_ended, free_interval_started, free_interval_finished, paused, resumed e cancelled. AttemptId é o recibo da conclusão. UTC e tempo monotônico são registrados; duração de seleção é aplicável somente à saída/conclusão do alvo. A exportação pelo InteractionEventLog é manual, sem coleta automática em disco e sem dados pessoais.
 
 ## Arquivos e recuperação
 

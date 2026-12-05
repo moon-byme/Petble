@@ -37,8 +37,9 @@ public sealed class ValidateGivePaw : MonoBehaviour
     private static IEnumerator Until(Func<bool> condition, string description, float seconds = 18)
     {
         float deadline = Time.realtimeSinceStartup + seconds;
-        while (!condition() && Time.realtimeSinceStartup < deadline) yield return null;
-        Check(condition(), description);
+        bool passed;
+        while (!(passed = condition()) && Time.realtimeSinceStartup < deadline) yield return null;
+        Check(passed, description);
     }
 
     private static Vector2 ScreenPoint(MonoBehaviour target)
@@ -105,7 +106,7 @@ public sealed class ValidateGivePaw : MonoBehaviour
         Check(paw.TryRequest(), "Give Paw can restart after a cancellation");
         int width = Screen.width, height = Screen.height;
         int requestFrame = -1;
-        bool dwellSaved = false, contactSaved = false;
+        Texture2D requestImage = null, dwellImage = null, contactImage = null;
         float previousDelta = Time.captureDeltaTime;
         Time.captureDeltaTime = 1f / 30;
         try
@@ -124,26 +125,26 @@ public sealed class ValidateGivePaw : MonoBehaviour
                     if (paw.Available && selector.IsArmed && requestFrame < 0)
                     {
                         requestFrame = i;
-                        Save(frame, "Request");
+                        requestImage = frame;
                     }
-                    if (requestFrame >= 0 && i == requestFrame + 22) pointer.Position = ScreenPoint(paw);
-                    if (!dwellSaved && selector.Progress > .45f)
-                    {
-                        Save(frame, "Dwell");
-                        dwellSaved = true;
-                    }
-                    if (dwellSaved && !contactSaved && requestFrame >= 0 && i > requestFrame + 80)
-                    {
-                        Save(frame, "Contact");
-                        contactSaved = true;
-                    }
+                    if (requestFrame >= 0 && i >= requestFrame + 22 && paw.Available)
+                        pointer.Position = selector.IsArmed ? ScreenPoint(paw) : new Vector2(.95f, .1f);
+                    if (dwellImage == null && selector.Progress > .45f) dwellImage = frame;
+                    if (dwellImage != null && contactImage == null && paw.IsActive && !paw.Available && !selector.IsSelecting)
+                        contactImage = frame;
                 }
-                finally { Destroy(frame); }
+                finally { if (frame != requestImage && frame != dwellImage && frame != contactImage) Destroy(frame); }
                 if (requestFrame >= 0 && !paw.IsActive && i > requestFrame + 175) break;
             }
         }
         finally { Time.captureDeltaTime = previousDelta; }
-        Check(requestFrame >= 0 && dwellSaved && contactSaved, "Game View recording and three screenshots captured");
+        foreach (var item in new[] { (requestImage, "Request"), (dwellImage, "Dwell"), (contactImage, "Contact") })
+        {
+            if (item.Item1 == null) continue;
+            Save(item.Item1, item.Item2);
+            Destroy(item.Item1);
+        }
+        Check(requestImage != null && dwellImage != null && contactImage != null, "Game View recording and three screenshots captured");
         pointer.Position = new Vector2(.95f, .1f);
     }
 

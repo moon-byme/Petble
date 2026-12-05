@@ -33,11 +33,10 @@ namespace Petble.Activities
         private Phase phase;
         private string attempt;
         private Vector2 selectedAt;
-        private float greetingTime, cooldown;
+        private float greetingTime;
         private bool paused, completed, ownsTail, observedMotion;
 
         public bool IsActive => phase != Phase.Idle;
-        internal bool BlocksNewRequest => IsActive || cooldown > 0;
         internal bool UsesHand => phase == Phase.Request || phase == Phase.Greeting;
         internal bool FollowsPointer => phase == Phase.Request;
         public bool Available => phase == Phase.Request && halo != null && halo.enabled;
@@ -87,7 +86,7 @@ namespace Petble.Activities
 
         public bool TryRequest()
         {
-            if (!isActiveAndEnabled || hand == null || BlocksNewRequest || !rest.CanRequestGivePaw ||
+            if (!isActiveAndEnabled || hand == null || IsActive || !rest.CanRequestGivePaw ||
                 !selector.HasConfiguration || !needs.TryRequest(PetNeedType.GivePaw, pictogram)) return false;
 
             phase = Phase.Request;
@@ -101,11 +100,7 @@ namespace Petble.Activities
 
         private void Update()
         {
-            if (!IsActive)
-            {
-                cooldown = Mathf.Max(0, cooldown - Mathf.Min(.1f, Time.unscaledDeltaTime));
-                return;
-            }
+            if (!IsActive) return;
             var keyboard = Keyboard.current;
             if (keyboard != null && Application.isFocused)
             {
@@ -130,7 +125,11 @@ namespace Petble.Activities
             var animator = pose.Animator;
             var state = animator.GetCurrentAnimatorStateInfo(0);
             observedMotion |= !pose.IsIdle;
-            if (pose.IsIdle && (observedMotion || greetingTime >= .5f)) { Finish(); return; }
+            if (pose.IsIdle && observedMotion)
+            {
+                Finish(atStableIdle: true);
+                return;
+            }
 
             if (phase == Phase.Greeting && state.fullPathHash == Hold && !completed)
             {
@@ -139,7 +138,6 @@ namespace Petble.Activities
                 if (ownsTail) animator.SetBool(TailWag, true);
                 if (progression.Complete(ActivityId, attempt))
                 {
-                    cooldown = 7;
                     Record("activity_completed");
                     Record("reward_granted", reason: "recreational");
                 }
@@ -227,7 +225,7 @@ namespace Petble.Activities
             SetPaused(false);
             selector.StopSelection("cancelled");
             Record("cancelled");
-            if (phase == Phase.Request || pose.IsIdle) { Finish(); return; }
+            if (phase == Phase.Request || pose.IsIdle) { Finish(atStableIdle: pose.IsIdle); return; }
             // Allow the original clip to finish lowering the paw.
             phase = Phase.CancelledGreeting;
             hand.enabled = false;
@@ -240,7 +238,7 @@ namespace Petble.Activities
             ownsTail = false;
         }
 
-        private void Finish()
+        private void Finish(bool atStableIdle = false)
         {
             SetPaused(false);
             ReleaseTail();
@@ -249,6 +247,7 @@ namespace Petble.Activities
             phase = Phase.Idle;
             halo.enabled = hand.enabled = false;
             selector.SetTarget(restTarget);
+            if (atStableIdle && completed) rest.BeginFreeInterval(ActivityId, attempt);
         }
 
         private void OnDisable()

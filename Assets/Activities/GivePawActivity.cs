@@ -159,16 +159,16 @@ namespace Petble.Activities
             return projected.z > camera.nearClipPlane && camera.pixelRect.Contains(projected);
         }
 
-        internal void DrawPointer(bool valid, Vector2 screen)
+        internal bool DrawPointer(bool valid, Vector2 screen, bool show)
         {
-            if (hand == null) return;
+            if (hand == null) return false;
             if (Available && ProjectArea(view.ActivityCamera, canvas.scaleFactor, out Vector2 center, out _))
                 Place(halo, center);
 
-            hand.enabled = UsesHand && (!FollowsPointer || valid);
-            if (!hand.enabled) return;
+            hand.enabled = show && UsesHand && (!FollowsPointer || valid);
+            if (!hand.enabled) return false;
 
-            if (FollowsPointer) { hand.color = Color.white; Place(hand, screen); return; }
+            if (FollowsPointer) { hand.color = Color.white; Place(hand, screen); return true; }
 
             var state = pose.Animator.GetCurrentAnimatorStateInfo(0);
             float approach = Mathf.SmoothStep(0, 1, Mathf.Clamp01(greetingTime / .45f));
@@ -176,6 +176,7 @@ namespace Petble.Activities
             Place(hand, Vector2.Lerp(selectedAt, contact, approach));
             float alpha = state.fullPathHash == Exit ? 1 - Mathf.Clamp01(state.normalizedTime * 1.8f) : 1;
             hand.color = new Color(1, 1, 1, alpha);
+            return true;
         }
 
         private void Place(Image image, Vector2 screen)

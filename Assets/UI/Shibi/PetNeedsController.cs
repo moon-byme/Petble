@@ -28,6 +28,7 @@ namespace Petble.Communication
         public PetNeedsState State => paused ? PetNeedsState.Paused : active ? PetNeedsState.Requesting : PetNeedsState.Idle;
         public ThoughtBubbleController ThoughtBubble => thoughtBubble;
         public Sprite PlayPictogram => playPictogram;
+        public Sprite RestPictogram => restPictogram;
         public bool IsBodyIdle => animator == null || (animator.isActiveAndEnabled && animator.isInitialized &&
             !animator.IsInTransition(0) && animator.GetCurrentAnimatorStateInfo(0).fullPathHash == IdleState);
 

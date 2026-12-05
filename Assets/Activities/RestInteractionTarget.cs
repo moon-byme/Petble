@@ -7,45 +7,12 @@ namespace Petble.Activities
         [SerializeField] private Renderer halo;
         [SerializeField] private Vector2 worldRadii=new Vector2(12,13);
         [SerializeField] private Vector2 minimumScreenRadii=new Vector2(70,28);
-        private static readonly int BaseColor=Shader.PropertyToID("_BaseColor");
-        private MaterialPropertyBlock properties;
-        private Color originalColor;
-        private float opacity;
-        private bool visible;
         public bool Available => isActiveAndEnabled&&halo!=null&&halo.enabled;
         public void Configure(Renderer visual) { halo=visual; }
-        public void SetVisible(bool value, bool soften=false)
-        {
-            if(halo==null)return;
-            visible=value;
-            if(properties==null)
-            {
-                properties=new MaterialPropertyBlock();
-                halo.GetPropertyBlock(properties);
-                originalColor=halo.sharedMaterial.GetColor(BaseColor);
-            }
-            if(!soften)ApplyOpacity(value?1:0);
-        }
-
-        private void LateUpdate()
-        {
-            float wanted=visible?1:0;
-            if(properties!=null&&opacity!=wanted)
-                ApplyOpacity(Mathf.MoveTowards(opacity,wanted,Time.unscaledDeltaTime*7));
-        }
-
-        private void ApplyOpacity(float value)
-        {
-            opacity=value;
-            Color color=originalColor;
-            color.a*=opacity;
-            properties.SetColor(BaseColor,color);
-            halo.SetPropertyBlock(properties);
-            halo.enabled=opacity>0;
-        }
+        public void SetVisible(bool value) { if(halo!=null)halo.enabled=value; }
         public bool ProjectArea(Camera camera,float scale,out Vector2 center,out Vector2 radii)
         {
-            center=radii=Vector2.zero;if(!isActiveAndEnabled||halo==null||camera==null)return false;
+            center=radii=Vector2.zero;if(!Available||camera==null)return false;
             Vector3 p=camera.WorldToScreenPoint(transform.position);if(p.z<=camera.nearClipPlane)return false;
             center=p;
             Vector3 x=camera.WorldToScreenPoint(transform.position+Vector3.right*worldRadii.x);

@@ -7,8 +7,8 @@ namespace Petble.Interaction
     [Serializable]
     public sealed class InteractionEventRecord
     {
-        public int schemaVersion=3;
-        public string sessionId,attemptId,eventName,utcTimestamp,source,dataKind,reason,activityId,initiator;
+        public int schemaVersion=2;
+        public string sessionId,attemptId,eventName,utcTimestamp,source,dataKind,reason,activityId;
         public double monotonicSeconds;
         public float selectionSeconds;
         public bool simulated,inputValid,selectionDurationAvailable;
@@ -25,10 +25,10 @@ namespace Petble.Interaction
         private void Awake()=>EnsureSession();
         private void OnEnable()=>EnsureSession();
         private void EnsureSession() { if(sessionId==InteractionSession.Id)return;sessionId=InteractionSession.Id;records.Clear();DroppedRecords=0; }
-        public void Record(string attempt,string name,PointerSample sample,float seconds=0,string reason="",string activity="",string initiator="")
+        public void Record(string attempt,string name,PointerSample sample,float seconds=0,string reason="",string activity="")
         {
             EnsureSession();
-            var item=new InteractionEventRecord {sessionId=sessionId,attemptId=attempt,eventName=name,activityId=activity,initiator=initiator,
+            var item=new InteractionEventRecord {sessionId=sessionId,attemptId=attempt,eventName=name,activityId=activity,
                 utcTimestamp=DateTime.UtcNow.ToString("O"),monotonicSeconds=Time.realtimeSinceStartupAsDouble,
                 source=sample.Source??"none",dataKind=sample.Kind.ToString(),simulated=sample.Kind!=PointerDataKind.TrackedMotor,
                 selectionSeconds=seconds,reason=reason,inputValid=sample.IsFresh(Time.realtimeSinceStartupAsDouble),

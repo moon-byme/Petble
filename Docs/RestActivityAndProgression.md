@@ -1,7 +1,5 @@
 # Descanso, interface e progressão
 
-O fluxo vigente usa os alvos do quarto. Consulte [Interface e interação contextual](PetHud.md) para os controles e a distinção entre tentativas espontâneas e convites. O relato abaixo documenta também etapas anteriores.
-
 Implementação em `feature/rest-activity-and-progression`, baseada em `6eb37c51` (feature/ball-interaction). A bola e seus arquivos foram conservados, com sua presença e o pedido automático de brincar desativados na SampleScene. A entrega segue por PR para revisão, sem merge automático.
 
 ## Teste manual

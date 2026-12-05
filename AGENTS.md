@@ -14,7 +14,7 @@ Use Brazilian Portuguese for user-facing communication and research documentatio
 - This is a working design scope, subject to supervisor, clinical and ethics review; formal eligibility and intervention parameters remain open.
 
 ## Shibi and gameplay
-Shibi, a friendly Shiba Inu, is the proactive virtual agent. Shibi can express a simulated need or playful intention within a supervised session plan. During free interaction, the child can also initiate an available activity through its contextual target in the room. The child responds through accessible upper-limb interaction, may choose among objects or rewards, and can request help, repetition, pause, refuse or stop. Never use simulated suffering, hunger penalties, blame or pressure to continue.
+Shibi, a friendly Shiba Inu, is the proactive virtual agent. The child does not choose the main therapeutic activity. Shibi expresses a simulated need or playful intention and initiates a task selected by the system within a supervised session plan. The child responds through accessible upper-limb interaction, may choose among objects or rewards, and can request help, repetition, pause, refuse or stop. Never use simulated suffering, hunger penalties, blame or pressure to continue.
 
 ### Need presentation — approved design direction
 A large pictorial thought bubble above Shibi is the primary communication mechanism, inspired by virtual pet games for preschool children. Shibi initiates the activity by showing a recognizable picture of the current need (e.g. paw, play/ball, affection, rest, music). The child identifies the pictured need and responds by selecting or interacting with the corresponding accessible object in the environment. Use clear, consistent illustrations matching the actual objects where possible; do not require reading, speech or color recognition alone. The bubble serves as a cue, not the primary selection target. Natural dog behavior (e.g. looking toward a toy, wagging its tail, play bow if available) and brief Portuguese narration may reinforce the cue, depending on the child's needs. Inspect actual animation clips first. Avoid rapid flashing. Begin with one need and one accessible object; introduce alternatives gradually and provide graded visual/audio guidance as needed. Exact timing, artwork, animation clips and cue sequence remain to be implemented and validated. Preserve the child's ability to request help, repeat, pause or stop.
@@ -34,16 +34,12 @@ O primeiro nível deve conter cinco atividades obrigatórias: dar patinha, bola,
 ### Core loop
 
 1. Iniciar sessão supervisionada com rastreamento ativo quando disponível; durante o desenvolvimento, utilizar mouse/debug pelo mesmo contrato de entrada.
-2. Shibi pode apresentar uma solicitação no balão pictográfico. Durante a interação livre, a criança pode se aproximar de um alvo contextual disponível.
+2. Shibi apresenta uma solicitação no balão pictográfico; o balão é uma pista, não necessariamente o alvo.
 3. Destacar o alvo acessível da atividade. O cursor principal é uma patinha virtual; não mostrar uma mão humana fixa. Usar guias contextuais apenas quando úteis.
 4. Receber tentativa motora, validar entrada e progressão. Começar com seleção por permanência (dwell) configurável, progresso visível e cancelamento ao sair; não exigir clique, arrastar ou destreza fina.
 5. Oferecer assistência graduada e possibilidade de repetir, recusar, pausar ou parar. Distinguir ausência de resposta e perda de rastreamento.
 6. Confirmar uma única conclusão, oferecer feedback positivo, registrar o resultado e creditar patinhas conforme as regras do MVP.
 7. Mostrar patinhas indo ao indicador como feedback visual (animação proposta); intervalo livre inicial de 7 s, ajustável, com comportamentos de Idle/TailWag/LookAround quando seguros. Depois, próxima solicitação conforme plano supervisionado.
-
-### Interação contextual — decisão de 05/12/2026
-
-Descanso e Dar patinha podem começar por convite ou espontaneamente ao aproximar o cursor do tapete ou da pata dianteira e completar a permanência. Os halos aparecem no convite e durante a aproximação livre. Não há fileira de ícones. A criança pode trocar uma solicitação pendente, mas uma atividade confirmada tem exclusividade até o retorno a Idle e o intervalo subsequente de sete segundos. A entrada precisa ser válida e passar fora dos alvos antes de armar espontaneamente. A telemetria identifica quem iniciou a tentativa. Bola, carinho e música continuam planejados para alvos contextuais, sem execução nesta etapa.
 
 ### Motivation and progression — MVP
 
@@ -125,10 +121,10 @@ Critérios mínimos de aceitação do primeiro incremento: alvo acessível, prog
 - Rest on the existing rug replaces the automatic ball request for now. Preserve ball files and disable its scene objects; do not develop a new ball.
 - Use the existing RestSide sequence (RestMode=1) and its natural enter/exit transitions; never move Shibi, the rug, the bed or the camera to implement this activity.
 - The thought cloud shows three original ascending Z glyphs; selection occurs on a warm soft golden rug halo with configurable dwell and a reusable paw cursor.
-- A interface de jogo não usa menu de atividades. Descanso e Dar patinha são os alvos ativos desta etapa.
+- Affection, GivePaw and Music menu entries are visual/technical placeholders only. They cannot complete activities or grant rewards yet.
 - Approved recreational rewards: first completion of each implemented activity +4 paws; each repeat +1. Each completion has a unique receipt. No penalties or duplicated rewards.
 - The initial HUD shows 0/25 paws and level 0. Level 1 requires all five mandatory activities implemented and completed at least once plus 25 paws. Repeated rest alone must never unlock it.
-- The mandatory MVP catalog is rest, play, affection, give-paw and music; only rest and give-paw are enabled in this stage. Do not treat unimplemented activities as completed.
+- The mandatory MVP catalog is rest, play, affection, give-paw and music; only rest is enabled in this stage. Do not treat unimplemented activities as completed.
 - Prepare an accessory unlock event at level 1; do not equip or unlock an accessory while the gate is incomplete.
 - Show four separate gently floating reward paws on first completion, one on repeats, traveling to the badge with visual count increments on arrival.
 - Provide at least seven free seconds between completed activities, pause/resume/cancel/repeat. After eight individual sleep Z emissions fade, wake naturally through RestSideExit to Idle; never log natural waking as cancellation. Do not impose a rigid activity order or automatic mission loop.

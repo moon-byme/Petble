@@ -80,6 +80,14 @@ public static class ValidatePetHud
             var hud=(RectTransform)view.transform.Find("ShibiPanel");
             Check(hud!=null,"HUD is attached to the live activity canvas");
             Image Cell(string id)=>hud.Find("Activity-"+id).GetComponent<Image>();
+            void Click(string id)
+            {
+                var rect=Cell(id).rectTransform;
+                var point=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center));
+                typeof(RestInterfaceView).GetMethod("HandleActivityMenuClick",
+                    System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
+                    .Invoke(view,new object[]{point});
+            }
             Check(Ids.All(id=>Cell(id).GetComponent<Outline>()==null),"Buttons use their original artwork without an extra outline");
             Check(Ids.All(id=>Cell(id).transform.Find("Icon").GetComponent<Image>().sprite!=null),"Five pictograms loaded");
             bool Pending(string id)=>Cell(id).transform.Find("Pending/Exclamation").gameObject.activeInHierarchy;
@@ -90,6 +98,14 @@ public static class ValidatePetHud
                 "Progression matches the original position and scale");
             await Until(()=>rest.State==RestActivityState.AwaitingSelection&&rest.Selector.IsArmed);
             Check(needs.ActiveNeed==PetNeedType.Rest,"Rest thought bubble remains active");
+            Click("give-paw");
+            await Until(()=>paw.Available);
+            Check(needs.ActiveNeed==PetNeedType.GivePaw,"Paw menu opens the invitation and its halo");
+            Click("rest");
+            var menuRestTarget=UnityEngine.Object.FindAnyObjectByType<RestInteractionTarget>();
+            Check(!paw.IsActive&&menuRestTarget.Available&&needs.ActiveNeed==PetNeedType.Rest,
+                "Rest menu replaces a pending invitation and shows the rug halo");
+            await Until(()=>rest.Selector.IsArmed);
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600),new Vector2Int(720,1280)})
             {
                 ReviewRestInterface.SetResolution(size.x,size.y);
@@ -105,6 +121,8 @@ public static class ValidatePetHud
             var restTarget=UnityEngine.Object.FindAnyObjectByType<RestInteractionTarget>();
             await Aim(rest,input,restTarget,canvas,()=>rest.State==RestActivityState.Resting);
             Check(rewards.Model.Total==4,"Rest grants four rewards during sleep");
+            Click("give-paw");
+            Check(!paw.IsActive&&rest.State==RestActivityState.Resting,"Menu does not interrupt sleep");
             Check(!Pending("rest")&&Ids.Skip(1).All(Pending),"Only the completed Rest badge disappears");
             rest.Pause();
             Check(rest.State==RestActivityState.Paused,"Rest pauses during sleep");

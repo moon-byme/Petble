@@ -37,6 +37,7 @@ namespace Petble.Activities
         private bool paused, completed, ownsTail, observedMotion;
 
         public bool IsActive => phase != Phase.Idle;
+        internal bool IsReady => isActiveAndEnabled && hand != null;
         internal bool UsesHand => phase == Phase.Request || phase == Phase.Greeting;
         internal bool FollowsPointer => phase == Phase.Request;
         public bool Available => phase == Phase.Request && halo != null && halo.enabled;
@@ -86,7 +87,7 @@ namespace Petble.Activities
 
         public bool TryRequest()
         {
-            if (!isActiveAndEnabled || hand == null || IsActive || !rest.CanRequestGivePaw ||
+            if (!IsReady || IsActive || !rest.CanRequestGivePaw ||
                 !selector.HasConfiguration || !needs.TryRequest(PetNeedType.GivePaw, pictogram)) return false;
 
             phase = Phase.Request;

@@ -1,4 +1,5 @@
 using System;
+using Petble.Communication;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +10,7 @@ namespace Petble.Activities
         private static readonly string[] Ids={"rest","affection","give-paw","music","play"};
         private const float Spacing=134, RowWidth=652, RowHeight=123;
         private const float PictogramScale=1.16f;
-        private readonly RectTransform canvas,root,pawItem;
+        private readonly RectTransform canvas,root,restItem,pawItem;
         private readonly GameObject[] pendingBadges=new GameObject[Ids.Length];
         private Rect safeArea;
         private Vector2 canvasSize;
@@ -26,6 +27,7 @@ namespace Petble.Activities
             pawItem=givePaw;
 
             var items=new[]{CopyItem(affection,restIcon),affection,givePaw,music,CopyItem(affection,ballIcon)};
+            restItem=items[0];
             for(int i=0;i<items.Length;i++)
             {
                 var item=items[i];
@@ -71,9 +73,10 @@ namespace Petble.Activities
             root.anchoredPosition=origin-canvas.rect.min+Vector2.one*16;
         }
 
-        public void HandleClick(Vector2 point,Action requestPaw)
+        public void HandleClick(Vector2 point,Action<PetNeedType> request)
         {
-            if(RectTransformUtility.RectangleContainsScreenPoint(pawItem,point))requestPaw?.Invoke();
+            if(RectTransformUtility.RectangleContainsScreenPoint(restItem,point))request?.Invoke(PetNeedType.Rest);
+            else if(RectTransformUtility.RectangleContainsScreenPoint(pawItem,point))request?.Invoke(PetNeedType.GivePaw);
         }
     }
 }

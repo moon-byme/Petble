@@ -52,6 +52,7 @@ namespace Petble.Activities
         private int arrived,displayed;
         private bool animating,paused;
         private PetHud hud;
+        private Action<PetNeedType> requestFromMenu;
         internal Canvas ActivityCanvas => canvas;
         internal Camera ActivityCamera => worldCamera;
         internal Sprite ActivityHalo => cursorHalo != null ? cursorHalo.GetComponent<Image>()?.sprite : null;
@@ -61,8 +62,9 @@ namespace Petble.Activities
         public int ActiveTokens=>animating?grant.Amount-arrived:0;
         public void Configure(Canvas owner,Camera camera,Transform anchor,PointerInputRouter input,DwellSelector dwell,RestPoseController rest,ProgressionController progress,InteractionEventLog log)
         {canvas=owner;worldCamera=camera;head=anchor;pointer=input;selector=dwell;pose=rest;progression=progress;eventLog=log;}
-        internal void ConfigureHud(PetNeedsController needs)
+        internal void ConfigureHud(PetNeedsController needs,Action<PetNeedType> request)
         {
+            requestFromMenu=request;
             if(hud!=null||canvas==null||menuItems==null)return;
             var affection=Array.Find(menuItems,item=>item!=null&&item.name=="Affection");
             var givePaw=Array.Find(menuItems,item=>item!=null&&item.name=="GivePaw");
@@ -121,6 +123,9 @@ namespace Petble.Activities
             if(canvas==null){pointer?.SetCustomCursorActive(false);return;}
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);if(!paused)visualTime+=dt;
             hud?.Layout();
+            var mouse=Mouse.current;
+            if(!paused&&Application.isFocused&&mouse!=null&&mouse.leftButton.wasPressedThisFrame)
+                HandleActivityMenuClick(mouse.position.ReadValue());
             UpdateCursor(dt);
             UpdateSleepSignals(dt);
             if(paused)return;
@@ -174,9 +179,6 @@ namespace Petble.Activities
         {
             if(pointer==null||cursor==null){pointer?.SetCustomCursorActive(false);return;}
             var sample=pointer.ReadSample();bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble);
-            var mouse=Mouse.current;
-            if(Application.isFocused&&mouse!=null&&mouse.leftButton.wasPressedThisFrame)
-                hud?.HandleClick(mouse.position.ReadValue(),RequestPawFromPanel);
             bool show=Application.isFocused;
             bool hand=GivePaw!=null&&GivePaw.UsesHand;
             bool cursorVisible=show&&valid&&(!hand||GivePaw.FollowsPointer);
@@ -204,10 +206,7 @@ namespace Petble.Activities
             GivePaw?.DrawPointer(false,Vector2.zero,false);
         }
 
-        private void RequestPawFromPanel()
-        {
-            if(!paused) GivePaw?.TryRequest();
-        }
+        internal void HandleActivityMenuClick(Vector2 point)=>hud?.HandleClick(point,requestFromMenu);
 
         private Rect CurrentRewardBodyRect()
         {

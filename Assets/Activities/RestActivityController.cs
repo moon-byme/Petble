@@ -43,7 +43,7 @@ namespace Petble.Activities
             needs.ClearNeed(true);target.SetVisible(false);remaining=requestDelay;State=RestActivityState.Preparing;
             givePaw=gameObject.AddComponent<GivePawActivity>();
             givePaw.Configure(this,needs,selector,target,pose,progression,view,eventLog);
-            view.ConfigureHud(needs);
+            view.ConfigureHud(needs,RequestFromMenu);
         }
         private void OnDisable()
         {
@@ -128,7 +128,22 @@ namespace Petble.Activities
         }
 
         internal bool CanRequestGivePaw => cooldown<=0&&pose.IsIdle&&
-            (State==RestActivityState.Awake||State==RestActivityState.Cancelled);
+            (State==RestActivityState.Preparing||State==RestActivityState.Awake||State==RestActivityState.Cancelled);
+
+        private void RequestFromMenu(PetNeedType activity)
+        {
+            if(cooldown>0||!pose.IsIdle||!selector.HasConfiguration||State==RestActivityState.Paused)return;
+            if(activity==PetNeedType.Rest)
+            {
+                if(givePaw.FollowsPointer)givePaw.Cancel();
+                TryRequestRest();
+            }
+            else if(activity==PetNeedType.GivePaw&&givePaw.IsReady)
+            {
+                if(State==RestActivityState.AwaitingSelection)Cancel();
+                givePaw.TryRequest();
+            }
+        }
         public bool TryRequestRest()
         {
             if((givePaw!=null&&givePaw.IsActive)||cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;

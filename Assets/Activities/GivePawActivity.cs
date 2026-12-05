@@ -85,9 +85,11 @@ namespace Petble.Activities
             return image;
         }
 
-        public bool TryRequest()
+        public bool TryRequest()=>TryRequest(fromMenu:false);
+
+        internal bool TryRequest(bool fromMenu)
         {
-            if (!IsReady || IsActive || !rest.CanRequestGivePaw ||
+            if (!IsReady || IsActive || !rest.CanRequestGivePaw(fromMenu) ||
                 !selector.HasConfiguration || !needs.TryRequest(PetNeedType.GivePaw, pictogram)) return false;
 
             phase = Phase.Request;

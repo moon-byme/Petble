@@ -134,16 +134,26 @@ public static class ValidatePetHud
             await Until(()=>rest.State==RestActivityState.Awake);
             Check(pose.IsIdle,"Rest returns to stable Idle");
             input.Position=new Vector2(.96f,.08f);
+            Check(rest.FreeSecondsRemaining>0&&!paw.IsActive&&!paw.TryRequest(),
+                "Automatic Paw invitation waits for the interval");
+            Click("give-paw");
+            Check(paw.IsActive&&rest.FreeSecondsRemaining>0,"Paw menu opens during the interval");
             await Until(()=>paw.Available);
             Check(needs.ActiveNeed==PetNeedType.GivePaw,"Give Paw shows its original thought bubble");
             await Capture("Hud-GivePaw");
             paw.Cancel();
             Check(!paw.IsActive&&rewards.Model.Total==4,"Cancelling the invitation grants no reward");
-            Check(paw.TryRequest(),"Give Paw can be requested again after cancelling the invitation");
+            Click("give-paw");
+            Check(paw.IsActive,"Give Paw can be requested again after cancelling the invitation");
             await Aim(rest,input,paw,canvas,()=>rewards.Model.Total==8);
             Check(paw.IsActive,"Give Paw remains active during its reward animation");
             await Until(()=>!paw.IsActive);
             Check(pose.IsIdle,"Give Paw returns to stable Idle");
+            Check(rest.FreeSecondsRemaining>0&&!rest.TryRequestRest(),"Non-menu Rest waits for the interval");
+            Click("rest");
+            Check(rest.State==RestActivityState.AwaitingSelection&&restTarget.Available,
+                "Rest menu opens during the interval and shows the rug halo");
+            rest.Cancel();
             await Until(()=>rest.FreeSecondsRemaining==0);
             Check(paw.TryRequest(),"Give Paw can be repeated after the interval");
             paw.Cancel();

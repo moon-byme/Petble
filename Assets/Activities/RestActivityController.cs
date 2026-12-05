@@ -20,6 +20,7 @@ namespace Petble.Activities
         [SerializeField,Min(0)] private float requestDelay=1.5f;
         [SerializeField] private bool technicalKeyboardControls=true;
         private RestActivityState beforePause;
+        private GivePawActivity givePaw;
         private float remaining,settled,cooldown;
         private bool completed;
         private int sessionVersion=-1;
@@ -38,6 +39,8 @@ namespace Petble.Activities
             if(needs==null||selector==null||target==null||pose==null||progression==null||view==null||!view.HasSleepSignals||eventLog==null)
             {State=RestActivityState.Unavailable;if(target!=null)target.SetVisible(false);return;}
             needs.ClearNeed(true);target.SetVisible(false);remaining=requestDelay;State=RestActivityState.Preparing;
+            givePaw=gameObject.AddComponent<GivePawActivity>();
+            givePaw.Configure(this,needs,selector,target,pose,progression,view,eventLog);
         }
         private void OnDisable()
         {
@@ -50,11 +53,13 @@ namespace Petble.Activities
         private void Update()
         {
             var keyboard=Keyboard.current;
+            if(givePaw!=null&&givePaw.IsActive)return;
             if(technicalKeyboardControls&&keyboard!=null&&Application.isFocused)
             {
                 if(keyboard.spaceKey.wasPressedThisFrame){if(State==RestActivityState.Paused)Resume();else Pause();}
                 if(keyboard.escapeKey.wasPressedThisFrame)Cancel();
                 if(keyboard.rKey.wasPressedThisFrame)TryRequestRest();
+                if(keyboard.gKey.wasPressedThisFrame&&givePaw!=null)givePaw.TryRequest();
             }
             if(State==RestActivityState.Paused||State==RestActivityState.Unavailable)return;
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);cooldown=Mathf.Max(0,cooldown-dt);
@@ -92,16 +97,19 @@ namespace Petble.Activities
             if((State==RestActivityState.FreeInterval||State==RestActivityState.Resting)&&view.SleepSignalsFinished)
             {pose.WakeNaturally();State=RestActivityState.NaturalWaking;Log("natural_wake_started");}
         }
+        internal bool CanRequestGivePaw => cooldown<=0&&pose.IsIdle&&
+            (State==RestActivityState.Awake||State==RestActivityState.Cancelled);
         public bool TryRequestRest()
         {
-            if(cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;
+            if((givePaw!=null&&givePaw.BlocksNewRequest)||cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;
             if(!pose.Ready||(!pose.IsIdle&&!pose.IsResting)||!selector.HasConfiguration||State==RestActivityState.Resting)return false;
             if(!needs.TryRequest(PetNeedType.Rest))return false;
             AttemptId=Guid.NewGuid().ToString("N");completed=false;settled=0;
             target.SetVisible(true);State=RestActivityState.AwaitingSelection;Log("request_presented");return true;
         }
-        private void OnEnter(PointerSample sample)=>Log("target_entered");
-        private void OnExit(PointerSample sample,float seconds,string reason)=>Log("target_exited",seconds,reason);
+        private void OnEnter(PointerSample sample){if(State==RestActivityState.AwaitingSelection)Log("target_entered");}
+        private void OnExit(PointerSample sample,float seconds,string reason)
+        {if(givePaw==null||!givePaw.IsActive)Log("target_exited",seconds,reason);}
         private void OnSelected(PointerSample sample,float seconds)
         {
             if(State!=RestActivityState.AwaitingSelection||completed)return;

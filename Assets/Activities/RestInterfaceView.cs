@@ -49,6 +49,10 @@ namespace Petble.Activities
         private float clock,pulse,fill,visualTime;
         private int arrived,displayed;
         private bool animating,paused,originalCursorVisible,cursorOwned;
+        internal Canvas ActivityCanvas => canvas;
+        internal Camera ActivityCamera => worldCamera;
+        internal Sprite ActivityHalo => cursorHalo != null ? cursorHalo.GetComponent<Image>()?.sprite : null;
+        internal GivePawActivity GivePaw { get; set; }
         public int DisplayedPaws=>displayed;
         public int ArrivedTokens {get;private set;}
         public int ActiveTokens=>animating?grant.Amount-arrived:0;
@@ -145,12 +149,16 @@ namespace Petble.Activities
         {
             if(pointer==null||cursor==null)return;
             var sample=pointer.ReadSample();bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble);
-            cursor.gameObject.SetActive(valid);
-            if(!valid){RestoreCursor();return;}
+            bool hand = GivePaw != null && GivePaw.UsesHand;
+            cursor.gameObject.SetActive(valid && (!hand || GivePaw.FollowsPointer));
+            var pawIcon = cursor.Find("Paw");
+            if(pawIcon!=null) pawIcon.gameObject.SetActive(!hand);
+            if(!valid){if(GivePaw!=null)GivePaw.DrawPointer(false,Vector2.zero);RestoreCursor();return;}
             if(Application.isFocused){if(!cursorOwned){originalCursorVisible=Cursor.visible;cursorOwned=true;}Cursor.visible=false;}
             else RestoreCursor();
             Vector2 screen=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height));
-            cursor.anchoredPosition=Clamp(Local(screen),48);
+            cursor.anchoredPosition=hand?Local(screen):Clamp(Local(screen),48);
+            if(GivePaw!=null)GivePaw.DrawPointer(valid,screen);
             bool hover=selector!=null&&selector.IsInside;
             if(menuItems!=null)foreach(var item in menuItems)
             {

@@ -1,0 +1,2 @@
+# Small generated UI sprites stored directly as Git blobs.
+*.png -filter -diff -merge -text

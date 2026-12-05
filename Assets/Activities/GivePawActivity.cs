@@ -34,12 +34,16 @@ namespace Petble.Activities
         private string attempt;
         private Vector2 selectedAt;
         private float greetingTime;
-        private bool paused, completed, ownsTail, observedMotion;
+        private bool paused, completed, ownsTail, observedMotion, spontaneous;
+        private string Initiator=>spontaneous?"child":"shibi";
 
         public bool IsActive => phase != Phase.Idle;
         internal bool UsesHand => phase == Phase.Request || phase == Phase.Greeting;
         internal bool FollowsPointer => phase == Phase.Request;
-        public bool Available => phase == Phase.Request && halo != null && halo.enabled;
+        public bool Available => phase==Phase.Request&&halo!=null&&halo.enabled;
+        internal bool CanPreview=>isActiveAndEnabled&&halo!=null&&paw!=null;
+        internal bool CanSwitchPending=>phase==Phase.Request&&!paused;
+        internal bool IsContextPreview=>CanSwitchPending&&spontaneous;
 
         internal void Configure(RestActivityController restActivity, PetNeedsController communication,
             DwellSelector dwell, RestInteractionTarget previousTarget, RestPoseController restPose,
@@ -84,18 +88,41 @@ namespace Petble.Activities
             return image;
         }
 
-        public bool TryRequest()
+        public bool TryRequest()=>TryStart(false);
+        internal bool TryRequestSpontaneous()=>TryStart(true);
+
+        private bool TryStart(bool fromChild)
         {
-            if (!isActiveAndEnabled || hand == null || IsActive || !rest.CanRequestGivePaw ||
-                !selector.HasConfiguration || !needs.TryRequest(PetNeedType.GivePaw, pictogram)) return false;
+            if (!CanPreview || hand == null || IsActive || !rest.CanRequestGivePaw || !selector.HasConfiguration)
+                return false;
+            if(!fromChild&&!needs.TryRequest(PetNeedType.GivePaw,pictogram))return false;
 
             phase = Phase.Request;
+            spontaneous=fromChild;
             attempt = Guid.NewGuid().ToString("N");
             completed = false;
             observedMotion = false;
             selector.SetTarget(this);
-            Record("request_presented");
+            SetHaloOpacity(fromChild?0:.85f);
+            halo.enabled=true;
+            Record(fromChild?"context_preview_started":"request_presented");
+            if(fromChild)selector.BeginSelection(true);
             return true;
+        }
+
+        private void SetHaloOpacity(float opacity)
+        {
+            Color color=halo.color;
+            color.a=opacity;
+            halo.color=color;
+        }
+
+        internal void CancelPending(string reason)
+        {
+            if(!CanSwitchPending)return;
+            selector.StopSelection(reason);
+            Record("cancelled",reason:reason);
+            Finish();
         }
 
         private void Update()
@@ -111,8 +138,9 @@ namespace Petble.Activities
 
             if (phase == Phase.Request)
             {
-                if (needs.ActiveNeed != PetNeedType.GivePaw) { Cancel(); return; }
-                if (needs.ThoughtBubble.Opacity >= .99f && !selector.IsSelecting)
+                if (!spontaneous && needs.ActiveNeed != PetNeedType.GivePaw) { Cancel(); return; }
+                if(spontaneous)SetHaloOpacity(Mathf.MoveTowards(halo.color.a,.85f,Time.unscaledDeltaTime*6));
+                if ((spontaneous || needs.ThoughtBubble.Opacity >= .99f) && !selector.IsSelecting)
                 {
                     halo.enabled = true;
                     selector.BeginSelection();
@@ -149,7 +177,7 @@ namespace Petble.Activities
         public bool ProjectArea(Camera camera, float scale, out Vector2 center, out Vector2 radii)
         {
             center = radii = Vector2.zero;
-            if (!Available || camera == null) return false;
+            if (!CanPreview || camera == null) return false;
             Vector3 projected = camera.WorldToScreenPoint(paw.position);
             radii = HaloRadii * scale;
             center = (Vector2)projected + new Vector2(0, 32 * scale);
@@ -162,7 +190,7 @@ namespace Petble.Activities
         internal bool DrawPointer(bool valid, Vector2 screen, bool show)
         {
             if (hand == null) return false;
-            if (Available && ProjectArea(view.ActivityCamera, canvas.scaleFactor, out Vector2 center, out _))
+            if (halo.enabled && ProjectArea(view.ActivityCamera, canvas.scaleFactor, out Vector2 center, out _))
                 Place(halo, center);
 
             hand.enabled = show && UsesHand && (!FollowsPointer || valid);
@@ -248,7 +276,7 @@ namespace Petble.Activities
             phase = Phase.Idle;
             halo.enabled = hand.enabled = false;
             selector.SetTarget(restTarget);
-            if (atStableIdle && completed) rest.BeginFreeInterval(ActivityId, attempt);
+            if (atStableIdle && completed) rest.BeginFreeInterval(ActivityId, attempt, Initiator);
         }
 
         private void OnDisable()
@@ -270,7 +298,7 @@ namespace Petble.Activities
 
         private void Record(string name, float duration = 0, string reason = "", PointerSample? sample = null)
         {
-            log.Record(attempt, name, sample ?? selector.CaptureSample(), duration, reason, ActivityId);
+            log.Record(attempt, name, sample ?? selector.CaptureSample(), duration, reason, ActivityId, Initiator);
         }
     }
 }

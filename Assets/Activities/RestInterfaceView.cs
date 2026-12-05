@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 using TMPro;
-using Petble.Communication;
 using Petble.Interaction;
 namespace Petble.Activities
 {
@@ -51,7 +49,6 @@ namespace Petble.Activities
         private float clock,pulse,fill,visualTime;
         private int arrived,displayed;
         private bool animating,paused;
-        private PetHud hud;
         internal Canvas ActivityCanvas => canvas;
         internal Camera ActivityCamera => worldCamera;
         internal Sprite ActivityHalo => cursorHalo != null ? cursorHalo.GetComponent<Image>()?.sprite : null;
@@ -61,14 +58,10 @@ namespace Petble.Activities
         public int ActiveTokens=>animating?grant.Amount-arrived:0;
         public void Configure(Canvas owner,Camera camera,Transform anchor,PointerInputRouter input,DwellSelector dwell,RestPoseController rest,ProgressionController progress,InteractionEventLog log)
         {canvas=owner;worldCamera=camera;head=anchor;pointer=input;selector=dwell;pose=rest;progression=progress;eventLog=log;}
-        internal void ConfigureHud(PetNeedsController needs)
+        internal void HideActivityMenu()
         {
-            if(hud!=null||canvas==null||eventLog==null||menuItems==null)return;
-            var affection=Array.Find(menuItems,item=>item!=null&&item.name=="Affection");
-            var givePaw=Array.Find(menuItems,item=>item!=null&&item.name=="GivePaw");
-            var music=Array.Find(menuItems,item=>item!=null&&item.name=="Music");
-            if(affection==null||givePaw==null||music==null)return;
-            hud=new PetHud(canvas,affection,givePaw,music,needs.RestPictogram,needs.PlayPictogram,eventLog);
+            if(menuItems==null)return;
+            foreach(var item in menuItems)if(item!=null)item.gameObject.SetActive(false);
         }
 
         private void OnEnable()
@@ -86,7 +79,6 @@ namespace Petble.Activities
         public void SetPaused(bool value)=>paused=value;
         private void ResetSessionDisplay()
         {
-            hud?.Reset();
             ResetDisplay();
         }
 
@@ -115,7 +107,6 @@ namespace Petble.Activities
         {
             if(canvas==null){pointer?.SetCustomCursorActive(false);return;}
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);if(!paused)visualTime+=dt;
-            hud?.Layout();
             UpdateCursor(dt);
             UpdateSleepSignals(dt);
             if(paused)return;
@@ -169,9 +160,6 @@ namespace Petble.Activities
         {
             if(pointer==null||cursor==null){pointer?.SetCustomCursorActive(false);return;}
             var sample=pointer.ReadSample();bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble);
-            var mouse=Mouse.current;
-            if(Application.isFocused&&mouse!=null&&mouse.leftButton.wasPressedThisFrame)
-                hud?.HandleClick(mouse.position.ReadValue(),RequestPawFromPanel);
             bool show=Application.isFocused;
             bool hand=GivePaw!=null&&GivePaw.UsesHand;
             bool cursorVisible=show&&valid&&(!hand||GivePaw.FollowsPointer);
@@ -197,11 +185,6 @@ namespace Petble.Activities
         {
             if(cursor!=null)cursor.gameObject.SetActive(false);
             GivePaw?.DrawPointer(false,Vector2.zero,false);
-        }
-
-        private void RequestPawFromPanel()
-        {
-            if(!paused) GivePaw?.TryRequest();
         }
 
         private Rect CurrentRewardBodyRect()
@@ -241,7 +224,6 @@ namespace Petble.Activities
         }
         private void OnDestroy()
         {
-            hud?.Dispose();
             ReleaseRewardPoseMesh();
         }
         private void BeginTokens(RewardGrant value)

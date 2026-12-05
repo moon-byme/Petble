@@ -31,8 +31,22 @@ namespace Petble.Interaction
         private void Awake() { if(source==null)source=pointerSource as IInteractionPointerSource; }
         public void SetPointerSource(IInteractionPointerSource input)
         { StopSelection("input_changed");source=input; }
-        public void BeginSelection()
-        { StopSelection("rearmed");active=true;armed=false;completed=false;elapsed=0; }
+        public void BeginSelection() => BeginSelection(false);
+        internal void BeginSelection(bool enteredFromOutside)
+        { StopSelection("rearmed");active=true;armed=enteredFromOutside;completed=false;elapsed=0; }
+
+        internal bool IsOver(IDwellTarget candidate, PointerSample sample)
+        {
+            if(candidate==null||canvas==null||!candidate.ProjectArea(projectionCamera,canvas.scaleFactor,out var center,out var radii))return false;
+            return Contains(sample,center,radii);
+        }
+
+        private static bool Contains(PointerSample sample,Vector2 center,Vector2 radii)
+        {
+            if(radii.x<=0||radii.y<=0)return false;
+            Vector2 delta=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height))-center;
+            return delta.x*delta.x/(radii.x*radii.x)+delta.y*delta.y/(radii.y*radii.y)<=1;
+        }
         public void StopSelection(string reason="stopped")
         {
             if(inside)Exited?.Invoke(LastSample,elapsed,reason);
@@ -45,11 +59,10 @@ namespace Petble.Interaction
             if(source==null)source=pointerSource as IInteractionPointerSource;
             PointerSample sample=source!=null?source.ReadSample():default;
             LastSample=sample;
+            Vector2 center=default,radii=default;
             bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble) && Time.unscaledDeltaTime<=.2f &&
-                target is IDwellTarget area && canvas!=null && area.ProjectArea(projectionCamera,canvas.scaleFactor,out _,out _);
-            bool hit=false;
-            if(valid && ((IDwellTarget)target).ProjectArea(projectionCamera,canvas.scaleFactor,out Vector2 center,out Vector2 radii))
-            { Vector2 delta=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height))-center; hit=delta.x*delta.x/(radii.x*radii.x)+delta.y*delta.y/(radii.y*radii.y)<=1; }
+                target is IDwellTarget area && canvas!=null && area.ProjectArea(projectionCamera,canvas.scaleFactor,out center,out radii);
+            bool hit=valid&&Contains(sample,center,radii);
             if(!valid)
             {
                 if(inside)Exited?.Invoke(sample,elapsed,"input_invalid_or_target_unavailable");

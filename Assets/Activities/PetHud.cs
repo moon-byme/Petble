@@ -10,6 +10,7 @@ namespace Petble.Activities
         private const float Spacing=134, RowWidth=652, RowHeight=123;
         private const float PictogramScale=1.16f;
         private readonly RectTransform canvas,root,pawItem;
+        private readonly GameObject[] pendingBadges=new GameObject[Ids.Length];
         private Rect safeArea;
         private Vector2 canvasSize;
 
@@ -35,10 +36,17 @@ namespace Petble.Activities
                 var pictogram=item.Find("Icon").GetComponent<Image>();
                 pictogram.rectTransform.sizeDelta*=PictogramScale;
                 pictogram.preserveAspect=true;
+                pendingBadges[i]=item.Find("Pending").gameObject;
                 item.gameObject.SetActive(true);
             }
 
             Layout();
+        }
+
+        public void RefreshBadges(ProgressionModel progress)
+        {
+            for(int i=0;i<Ids.Length;i++)
+                pendingBadges[i].SetActive(progress==null||!progress.IsCompleted(Ids[i]));
         }
 
         private static RectTransform CopyItem(RectTransform original,Sprite icon)

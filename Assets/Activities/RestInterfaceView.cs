@@ -69,6 +69,7 @@ namespace Petble.Activities
             var music=Array.Find(menuItems,item=>item!=null&&item.name=="Music");
             if(affection==null||givePaw==null||music==null)return;
             hud=new PetHud(canvas,affection,givePaw,music,needs.RestPictogram,needs.PlayPictogram);
+            hud.RefreshBadges(progression?.Model);
         }
 
         private void OnEnable()
@@ -91,11 +92,16 @@ namespace Petble.Activities
 
         private void ResetDisplay()
         {
+            hud?.RefreshBadges(progression?.Model);
             queue.Clear();animating=false;displayed=progression!=null&&progression.Model!=null?progression.Model.Total:0;fill=Mathf.Clamp01((float)displayed/ProgressionController.Goal);ArrivedTokens=0;
             if(tokenImages!=null)foreach(var item in tokenImages)if(item!=null)item.enabled=false;
             RefreshCounter();
         }
-        private void OnAward(RewardGrant value)=>queue.Enqueue(value);
+        private void OnAward(RewardGrant value)
+        {
+            hud?.RefreshBadges(progression.Model);
+            queue.Enqueue(value);
+        }
         private void RefreshCounter()
         {
             if(counter!=null)counter.text=displayed+"/"+ProgressionController.Goal;

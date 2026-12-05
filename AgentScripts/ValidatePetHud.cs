@@ -82,7 +82,8 @@ public static class ValidatePetHud
             Image Cell(string id)=>hud.Find("Activity-"+id).GetComponent<Image>();
             Check(Ids.All(id=>Cell(id).GetComponent<Outline>()==null),"Buttons use their original artwork without an extra outline");
             Check(Ids.All(id=>Cell(id).transform.Find("Icon").GetComponent<Image>().sprite!=null),"Five pictograms loaded");
-            Check(Ids.All(id=>Cell(id).transform.Find("Pending/Exclamation").gameObject.activeInHierarchy),"Original exclamation appears on all five buttons");
+            bool Pending(string id)=>Cell(id).transform.Find("Pending/Exclamation").gameObject.activeInHierarchy;
+            Check(Ids.All(Pending),"Original exclamation appears on all five buttons");
             Check(hud.Find("PortraitFrame")==null&&hud.Find("NamePlate")==null,"Portrait and name removed");
             var progress=(RectTransform)view.transform.Find("Progression");
             Check(progress!=null&&progress.anchorMin==new Vector2(0,1)&&progress.anchoredPosition==new Vector2(310,-110)&&progress.localScale==Vector3.one,
@@ -104,6 +105,7 @@ public static class ValidatePetHud
             var restTarget=UnityEngine.Object.FindAnyObjectByType<RestInteractionTarget>();
             await Aim(rest,input,restTarget,canvas,()=>rest.State==RestActivityState.Resting);
             Check(rewards.Model.Total==4,"Rest grants four rewards during sleep");
+            Check(!Pending("rest")&&Ids.Skip(1).All(Pending),"Only the completed Rest badge disappears");
             rest.Pause();
             Check(rest.State==RestActivityState.Paused,"Rest pauses during sleep");
             rest.Resume();
@@ -128,7 +130,10 @@ public static class ValidatePetHud
             Check(paw.TryRequest(),"Give Paw can be repeated after the interval");
             paw.Cancel();
             Check(!paw.IsActive&&rewards.Model.Total==8,"Cancelled repeat grants no reward");
+            Check(!Pending("rest")&&!Pending("give-paw")&&Ids.Skip(2).All(Pending),"Completed badges stay hidden after a cancelled repeat");
             await Capture("Hud-Completed");
+            rewards.ResetSession();
+            Check(Ids.All(Pending),"Reset restores all pending badges");
             Write("PASS COMPLETE");
         }
         catch(Exception e){Write("FAIL "+e);}

@@ -63,12 +63,12 @@ namespace Petble.Activities
         {canvas=owner;worldCamera=camera;head=anchor;pointer=input;selector=dwell;pose=rest;progression=progress;eventLog=log;}
         internal void ConfigureHud(PetNeedsController needs)
         {
-            if(hud!=null||canvas==null||eventLog==null||menuItems==null)return;
+            if(hud!=null||canvas==null||menuItems==null)return;
             var affection=Array.Find(menuItems,item=>item!=null&&item.name=="Affection");
             var givePaw=Array.Find(menuItems,item=>item!=null&&item.name=="GivePaw");
             var music=Array.Find(menuItems,item=>item!=null&&item.name=="Music");
             if(affection==null||givePaw==null||music==null)return;
-            hud=new PetHud(canvas,affection,givePaw,music,needs.RestPictogram,needs.PlayPictogram,eventLog);
+            hud=new PetHud(canvas,affection,givePaw,music,needs.RestPictogram,needs.PlayPictogram);
         }
 
         private void OnEnable()
@@ -86,7 +86,6 @@ namespace Petble.Activities
         public void SetPaused(bool value)=>paused=value;
         private void ResetSessionDisplay()
         {
-            hud?.Reset();
             ResetDisplay();
         }
 
@@ -241,7 +240,6 @@ namespace Petble.Activities
         }
         private void OnDestroy()
         {
-            hud?.Dispose();
             ReleaseRewardPoseMesh();
         }
         private void BeginTokens(RewardGrant value)

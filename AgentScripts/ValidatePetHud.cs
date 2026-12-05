@@ -12,9 +12,6 @@ using UnityEngine.UI;
 public static class ValidatePetHud
 {
     private const string Folder="Artifacts/PetHudSimplified";
-    private static readonly Color32 Pending=new Color32(232,165,164,255);
-    private static readonly Color32 Active=new Color32(243,202,115,255);
-    private static readonly Color32 Done=new Color32(163,204,169,255);
     private static readonly string[] Ids={"rest","give-paw","affection","music","play"};
     private sealed class Pointer : IInteractionPointerSource
     {
@@ -83,7 +80,7 @@ public static class ValidatePetHud
             var hud=(RectTransform)view.transform.Find("ShibiPanel");
             Check(hud!=null,"HUD is attached to the live activity canvas");
             Image Cell(string id)=>hud.Find("Activity-"+id).GetComponent<Image>();
-            Color32 Tint(string id)=>Cell(id).GetComponent<Outline>().effectColor;
+            Check(Ids.All(id=>Cell(id).GetComponent<Outline>()==null),"Buttons use their original artwork without an extra outline");
             Check(Ids.All(id=>Cell(id).transform.Find("Icon").GetComponent<Image>().sprite!=null),"Five pictograms loaded");
             Check(Ids.All(id=>Cell(id).transform.Find("Pending/Exclamation").gameObject.activeInHierarchy),"Original exclamation appears on all five buttons");
             Check(hud.Find("PortraitFrame")==null&&hud.Find("NamePlate")==null,"Portrait and name removed");
@@ -91,7 +88,6 @@ public static class ValidatePetHud
             Check(progress!=null&&progress.anchorMin==new Vector2(0,1)&&progress.anchoredPosition==new Vector2(310,-110)&&progress.localScale==Vector3.one,
                 "Progression matches the original position and scale");
             await Until(()=>rest.State==RestActivityState.AwaitingSelection&&rest.Selector.IsArmed);
-            Check(Tint("rest").Equals(Active)&&Ids.Skip(1).All(id=>Tint(id).Equals(Pending)),"Request highlights only Rest");
             Check(needs.ActiveNeed==PetNeedType.Rest,"Rest thought bubble remains active");
             foreach(var size in new[]{new Vector2Int(1280,720),new Vector2Int(800,600),new Vector2Int(720,1280)})
             {
@@ -107,32 +103,31 @@ public static class ValidatePetHud
             await Until(()=>Screen.width==1280&&Screen.height==720);
             var restTarget=UnityEngine.Object.FindAnyObjectByType<RestInteractionTarget>();
             await Aim(rest,input,restTarget,canvas,()=>rest.State==RestActivityState.Resting);
-            Check(Tint("rest").Equals(Active)&&rewards.Model.Total==4,"Reward during sleep leaves Rest gold");
+            Check(rewards.Model.Total==4,"Rest grants four rewards during sleep");
             rest.Pause();
-            Check(Tint("rest").Equals(Active),"Pause preserves active tint");
+            Check(rest.State==RestActivityState.Paused,"Rest pauses during sleep");
             rest.Resume();
             await Until(()=>view.ActiveTokens>0);
             await Capture("Hud-Rewards");
             await Until(()=>view.DisplayedPaws==4);
             Check(view.ArrivedTokens==4&&progress.Find("PawBadge")!=null,"Four tokens arrived at the relocated badge");
             await Until(()=>rest.State==RestActivityState.Awake);
-            Check(Tint("rest").Equals(Done)&&pose.IsIdle,"Rest turns green only at Idle");
+            Check(pose.IsIdle,"Rest returns to stable Idle");
             input.Position=new Vector2(.96f,.08f);
             await Until(()=>paw.Available);
-            Check(Tint("give-paw").Equals(Active)&&needs.ActiveNeed==PetNeedType.GivePaw,"Give Paw gold with its original thought bubble");
+            Check(needs.ActiveNeed==PetNeedType.GivePaw,"Give Paw shows its original thought bubble");
             await Capture("Hud-GivePaw");
             paw.Cancel();
-            Check(Tint("give-paw").Equals(Pending)&&rewards.Model.Total==4,"First cancellation restores red without reward");
+            Check(!paw.IsActive&&rewards.Model.Total==4,"Cancelling the invitation grants no reward");
             Check(paw.TryRequest(),"Give Paw can be requested again after cancelling the invitation");
             await Aim(rest,input,paw,canvas,()=>rewards.Model.Total==8);
-            Check(Tint("give-paw").Equals(Active)&&paw.IsActive,"Give Paw stays gold through animated reward");
+            Check(paw.IsActive,"Give Paw remains active during its reward animation");
             await Until(()=>!paw.IsActive);
-            Check(Tint("give-paw").Equals(Done)&&pose.IsIdle,"Give Paw turns green at stable Idle");
+            Check(pose.IsIdle,"Give Paw returns to stable Idle");
             await Until(()=>rest.FreeSecondsRemaining==0);
-            Check(paw.TryRequest()&&Tint("give-paw").Equals(Active),"Repeat temporarily overrides green with gold");
+            Check(paw.TryRequest(),"Give Paw can be repeated after the interval");
             paw.Cancel();
-            Check(Tint("give-paw").Equals(Done)&&rewards.Model.Total==8,"Cancelled repeat restores green without reward");
-            Check(Ids.Skip(2).All(id=>Tint(id).Equals(Pending)),"Unavailable activities have no false completion");
+            Check(!paw.IsActive&&rewards.Model.Total==8,"Cancelled repeat grants no reward");
             await Capture("Hud-Completed");
             Write("PASS COMPLETE");
         }

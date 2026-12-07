@@ -24,7 +24,7 @@ MonoBehaviour:
     implemented: 0
   - id: give-paw
     mandatory: 1
-    implemented: 0
+    implemented: 1
   - id: music
     mandatory: 1
     implemented: 0

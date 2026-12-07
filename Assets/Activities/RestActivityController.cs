@@ -20,24 +20,29 @@ namespace Petble.Activities
         [SerializeField,Min(0)] private float requestDelay=1.5f;
         [SerializeField] private bool technicalKeyboardControls=true;
         private RestActivityState beforePause;
+        private GivePawActivity givePaw;
         private float remaining,settled,cooldown;
-        private bool completed;
+        private int cooldownStartedFrame;
+        private string cooldownActivity,cooldownAttempt;
+        private bool completed, offeredGivePawAfterRest;
         private int sessionVersion=-1;
         public RestActivityState State {get;private set;}
         public string AttemptId {get;private set;}
         public DwellSelector Selector=>selector;
         public InteractionEventLog EventLog=>eventLog;
-        public float FreeSecondsRemaining=>remaining;
+        public float FreeSecondsRemaining=>cooldown;
         public void Configure(PetNeedsController n,DwellSelector s,RestInteractionTarget t,RestPoseController p,ProgressionController progress,RestInterfaceView ui,InteractionEventLog log)
         { needs=n;selector=s;target=t;pose=p;progression=progress;view=ui;eventLog=log; }
         private void OnEnable()
-        {if(sessionVersion!=InteractionSession.Version){sessionVersion=InteractionSession.Version;cooldown=0;}State=RestActivityState.Preparing;remaining=requestDelay;if(selector!=null){selector.Entered+=OnEnter;selector.Exited+=OnExit;selector.Selected+=OnSelected;}}
+        {if(sessionVersion!=InteractionSession.Version){sessionVersion=InteractionSession.Version;cooldown=0;offeredGivePawAfterRest=false;}State=RestActivityState.Preparing;remaining=requestDelay;if(selector!=null){selector.Entered+=OnEnter;selector.Exited+=OnExit;selector.Selected+=OnSelected;}}
         private void Start()
         {
             
             if(needs==null||selector==null||target==null||pose==null||progression==null||view==null||!view.HasSleepSignals||eventLog==null)
             {State=RestActivityState.Unavailable;if(target!=null)target.SetVisible(false);return;}
             needs.ClearNeed(true);target.SetVisible(false);remaining=requestDelay;State=RestActivityState.Preparing;
+            givePaw=gameObject.AddComponent<GivePawActivity>();
+            givePaw.Configure(this,needs,selector,target,pose,progression,view,eventLog);
         }
         private void OnDisable()
         {
@@ -50,18 +55,20 @@ namespace Petble.Activities
         private void Update()
         {
             var keyboard=Keyboard.current;
+            if(givePaw!=null&&givePaw.IsActive)return;
             if(technicalKeyboardControls&&keyboard!=null&&Application.isFocused)
             {
                 if(keyboard.spaceKey.wasPressedThisFrame){if(State==RestActivityState.Paused)Resume();else Pause();}
                 if(keyboard.escapeKey.wasPressedThisFrame)Cancel();
                 if(keyboard.rKey.wasPressedThisFrame)TryRequestRest();
+                if(keyboard.gKey.wasPressedThisFrame&&givePaw!=null)givePaw.TryRequest();
             }
             if(State==RestActivityState.Paused||State==RestActivityState.Unavailable)return;
-            float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);cooldown=Mathf.Max(0,cooldown-dt);
-            if(completed&&remaining>0&&(State==RestActivityState.FreeInterval||State==RestActivityState.Resting||State==RestActivityState.NaturalWaking||State==RestActivityState.Awake))
+            float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);
+            if(cooldown>0 && Time.frameCount!=cooldownStartedFrame)
             {
-                remaining=Mathf.Max(0,remaining-dt);
-                if(remaining==0){if(State==RestActivityState.FreeInterval)State=RestActivityState.Resting;Log("free_interval_finished");}
+                cooldown=Mathf.Max(0,cooldown-dt);
+                if(cooldown==0) LogFreeInterval("free_interval_finished");
             }
             if(State==RestActivityState.Cancelled)return;
             if(State==RestActivityState.Preparing)
@@ -81,27 +88,57 @@ namespace Petble.Activities
                         completed=true;
                         if(progression.Complete("rest",AttemptId))
                         {Log("activity_completed");Log("reward_granted",0,"recreational");}
-                        cooldown=remaining=Mathf.Max(7,freeIntervalSeconds);view.BeginSleepSignals();State=RestActivityState.FreeInterval;
+                        view.BeginSleepSignals();State=RestActivityState.Resting;
                     }
                 }
                 else settled=0;
             }
-            else if(State==RestActivityState.Waking&&pose.IsIdle)State=RestActivityState.Cancelled;
+            else if(State==RestActivityState.Waking&&pose.IsIdle)
+            {
+                State=RestActivityState.Cancelled;
+                if(completed) BeginFreeInterval("rest",AttemptId);
+            }
             else if(State==RestActivityState.NaturalWaking&&pose.IsIdle)
-            {State=RestActivityState.Awake;Log("natural_wake_completed");}
-            if((State==RestActivityState.FreeInterval||State==RestActivityState.Resting)&&view.SleepSignalsFinished)
+            {
+                State=RestActivityState.Awake;
+                Log("natural_wake_completed");
+                BeginFreeInterval("rest",AttemptId);
+            }
+            if(State==RestActivityState.Resting&&view.SleepSignalsFinished)
             {pose.WakeNaturally();State=RestActivityState.NaturalWaking;Log("natural_wake_started");}
+
+            if(State==RestActivityState.Awake && !offeredGivePawAfterRest && cooldown<=0 &&
+                givePaw!=null && givePaw.TryRequest())
+                offeredGivePawAfterRest=true;
         }
+        internal void BeginFreeInterval(string activity,string attempt)
+        {
+            cooldown=Mathf.Max(7,freeIntervalSeconds);
+            cooldownStartedFrame=Time.frameCount;
+            cooldownActivity=activity;
+            cooldownAttempt=attempt;
+            LogFreeInterval("activity_ended");
+            LogFreeInterval("free_interval_started");
+        }
+
+        private void LogFreeInterval(string name)
+        {
+            eventLog.Record(cooldownAttempt,name,selector.CaptureSample(),activity:cooldownActivity);
+        }
+
+        internal bool CanRequestGivePaw => cooldown<=0&&pose.IsIdle&&
+            (State==RestActivityState.Awake||State==RestActivityState.Cancelled);
         public bool TryRequestRest()
         {
-            if(cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;
+            if((givePaw!=null&&givePaw.IsActive)||cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;
             if(!pose.Ready||(!pose.IsIdle&&!pose.IsResting)||!selector.HasConfiguration||State==RestActivityState.Resting)return false;
             if(!needs.TryRequest(PetNeedType.Rest))return false;
             AttemptId=Guid.NewGuid().ToString("N");completed=false;settled=0;
             target.SetVisible(true);State=RestActivityState.AwaitingSelection;Log("request_presented");return true;
         }
-        private void OnEnter(PointerSample sample)=>Log("target_entered");
-        private void OnExit(PointerSample sample,float seconds,string reason)=>Log("target_exited",seconds,reason);
+        private void OnEnter(PointerSample sample){if(State==RestActivityState.AwaitingSelection)Log("target_entered");}
+        private void OnExit(PointerSample sample,float seconds,string reason)
+        {if(givePaw==null||!givePaw.IsActive)Log("target_exited",seconds,reason);}
         private void OnSelected(PointerSample sample,float seconds)
         {
             if(State!=RestActivityState.AwaitingSelection||completed)return;
@@ -111,7 +148,7 @@ namespace Petble.Activities
         }
         public void Pause()
         {
-            if(State==RestActivityState.Paused||State==RestActivityState.Unavailable||State==RestActivityState.Cancelled)return;
+            if(State==RestActivityState.Paused||State==RestActivityState.Unavailable||(State==RestActivityState.Cancelled&&cooldown<=0))return;
             beforePause=State;State=RestActivityState.Paused;
             selector.StopSelection("paused");needs.SetPaused(true);pose.SetPaused(true);view.SetPaused(true);Log("paused");
         }
@@ -125,7 +162,14 @@ namespace Petble.Activities
             if(State==RestActivityState.Unavailable)return;
             if(State==RestActivityState.Paused)Resume();
             selector.StopSelection("cancelled");needs.ClearNeed();target.SetVisible(false);view.StopSleepSignals();Log("cancelled");
-            pose.WakeForFutureActivity();State=pose.IsIdle?RestActivityState.Cancelled:RestActivityState.Waking;
+            bool waitingForRestExit=State==RestActivityState.Resting||State==RestActivityState.NaturalWaking||State==RestActivityState.Waking;
+            pose.WakeForFutureActivity();
+            if(pose.IsIdle)
+            {
+                State=RestActivityState.Cancelled;
+                if(completed&&waitingForRestExit) BeginFreeInterval("rest",AttemptId);
+            }
+            else State=RestActivityState.Waking;
         }
         // Future schedulers must wait for IsIdle; no body trigger is queued.
         public void WakeForFutureActivity()=>Cancel();

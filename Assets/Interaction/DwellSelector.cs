@@ -26,6 +26,8 @@ namespace Petble.Interaction
         public PointerSample LastSample {get;private set;}
         public void Configure(MonoBehaviour input,MonoBehaviour ball,Camera camera,Canvas owner)
         { pointerSource=input;target=ball;projectionCamera=camera;canvas=owner;source=input as IInteractionPointerSource; }
+        public void SetTarget(MonoBehaviour value)
+        { StopSelection("target_changed");target=value; }
         private void Awake() { if(source==null)source=pointerSource as IInteractionPointerSource; }
         public void SetPointerSource(IInteractionPointerSource input)
         { StopSelection("input_changed");source=input; }

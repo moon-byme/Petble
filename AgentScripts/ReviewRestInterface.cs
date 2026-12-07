@@ -51,7 +51,7 @@ public static class ReviewRestInterface
         {
             SetResolution(size.x,size.y);await Until(()=>Screen.width==size.x&&Screen.height==size.y);await Wait(.8f);Canvas.ForceUpdateCanvases();
             bool projected=target.ProjectArea(Camera.main,canvas.scaleFactor,out var center,out var radii);
-            var panels=new[]{"Progression","Affection","GivePaw","Music"}.Select(name=>view.transform.Find(name) as RectTransform).ToArray();
+            var panels=new[]{"Progression","ShibiPanel/Activity-affection","ShibiPanel/Activity-give-paw","ShibiPanel/Activity-music"}.Select(name=>view.transform.Find(name) as RectTransform).ToArray();
             bool safe=panels.All(p=>p!=null&&p.rect.width>0&&Inside(p))&&Inside(bubble.BubbleRect);
             Vector3 head=Camera.main.WorldToScreenPoint(bubble.FollowTarget.position);
             bool menuClear=panels.Skip(1).All(r=>!RectTransformUtility.RectangleContainsScreenPoint(r,head,null));

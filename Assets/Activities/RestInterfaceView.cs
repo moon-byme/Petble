@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using TMPro;
+using Petble.Communication;
 using Petble.Interaction;
 namespace Petble.Activities
 {
@@ -49,7 +50,9 @@ namespace Petble.Activities
         private readonly List<Vector2> rewardProjectedVertices=new List<Vector2>();
         private float clock,pulse,fill,visualTime;
         private int arrived,displayed;
-        private bool animating,paused,originalCursorVisible,cursorOwned;
+        private bool animating,paused;
+        private PetHud hud;
+        private Action<PetNeedType> requestFromMenu;
         internal Canvas ActivityCanvas => canvas;
         internal Camera ActivityCamera => worldCamera;
         internal Sprite ActivityHalo => cursorHalo != null ? cursorHalo.GetComponent<Image>()?.sprite : null;
@@ -59,26 +62,48 @@ namespace Petble.Activities
         public int ActiveTokens=>animating?grant.Amount-arrived:0;
         public void Configure(Canvas owner,Camera camera,Transform anchor,PointerInputRouter input,DwellSelector dwell,RestPoseController rest,ProgressionController progress,InteractionEventLog log)
         {canvas=owner;worldCamera=camera;head=anchor;pointer=input;selector=dwell;pose=rest;progression=progress;eventLog=log;}
+        internal void ConfigureHud(PetNeedsController needs,Action<PetNeedType> request)
+        {
+            requestFromMenu=request;
+            if(hud!=null||canvas==null||menuItems==null)return;
+            var affection=Array.Find(menuItems,item=>item!=null&&item.name=="Affection");
+            var givePaw=Array.Find(menuItems,item=>item!=null&&item.name=="GivePaw");
+            var music=Array.Find(menuItems,item=>item!=null&&item.name=="Music");
+            if(affection==null||givePaw==null||music==null)return;
+            hud=new PetHud(canvas,affection,givePaw,music,needs.RestPictogram,needs.PlayPictogram);
+            hud.RefreshBadges(progression?.Model);
+        }
+
         private void OnEnable()
         {
-            if(progression!=null){progression.Awarded+=OnAward;progression.Reset+=ResetDisplay;}
-            originalCursorVisible=Cursor.visible;ResetDisplay();
+            if(progression!=null){progression.Awarded+=OnAward;progression.Reset+=ResetSessionDisplay;}
+            ResetDisplay();
         }
         private void OnDisable()
         {
-            if(progression!=null){progression.Awarded-=OnAward;progression.Reset-=ResetDisplay;}
-            RestoreCursor();queue.Clear();animating=false;StopSleepSignals();ReleaseRewardPoseMesh();
+            if(progression!=null){progression.Awarded-=OnAward;progression.Reset-=ResetSessionDisplay;}
+            HideCustomCursor();pointer?.SetCustomCursorActive(false);queue.Clear();animating=false;StopSleepSignals();ReleaseRewardPoseMesh();
             if(tokenImages!=null)foreach(var item in tokenImages)if(item!=null)item.enabled=false;
             displayed=progression!=null&&progression.Model!=null?progression.Model.Total:0;
         }
         public void SetPaused(bool value)=>paused=value;
+        private void ResetSessionDisplay()
+        {
+            ResetDisplay();
+        }
+
         private void ResetDisplay()
         {
+            hud?.RefreshBadges(progression?.Model);
             queue.Clear();animating=false;displayed=progression!=null&&progression.Model!=null?progression.Model.Total:0;fill=Mathf.Clamp01((float)displayed/ProgressionController.Goal);ArrivedTokens=0;
             if(tokenImages!=null)foreach(var item in tokenImages)if(item!=null)item.enabled=false;
             RefreshCounter();
         }
-        private void OnAward(RewardGrant value)=>queue.Enqueue(value);
+        private void OnAward(RewardGrant value)
+        {
+            hud?.RefreshBadges(progression.Model);
+            queue.Enqueue(value);
+        }
         private void RefreshCounter()
         {
             if(counter!=null)counter.text=displayed+"/"+ProgressionController.Goal;
@@ -95,8 +120,12 @@ namespace Petble.Activities
         }
         private void LateUpdate()
         {
-            if(canvas==null)return;
+            if(canvas==null){pointer?.SetCustomCursorActive(false);return;}
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);if(!paused)visualTime+=dt;
+            hud?.Layout();
+            var mouse=Mouse.current;
+            if(!paused&&Application.isFocused&&mouse!=null&&mouse.leftButton.wasPressedThisFrame)
+                HandleActivityMenuClick(mouse.position.ReadValue());
             UpdateCursor(dt);
             UpdateSleepSignals(dt);
             if(paused)return;
@@ -148,47 +177,37 @@ namespace Petble.Activities
         }
         private void UpdateCursor(float dt)
         {
-            if(pointer==null||cursor==null)return;
+            if(pointer==null||cursor==null){pointer?.SetCustomCursorActive(false);return;}
             var sample=pointer.ReadSample();bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble);
-            if(valid) TryRequestGivePawFromMenu();
-            bool hand = GivePaw != null && GivePaw.UsesHand;
-            cursor.gameObject.SetActive(valid && (!hand || GivePaw.FollowsPointer));
-            var pawIcon = cursor.Find("Paw");
-            if(pawIcon!=null) pawIcon.gameObject.SetActive(!hand);
-            if(!valid){if(GivePaw!=null)GivePaw.DrawPointer(false,Vector2.zero);RestoreCursor();return;}
-            if(Application.isFocused){if(!cursorOwned){originalCursorVisible=Cursor.visible;cursorOwned=true;}Cursor.visible=false;}
-            else RestoreCursor();
-            Vector2 screen=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height));
+            bool show=Application.isFocused;
+            bool hand=GivePaw!=null&&GivePaw.UsesHand;
+            bool cursorVisible=show&&valid&&(!hand||GivePaw.FollowsPointer);
+            cursor.gameObject.SetActive(cursorVisible);
+            var pawIcon=cursor.Find("Paw");
+            if(pawIcon!=null)pawIcon.gameObject.SetActive(!hand);
+            Vector2 screen=valid?Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height)):Vector2.zero;
+            bool handVisible=GivePaw!=null&&GivePaw.DrawPointer(valid,screen,show);
+            pointer.SetCustomCursorActive(cursorVisible||handVisible);
+            if(!show||!valid)return;
             cursor.anchoredPosition=hand?Local(screen):Clamp(Local(screen),48);
-            if(GivePaw!=null)GivePaw.DrawPointer(valid,screen);
             bool hover=selector!=null&&selector.IsInside;
-            if(menuItems!=null)foreach(var item in menuItems)
-            {
-                if(item==null)continue;
-                bool over=RectTransformUtility.RectangleContainsScreenPoint(item,screen,null);
-                item.localScale=Vector3.Lerp(item.localScale,Vector3.one*(over?1.06f:1),dt*10);
-                hover|=over;
-            }
             cursor.localScale=Vector3.Lerp(cursor.localScale,Vector3.one*(hover?1.07f:1),dt*10);
             if(cursorHalo!=null)cursorHalo.localScale=Vector3.one*(hover?1.08f:1);
             if(cursorProgress!=null){cursorProgress.fillAmount=selector!=null?selector.Progress:0;cursorProgress.enabled=selector!=null&&selector.Progress>0;}
         }
-        private void TryRequestGivePawFromMenu()
+        private void OnApplicationFocus(bool focused)
         {
-            var mouse = Mouse.current;
-            if(paused || !Application.isFocused || GivePaw == null || menuItems == null ||
-                mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
-
-            foreach(var item in menuItems)
-            {
-                if(item == null || item.name != "GivePaw" || !item.gameObject.activeInHierarchy) continue;
-                if(RectTransformUtility.RectangleContainsScreenPoint(item, mouse.position.ReadValue(), null))
-                    GivePaw.TryRequest();
-                return;
-            }
+            if(!focused)HideCustomCursor();
         }
 
-        private void RestoreCursor(){if(cursorOwned){Cursor.visible=originalCursorVisible;cursorOwned=false;}}
+        private void HideCustomCursor()
+        {
+            if(cursor!=null)cursor.gameObject.SetActive(false);
+            GivePaw?.DrawPointer(false,Vector2.zero,false);
+        }
+
+        internal void HandleActivityMenuClick(Vector2 point)=>hud?.HandleClick(point,requestFromMenu);
+
         private Rect CurrentRewardBodyRect()
         {
             if(rewardRenderer==null&&pose!=null&&pose.Animator!=null)rewardRenderer=pose.Animator.GetComponentInChildren<SkinnedMeshRenderer>();
@@ -224,7 +243,10 @@ namespace Petble.Activities
             if(Application.isPlaying)Destroy(rewardPoseMesh);else DestroyImmediate(rewardPoseMesh);
             rewardPoseMesh=null;
         }
-        private void OnDestroy()=>ReleaseRewardPoseMesh();
+        private void OnDestroy()
+        {
+            ReleaseRewardPoseMesh();
+        }
         private void BeginTokens(RewardGrant value)
         {
             grant=value;clock=0;arrived=0;animating=true;starts=new Vector2[value.Amount];

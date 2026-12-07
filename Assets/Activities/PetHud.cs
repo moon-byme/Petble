@@ -1,5 +1,6 @@
 using System;
 using Petble.Communication;
+using Petble.Interaction;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,9 +15,21 @@ namespace Petble.Activities
         private readonly GameObject[] pendingBadges=new GameObject[Ids.Length];
         private Rect safeArea;
         private Vector2 canvasSize;
+        private readonly DwellSelector[] selectors=new DwellSelector[2];
+        public float Progress => Mathf.Max(selectors[0].Progress,selectors[1].Progress);
+        public bool IsInside => selectors[0].IsInside||selectors[1].IsInside;
+        public void UpdateInteraction(bool available,float seconds)
+        {
+            foreach(var selector in selectors)
+            {
+                selector.SetDwellSeconds(seconds);
+                if(!available){selector.StopSelection("menu_unavailable");continue;}
+                if(!selector.IsSelecting)selector.BeginSelection();
+            }
+        }
 
         public PetHud(Canvas owner,RectTransform affection,RectTransform givePaw,RectTransform music,
-            Sprite restIcon,Sprite ballIcon)
+            Sprite restIcon,Sprite ballIcon,PointerInputRouter input,Camera camera,Action<PetNeedType> request)
         {
             canvas=(RectTransform)owner.transform;
             root=new GameObject("ShibiPanel",typeof(RectTransform)).GetComponent<RectTransform>();
@@ -42,6 +55,16 @@ namespace Petble.Activities
                 item.gameObject.SetActive(true);
             }
 
+            var enabledItems=new[]{restItem,pawItem};
+            var needs=new[]{PetNeedType.Rest,PetNeedType.GivePaw};
+            for(int i=0;i<enabledItems.Length;i++)
+            {
+                var target=enabledItems[i].gameObject.AddComponent<ActivityIconTarget>();
+                selectors[i]=enabledItems[i].gameObject.AddComponent<DwellSelector>();
+                selectors[i].Configure(input,target,camera,owner);
+                var activity=needs[i];
+                selectors[i].Selected+=(sample,seconds)=>request?.Invoke(activity);
+            }
             Layout();
         }
 
@@ -73,10 +96,5 @@ namespace Petble.Activities
             root.anchoredPosition=origin-canvas.rect.min+Vector2.one*16;
         }
 
-        public void HandleClick(Vector2 point,Action<PetNeedType> request)
-        {
-            if(RectTransformUtility.RectangleContainsScreenPoint(restItem,point))request?.Invoke(PetNeedType.Rest);
-            else if(RectTransformUtility.RectangleContainsScreenPoint(pawItem,point))request?.Invoke(PetNeedType.GivePaw);
-        }
     }
 }

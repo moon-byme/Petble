@@ -7,7 +7,11 @@ No Play Mode da `SampleScene`, a atividade de descanso mantém o convite inicial
 
 O balão usa uma ilustração original de Shibi sentado, com a pata sobre uma palma aberta. O halo é ancorado à projeção da pata esquerda. A mão substitui temporariamente o ícone de patinha do cursor e acompanha a entrada existente no cumprimento. A permanência usa o seletor e o indicador compartilhados. Sair do halo ou perder a entrada zera o progresso e a retomada requer uma nova aproximação.
 
-## Animator e recompensas
+## Atualização de 07/12/2026
+
+A implementação atual usa 2,5 s no ícone e 4 s no halo, configuráveis e sem clique; +5/+1 nas recompensas; halo baixado de 32 para 12 pixels de referência, preservando a implosão local e a mão com manga. O restante deste guia registra a versão histórica. Consulte [ScopeInteraction.md](ScopeInteraction.md) para parâmetros e evidências atuais.
+
+## Animator e recompensas (histórico)
 
 | Clipe original | Quadros da fonte a 24 fps | Duração original |
 |---|---|---|

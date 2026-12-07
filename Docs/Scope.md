@@ -57,3 +57,7 @@ O halo de Dar patinha deve ficar mais próximo da pata (mais baixo em relação 
 A main em 11871a5 contém as PRs #1, #2 e #5. A PR #5 integrou as alterações da PR #3 que antes estavam apenas na feature/give-paw-activity; PetHud.cs foi confirmado na main. A integração foi conferida estaticamente, sem nova execução do Unity. O código da main ainda usa +4/+1, seleção técnica de 1 s e não implementa integralmente o contrato de interação acima. A animação de implosão e seus refinamentos locais não foram confirmados nessa revisão estática. Não há integração Python/MediaPipe/EEG validada de ponta a ponta. Esta revisão é documental; não modifica código, cena ou assets nem executa Play Mode.
 
 Guias anteriores: [Descanso](RestActivityAndProgression.md), [Dar patinha](GivePawActivity.md), [Bola](BallInteraction.md). Os resultados históricos permanecem válidos para as versões testadas, não para os novos parâmetros.
+
+## Incremento de interação e progressão
+
+Implementação e evidências posteriores à revisão documental acima: [ScopeInteraction.md](ScopeInteraction.md). Nenhuma nova atividade integra este incremento.

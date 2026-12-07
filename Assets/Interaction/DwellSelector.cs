@@ -9,7 +9,7 @@ namespace Petble.Interaction
         [SerializeField] private MonoBehaviour target;
         [SerializeField] private Camera projectionCamera;
         [SerializeField] private Canvas canvas;
-        [SerializeField, Min(.2f)] private float dwellSeconds=1;
+        [SerializeField, Min(.2f)] private float dwellSeconds=4;
         private IInteractionPointerSource source;
         private bool active, armed, inside, completed;
         private float elapsed;
@@ -20,6 +20,13 @@ namespace Petble.Interaction
         public PointerSample CaptureSample()=>source!=null?source.ReadSample():default;
         public float Progress => Mathf.Clamp01(elapsed/Mathf.Max(.2f,dwellSeconds));
         public float DwellSeconds => dwellSeconds;
+        public void SetDwellSeconds(float seconds)
+        {
+            if(float.IsNaN(seconds)||float.IsInfinity(seconds))throw new ArgumentOutOfRangeException(nameof(seconds));
+            seconds=Mathf.Max(.2f,seconds);
+            if(Mathf.Approximately(dwellSeconds,seconds))return;
+            StopSelection("duration_changed");dwellSeconds=seconds;
+        }
         public bool IsInside => inside;
         public bool IsArmed => armed;
         public bool IsSelecting => active;

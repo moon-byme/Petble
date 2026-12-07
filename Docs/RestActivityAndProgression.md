@@ -1,5 +1,8 @@
 # Descanso, interface e progressão
 
+> **Escopo vigente (07/12/2026):** este guia descreve a implementação e os testes históricos. Consulte [Scope.md](Scope.md) para as novas regras de permanência (2,5 s no ícone e 4 s no alvo, configuráveis), iniciativa da criança sem clique, pontuação +5/+1 e intervalo automático após Idle. Os valores e resultados históricos abaixo não comprovam implementação das novas regras.
+
+
 Implementação em `feature/rest-activity-and-progression`, baseada em `6eb37c51` (feature/ball-interaction). A bola e seus arquivos foram conservados, com sua presença e o pedido automático de brincar desativados na SampleScene. A entrega segue por PR para revisão, sem merge automático.
 
 ## Teste manual

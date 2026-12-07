@@ -43,6 +43,7 @@ namespace Petble.Activities
             needs.ClearNeed(true);target.SetVisible(false);remaining=requestDelay;State=RestActivityState.Preparing;
             givePaw=gameObject.AddComponent<GivePawActivity>();
             givePaw.Configure(this,needs,selector,target,pose,progression,view,eventLog);
+            view.ConfigureHud(needs,RequestFromMenu);
         }
         private void OnDisable()
         {
@@ -126,11 +127,28 @@ namespace Petble.Activities
             eventLog.Record(cooldownAttempt,name,selector.CaptureSample(),activity:cooldownActivity);
         }
 
-        internal bool CanRequestGivePaw => cooldown<=0&&pose.IsIdle&&
-            (State==RestActivityState.Awake||State==RestActivityState.Cancelled);
-        public bool TryRequestRest()
+        internal bool CanRequestGivePaw(bool fromMenu) => (fromMenu||cooldown<=0)&&pose.IsIdle&&
+            (State==RestActivityState.Preparing||State==RestActivityState.Awake||State==RestActivityState.Cancelled);
+
+        private void RequestFromMenu(PetNeedType activity)
         {
-            if((givePaw!=null&&givePaw.IsActive)||cooldown>0||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;
+            if(!pose.IsIdle||!selector.HasConfiguration||State==RestActivityState.Paused)return;
+            if(activity==PetNeedType.Rest)
+            {
+                if(givePaw.FollowsPointer)givePaw.Cancel();
+                TryRequestRest(fromMenu:true);
+            }
+            else if(activity==PetNeedType.GivePaw&&givePaw.IsReady)
+            {
+                if(State==RestActivityState.AwaitingSelection)Cancel();
+                givePaw.TryRequest(fromMenu:true);
+            }
+        }
+        public bool TryRequestRest()=>TryRequestRest(fromMenu:false);
+
+        private bool TryRequestRest(bool fromMenu)
+        {
+            if((givePaw!=null&&givePaw.IsActive)||(!fromMenu&&cooldown>0)||(State!=RestActivityState.Preparing&&State!=RestActivityState.Resting&&State!=RestActivityState.Cancelled&&State!=RestActivityState.Awake))return false;
             if(!pose.Ready||(!pose.IsIdle&&!pose.IsResting)||!selector.HasConfiguration||State==RestActivityState.Resting)return false;
             if(!needs.TryRequest(PetNeedType.Rest))return false;
             AttemptId=Guid.NewGuid().ToString("N");completed=false;settled=0;

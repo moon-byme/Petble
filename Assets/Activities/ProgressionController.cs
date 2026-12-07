@@ -21,6 +21,7 @@ namespace Petble.Activities
         public int Level {get;private set;}
         public bool AccessoryUnlocked => Level>=1;
         public int CompletedActivities => completed.Count;
+        public bool IsCompleted(string activity) => completed.Contains(activity);
         public ProgressionModel(IEnumerable<ActivityDefinition> catalog)
         {
             foreach(var item in catalog??Array.Empty<ActivityDefinition>())

@@ -5,7 +5,7 @@ Research title: **Interface Cérebro-Máquina para Neuro-Habilitação de Membro
 
 Petble is a playful 3D research interface, not a conventional pet simulator. The project proposes natural, accessible and eventually coadaptive brain-computer interaction (BCI/ICC) for upper-limb neuro-habilitation. A child-friendly virtual agent presents visual/auditory stimuli, computer vision measures motor interactions, and future EEG integration supports investigation of individualized sensorimotor cortical patterns. Reducing continuous verbal prompting does not remove human supervision. Neuroplasticity, clinical efficacy and semi-supervised/coadaptive learning are research goals, not established outcomes.
 
-Use Brazilian Portuguese for user-facing communication and research documentation; English for code, identifiers, filenames and commits. O escopo funcional vigente está na seção Escopo do MVP — decisão de 01/12/2026.
+Use Brazilian Portuguese for user-facing communication and research documentation; English for code, identifiers, filenames and commits. O escopo funcional vigente está na seção Escopo do MVP — revisão de 07/12/2026.
 
 ## Provisional target population
 - Children aged 2–5 years with unilateral spastic cerebral palsy (hemiparesis), levels II–III of Mini-MACS/MACS according to age and clinician assessment.
@@ -14,19 +14,19 @@ Use Brazilian Portuguese for user-facing communication and research documentatio
 - This is a working design scope, subject to supervisor, clinical and ethics review; formal eligibility and intervention parameters remain open.
 
 ## Shibi and gameplay
-Shibi, a friendly Shiba Inu, is the proactive virtual agent. The child does not choose the main therapeutic activity. Shibi expresses a simulated need or playful intention and initiates a task selected by the system within a supervised session plan. The child responds through accessible upper-limb interaction, may choose among objects or rewards, and can request help, repetition, pause, refuse or stop. Never use simulated suffering, hunger penalties, blame or pressure to continue.
+Shibi, a friendly Shiba Inu, is the proactive virtual agent. Shibi expresses a simulated need or playful intention and can initiate a task within a supervised session plan. The child may also choose the next available activity through dwell on the activity icons, without clicking. Neither initiative interrupts an ongoing activity. The child responds through accessible upper-limb interaction, may choose among objects or rewards, and can request help, repetition, pause, refuse or stop. Never use simulated suffering, hunger penalties, blame or pressure to continue.
 
 ### Need presentation — approved design direction
 A large pictorial thought bubble above Shibi is the primary communication mechanism, inspired by virtual pet games for preschool children. Shibi initiates the activity by showing a recognizable picture of the current need (e.g. paw, play/ball, affection, rest, music). The child identifies the pictured need and responds by selecting or interacting with the corresponding accessible object in the environment. Use clear, consistent illustrations matching the actual objects where possible; do not require reading, speech or color recognition alone. The bubble serves as a cue, not the primary selection target. Natural dog behavior (e.g. looking toward a toy, wagging its tail, play bow if available) and brief Portuguese narration may reinforce the cue, depending on the child's needs. Inspect actual animation clips first. Avoid rapid flashing. Begin with one need and one accessible object; introduce alternatives gradually and provide graded visual/audio guidance as needed. Exact timing, artwork, animation clips and cue sequence remain to be implemented and validated. Preserve the child's ability to request help, repeat, pause or stop.
 
-### Escopo do MVP — decisão de 01/12/2026
+### Escopo do MVP — revisão de 07/12/2026
 
 O primeiro nível deve conter cinco atividades obrigatórias: dar patinha, bola, carinho, descanso e música. A amiga humana fica para expansão futura. Alimentação, banho, água e outras atividades de cuidado permanecem no backlog, não são requisitos deste MVP.
 
 | Atividade | Fluxo previsto | Reutilização / limite atual |
 |---|---|---|
-| Dar patinha (GivePaw) | Shibi apresenta o pictograma; mostra a pata; alvo acessível próximo/abaixo da pata com orientação contextual; a criança aproxima e mantém a patinha-cursor; reação positiva e recompensa. | Animator já possui GivePawEnter/Hold/Exit; validar sincronização com a janela de seleção; não exigir contato físico preciso. |
-| Bola (Fetch) | Shibi solicita a bola por pictograma; a criança seleciona o objeto destacado por permanência; feedback positivo; depois introduzir cor, tamanho e posição. | Balão de Play já implementado; criar bola e alvo interativo. Caminhada/corrida/busca não estão implementadas; usar resposta disponível até existir animação validada. |
+| Dar patinha (GivePaw) | Shibi apresenta o pictograma de cachorro oferecendo a pata à mão humana; halo próximo à pata dianteira; a criança aproxima a mão virtual e confirma por permanência; só então Shibi levanta a pata, cumprimenta e retorna a Idle. | Animator já possui GivePawEnter/Hold/Exit; validar sincronização com a janela de seleção; não exigir contato físico preciso. |
+| Bola (Fetch) | Shibi solicita a bola por pictograma; a criança seleciona o objeto destacado por permanência; feedback positivo; depois introduzir cor, tamanho e posição. | Preservar a bola e o fluxo existente de seleção por permanência, sem introduzir nova mecânica de lançamento ou busca. Integrar ao catálogo e à progressão comum. Caminhada/corrida/busca não estão implementadas; usar resposta disponível até existir animação validada. |
 | Carinho (Affection) | Pictograma de carinho; região ampla indicada junto à cabeça; cursor em forma de patinha; interação acessível de aproximação/permanência ou movimento simples, configurável. | Reaproveitar TailWag como feedback; não exigir gesto de dedos ou trajetória precisa. |
 | Descanso (Rest) | Shibi solicita repouso; criança confirma por alvo acessível; Shibi deita e depois retorna a Idle por tempo configurável ou nova interação. Pausa real continua disponível e não depende de completar a atividade. | RestMode 1/2 e transições já documentados; não presumir sono clínico nem penalizar interrupção. |
 | Música (Music) | Pictograma musical; elementos grandes, como notas, selecionáveis pela patinha-cursor; cada seleção produz som suave; padrões e sequências opcionais em etapas posteriores. | Criar interação sonora e alvos; volume independente, possibilidade de silenciar e evitar exigência de ritmo. |
@@ -34,17 +34,17 @@ O primeiro nível deve conter cinco atividades obrigatórias: dar patinha, bola,
 ### Core loop
 
 1. Iniciar sessão supervisionada com rastreamento ativo quando disponível; durante o desenvolvimento, utilizar mouse/debug pelo mesmo contrato de entrada.
-2. Shibi apresenta uma solicitação no balão pictográfico; o balão é uma pista, não necessariamente o alvo.
-3. Destacar o alvo acessível da atividade. O cursor principal é uma patinha virtual; não mostrar uma mão humana fixa. Usar guias contextuais apenas quando úteis.
-4. Receber tentativa motora, validar entrada e progressão. Começar com seleção por permanência (dwell) configurável, progresso visível e cancelamento ao sair; não exigir clique, arrastar ou destreza fina.
+2. Shibi apresenta uma solicitação no balão pictográfico, ou a criança solicita uma atividade disponível permanecendo sobre seu ícone por 2,5 s. O balão é uma pista, não o alvo. Uma solicitação pendente pode ser substituída com segurança; uma atividade em execução não pode ser interrompida por outra.
+3. Destacar o alvo acessível da atividade. O cursor principal é uma patinha virtual; durante Dar patinha, usar temporariamente a mão humana de palma aberta, com manga curta e desvanecimento suave do punho. Ocultar a seta nativa enquanto o cursor personalizado estiver ativo e restaurá-la ao perder foco ou sair. Usar guias contextuais apenas quando úteis.
+4. Receber tentativa motora, validar entrada e progressão. Usar seleção por permanência (dwell) configurável: 2,5 s no ícone para solicitar e 4 s no halo/alvo para confirmar, como valores iniciais de desenvolvimento sujeitos a validação. Exibir progresso, reiniciar ao sair ou perder entrada válida, exigir rearme e evitar ativações duplicadas; não exigir clique, arrastar ou destreza fina.
 5. Oferecer assistência graduada e possibilidade de repetir, recusar, pausar ou parar. Distinguir ausência de resposta e perda de rastreamento.
 6. Confirmar uma única conclusão, oferecer feedback positivo, registrar o resultado e creditar patinhas conforme as regras do MVP.
-7. Mostrar patinhas indo ao indicador como feedback visual (animação proposta); intervalo livre inicial de 7 s, ajustável, com comportamentos de Idle/TailWag/LookAround quando seguros. Depois, próxima solicitação conforme plano supervisionado.
+7. Mostrar patinhas indo ao indicador como feedback visual. Registrar sucesso motor e recompensa no momento adequado à atividade (repouso acomodado ou GivePaw.Hold, por exemplo), separadamente de activity_ended. O intervalo automático mínimo de 7 s inicia somente após retorno estável a Idle, sem transição; pausa congela a contagem. A criança pode solicitar manualmente por dwell no ícone durante esse intervalo se Shibi estiver disponível; nova atividade não pode interromper outra em execução. Após o encerramento da nova atividade, reiniciar o intervalo automático.
 
 ### Motivation and progression — MVP
 
-- Primeira conclusão de cada uma das cinco atividades: +4 patinhas; cada repetição concluída da mesma atividade: +1 patinha. Cinco primeiras conclusões totalizam 20; mais cinco repetições totalizam 25.
-- Ao alcançar 25 patinhas, desbloquear um acessório de Shibi e o nível 1. Desbloqueio único e registro por atividade; definir aparência do acessório e persistência entre sessões em etapa própria. Não cobrar por necessidades básicas.
+- Primeira conclusão de cada uma das cinco atividades: +5 patinhas; cada repetição concluída da mesma atividade: +1 patinha. As cinco primeiras conclusões somam 25, sem exigir repetições.
+- Ao alcançar pelo menos 25 patinhas e concluir as cinco atividades obrigatórias ao menos uma vez, desbloquear um acessório de Shibi e o nível 1. Repetições isoladas não liberam o nível. Desbloqueio único e registro por atividade; definir aparência do acessório e persistência entre sessões em etapa própria. Não cobrar por necessidades básicas.
 - Separar pontos recreativos de métricas científicas. Não deduzir pontos, impor competição, usar penalidades de velocidade ou pressão. Valorizar tentativas com feedback amigável, sem alterar a regra de pontuação definida.
 - Prevenir duplicação por callbacks, permanência contínua, pausa/resume e eventos repetidos. Uma confirmação válida por tentativa; testar primeira conclusão, repetição e limiar 25.
 
@@ -66,7 +66,7 @@ Music should be gentle, optional and independently adjustable from narration/eff
 
 ## Current repository and proposed distributed architecture
 
-Estado verificado na main em 01/12/2026: o repositório privado moon-byme/Petble contém o projeto Unity (Assets, Packages, ProjectSettings), SampleScene, o quarto e Shibi. A documentação registra clipes e Animator preparados e validados, incluindo Idle, RestSide, RestBelly, GivePaw, Roll, LookAround e TailWag. A camada de comunicação visual já apresenta um balão pictográfico de Play com bola e reforço de cauda, mas não implementa seleção ou tarefa motora. Consultar [ShibiAnimations](Docs/ShibiAnimations.md), [ShibiCommunication](Docs/ShibiCommunication.md) e respectivos relatórios de validação. Não confundir documentação de etapas anteriores com o escopo vigente.
+Estado verificado na main em 07/12/2026 (commit 60b01c0): o repositório privado moon-byme/Petble contém o projeto Unity (Assets, Packages, ProjectSettings), SampleScene, o quarto e Shibi. A documentação registra clipes e Animator preparados e validados, incluindo Idle, RestSide, RestBelly, GivePaw, Roll, LookAround e TailWag. Descanso e Dar patinha estão integrados à main pela PR #1 e PR #2; PR #3 foi integrada à branch que era seu destino, feature/give-paw-activity, após o merge da PR #2. A versão da main examinada não contém PetHud.cs da PR #3; conferir e integrar as alterações restantes antes de assumir que o HUD final está disponível. A bola possui protótipo anterior, desativado no fluxo atual. Carinho e Música continuam pendentes. As novas regras de dwell e recompensa deste documento são requisitos, não implementação validada. Consultar [ShibiAnimations](Docs/ShibiAnimations.md), [ShibiCommunication](Docs/ShibiCommunication.md) e respectivos relatórios de validação. Não confundir documentação de etapas anteriores com o escopo vigente.
 
 O protótipo Python de visão computacional é separado e não está presente na árvore main consultada. Preservar seu MediaPipe Pose Landmarker/OpenCV, rastreamento de ombros, cotovelos e punhos, calibração, trajetórias e métricas. Verificar a localização e o estado do código antes de integração; não presumir execução ou integração existentes.
 
@@ -98,10 +98,10 @@ Research prototype only; no validated therapy or medical device claims. Obtain e
 
 ## Incremental plan
 
-1. Base já documentada: Unity, cena, câmera, materiais, Animator, balão de Play. Confirmar runtime e editor local antes de editar; não duplicar componentes.
-2. Implementar entrada comum mouse/debug, cursor-patinha, alvo único, dwell com progresso e confirmação única. Prova técnica: Descanso com RestMode e retorno seguro a Idle.
-3. Implementar Dar patinha, sincronizando alvo com GivePaw; testar acessibilidade e estados. Reutilizar base para Carinho, Bola e Música até completar as cinco atividades.
-4. Implementar contador de patinhas, regras +4/+1, desbloqueio 25/nível 1, fluxo de solicitação, feedback, pausa/ajuda/repetição/stop, intervalo livre e registro de eventos.
+1. Base Unity, Animator, balões, entrada comum, Descanso e Dar patinha já desenvolvidos; verificar integração e regressões.
+2. Consolidar o HUD final, seleção por permanência sem clique (2,5 s no ícone, 4 s no alvo), halo de Dar patinha e exceção manual ao intervalo automático.
+3. Preservar e reintegrar a bola existente; implementar Carinho e Música com a mesma infraestrutura até completar as cinco atividades.
+4. Atualizar progressão para +5/+1, cinco primeiras conclusões = 25, desbloqueio condicionado a todas as obrigatórias, e validar eventos e recompensas sem duplicação.
 5. Implementar configurações motoras, educativas e comunicativas independentes e assistência por regras com supervisão.
 6. Integrar Python via contrato local versionado; validar coordenadas, lateralidade, validade, latência, desconexão e equivalência da entrada.
 7. Consolidar telemetria, testes e análise de sessão; revisar protocolos de pesquisa, segurança e privacidade.
@@ -117,17 +117,15 @@ Critérios mínimos de aceitação do primeiro incremento: alvo acessível, prog
 - Test normal path, tracking loss, wrong target, repeat selection, no response, assisted completion, pause/reset/stop, missing asset and input substitution. Report actual tests and anything not run.
 - Report changed files, assumptions, limitations and next steps. Do not claim proposed or untested functionality is implemented. Ask before changing clinical scope or collecting real participant data.
 
-## Approved rest and progression implementation direction (2026-12-01)
-- Rest on the existing rug replaces the automatic ball request for now. Preserve ball files and disable its scene objects; do not develop a new ball.
-- Use the existing RestSide sequence (RestMode=1) and its natural enter/exit transitions; never move Shibi, the rug, the bed or the camera to implement this activity.
-- The thought cloud shows three original ascending Z glyphs; selection occurs on a warm soft golden rug halo with configurable dwell and a reusable paw cursor.
-- Affection, GivePaw and Music menu entries are visual/technical placeholders only. They cannot complete activities or grant rewards yet.
-- Approved recreational rewards: first completion of each implemented activity +4 paws; each repeat +1. Each completion has a unique receipt. No penalties or duplicated rewards.
-- The initial HUD shows 0/25 paws and level 0. Level 1 requires all five mandatory activities implemented and completed at least once plus 25 paws. Repeated rest alone must never unlock it.
-- The mandatory MVP catalog is rest, play, affection, give-paw and music; only rest is enabled in this stage. Do not treat unimplemented activities as completed.
-- Prepare an accessory unlock event at level 1; do not equip or unlock an accessory while the gate is incomplete.
-- Show four separate gently floating reward paws on first completion, one on repeats, traveling to the badge with visual count increments on arrival.
-- Provide at least seven free seconds between completed activities, pause/resume/cancel/repeat. After eight individual sleep Z emissions fade, wake naturally through RestSideExit to Idle; never log natural waking as cancellation. Do not impose a rigid activity order or automatic mission loop.
-- Preserve the existing communication, animation and input architecture. Unity owns presentation/tasks/rewards; future Python owns tracking/calibration/motor metrics. No effective Python/EEG integration in this stage.
-- These approved reward values supersede the earlier illustrative motivation values for this implementation. Ball/fetch remains a deferred activity, not the active default.
-- Commit and push the feature branch and open a PR for user review; do not merge without review.
+## Diretrizes vigentes de interface e atividades (07/12/2026)
+
+- HUD compacto: cinco ícones no canto inferior esquerdo, nível e patinhas na posição superior original, sem retrato, nome vertical ou painel grande. Manter os pictogramas e acabamento aprovados, sem contornos extras ou marcas de confirmação. Exclamação identifica atividade ainda não concluída e desaparece após a primeira conclusão.
+- Ícones são alvos de permanência pela mesma fonte de entrada que os demais alvos. Não usar botão do mouse como requisito; teclas/Inspector podem existir exclusivamente para testes do operador.
+- Solicitação por ícone inicia convite e halo, não concede recompensa. Diferenciar origem automática e iniciativa da criança nos registros. Apenas uma atividade em execução por vez.
+- Descanso: preservar tapete, RestSide, entrada suavizada, mandíbula relaxada, oito Z, despertar natural e retorno a Idle.
+- Dar patinha: preservar pictograma original de cumprimento e mão humana contextual. A usuária observa implosão no jogo local; confirmar versão publicada. Manter contração suave, perceptível, sem desaparecer nem piscar. Aproximar o halo da pata dianteira (baixar a posição atual); alinhar efeito e alvo acessível, sem reduzir a área real durante a contração. Validar enquadramento, contato e alcance em Play Mode.
+- Bola: permanece obrigatória; preservar prefab, aparência e mecânica existente. Reativar e integrar com o fluxo comum quando apropriado, sem criar nova bola ou novo sistema de busca.
+- Progressão: +5 na primeira conclusão e +1 em repetição, recibo único; cinco primeiras conclusões totalizam 25. Nível 1 requer todas as cinco e saldo mínimo 25. Mostrar cinco patinhas na primeira conclusão e uma na repetição, preservando estilo, distribuição e trajetória até o indicador.
+- Recompensa pode ocorrer durante a atividade no momento visual adequado; activity_ended é separado e inicia o intervalo automático somente ao retornar a Idle estável. Solicitações pela criança podem ocorrer durante esse intervalo se o cachorro estiver disponível.
+- Não confundir requisito vigente com implementação atual. Consultar [escopo e critérios de aceitação](Docs/Scope.md); documentos de implementação e relatórios históricos registram versões anteriores.
+- Não alterar cenário, câmera, modelos ou animações aprovadas sem autorização. Commit e PR para revisão; não realizar merge automático.

@@ -1,5 +1,8 @@
 # Interação com a bola
 
+> **Escopo vigente (07/12/2026):** este guia descreve a implementação e os testes históricos. Consulte [Scope.md](Scope.md) para as novas regras de permanência (2,5 s no ícone e 4 s no alvo, configuráveis), iniciativa da criança sem clique, pontuação +5/+1 e intervalo automático após Idle. Os valores e resultados históricos abaixo não comprovam implementação das novas regras.
+
+
 Primeira interação funcional, 30/11/2026, Unity 6000.6.3f1 / Input System 1.20 / uGUI 2.6.
 
 ## Fluxo e teste manual

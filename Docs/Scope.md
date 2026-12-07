@@ -1,0 +1,58 @@
+# Escopo funcional vigente — 07/12/2026
+
+Este documento complementa [AGENTS.md](../AGENTS.md) e prevalece sobre decisões funcionais anteriores registradas nos guias históricos. Os valores são requisitos para os próximos incrementos, não alegações de implementação ou validação clínica.
+
+## Atividades obrigatórias
+
+| Atividade | Interação e resposta |
+|---|---|
+| Descanso | Solicitação pictográfica com Z; permanência no halo do tapete; deitar, oito sinais Z, despertar natural e retorno a Idle. Preservar animação e expressão aprovadas. |
+| Dar patinha | Pictograma do Shibi oferecendo a pata a uma mão humana; cursor contextual de palma aberta; permanência no halo próximo à pata dianteira esquerda; cumprimento e retorno a Idle. |
+| Carinho | Solicitação ou escolha pelo ícone; alvo amplo na cabeça; resposta amigável com animações disponíveis, sem exigir destreza fina. |
+| Música | Solicitação ou escolha pelo ícone; interação musical acessível, som suave e ajustável, sem exigir ritmo. |
+| Bola | Manter a atividade existente, o objeto e a mecânica de seleção por permanência e reação do Shibi. Não criar uma nova bola, lançamento ou busca. Integrar o protótipo ao fluxo comum. |
+
+Não retirar a bola do catálogo obrigatório. Alimentação, banho, amiga humana e demais expansões ficam fora deste MVP.
+
+## Interação e interface
+
+Shibi pode iniciar solicitações automaticamente, e a criança pode escolher a próxima atividade disponível pelos cinco ícones do canto inferior esquerdo. Não exigir clique do mouse nem gesto específico dos dedos. A entrada do mouse é apenas simulação da posição do cursor; o futuro rastreamento motor deve poder executar o mesmo fluxo.
+
+| Parâmetro | Valor inicial proposto | Regra |
+|---|---:|---|
+| Permanência no ícone | 2,5 s | Solicita a atividade e apresenta convite/halo, sem recompensa. |
+| Permanência no halo/alvo | 4 s | Confirma a interação, sem clique. |
+| Intervalo entre solicitações automáticas | 7 s mínimo | Inicia após retorno completo a Idle, sem transições pendentes. |
+
+Os dois tempos de permanência são independentes e configuráveis. São valores técnicos iniciais para avaliação e adaptação, não prescrição clínica. Exibir progresso contínuo; sair, perder validade da entrada ou pausar reinicia a permanência e exige rearme. Evitar ativação por simples passagem do cursor. Não impor prazo de resposta nem penalizar demora.
+
+Durante o intervalo automático, a criança pode iniciar uma atividade pelos ícones se o cachorro estiver disponível. Uma solicitação pendente pode ser substituída de forma segura; não interromper uma ação corporal em execução. Reiniciar o intervalo ao término da atividade seguinte. Pausa congela a contagem. Registrar a origem da solicitação (automática ou iniciativa da criança) separadamente da origem técnica da entrada (mouse, sintética ou rastreamento).
+
+Preservar balões, pictogramas existentes, acabamento dos cinco ícones, exclamação nas atividades não concluídas (desaparece após primeira conclusão), indicador de nível/patinhas na parte superior e ausência de retrato/nome vertical. Não restaurar contornos extras ou marcas de confirmação. Ícones de atividades ainda não implementadas não devem conceder recompensas nem simular conclusão.
+
+Cursor padrão: patinha virtual. Durante Dar patinha: mão humana de palma aberta, manga curta e transição gradual de transparência no punho. Ocultar seta nativa quando cursor personalizado estiver ativo, restaurando-a ao perder foco ou sair.
+
+O halo de Dar patinha deve ficar mais próximo da pata (mais baixo em relação à posição observada pela usuária). A contração suave já observada por ela deve ser preservada na versão que a contém; confirmar o código e a cena correspondentes. Não deixar o halo desaparecer durante a contração; brilho perceptível sem flashes. O efeito de orientação não deve reduzir a área real de seleção; manter o alvo alinhado e o progresso de permanência distinguível.
+
+## Progressão e ciclo de vida
+
+- Primeira conclusão de cada atividade: +5 patinhas. Repetição: +1 patinha. Cinco primeiras conclusões = 25 patinhas, sem repetição obrigatória.
+- Nível 1 requer as cinco atividades obrigatórias concluídas ao menos uma vez e saldo mínimo de 25. Repetições não substituem uma atividade obrigatória. Desbloqueio único do acessório; aparência/persistência ainda a definir.
+- Mostrar cinco patinhas na primeira conclusão e uma nas repetições, mantendo a animação e a distribuição próximas ao Shibi e a trajetória até o indicador.
+- Uma tentativa tem recibo único. Sem crédito por abrir convite, desistir antes do sucesso ou receber callbacks duplicados.
+- Separar sucesso/recompensa (activity_completed, reward_granted) de encerramento efetivo (activity_ended). Descanso pode recompensar quando Shibi se acomoda, Dar patinha quando alcança Hold. O momento deve ser visualmente adequado a cada atividade. Nunca usar o crédito como gatilho do intervalo; aguardar o Idle estável.
+- Sem penalidades, perda de pontos ou pressão. Pontuação recreativa não é medida clínica.
+
+## Critérios de aceitação para implementação futura
+
+1. Solicitar pelo ícone mantendo cursor 2,5 s sem botão; sair antes cancela. Confirmação no halo usa 4 s independentemente do tempo do ícone. Validar perda de entrada, pausa e rearme.
+2. Validar seleção manual durante os 7 s em Idle e impossibilidade de interromper sono, levantamento ou cumprimento em andamento. Medir intervalo automático desde activity_ended.
+3. Cinco primeiras conclusões concedem 5 cada e desbloqueiam nível 1 exatamente ao atingir as condições; repetição concede 1; cancelar sem sucesso não pontua; não duplicar recibos. Conferir cinco ícones visuais de recompensa.
+4. Conferir halo mais baixo e mão contextual em Play Mode, sem alterar o rig, cenário ou animações aprovadas.
+5. Testar regressão do descanso, cumprimento, HUD e bola quando reintegrada; validar foco do cursor, resoluções e logs. Não declarar teste executado sem evidência.
+
+## Estado verificado na publicação de 07/12/2026
+
+A main em 60b01c0 contém os merges das PRs #1 e #2. A PR #3 foi fechada por merge em feature/give-paw-activity, sua branch de destino, depois da integração da PR #2 na main. Por isso o HUD da PR #3 ainda não consta nessa main. Conferir a integração antes de editar a cena. O código da main ainda usa +4/+1, seleção técnica de 1 s e não implementa integralmente o contrato de interação acima. A animação de implosão e seus refinamentos locais não foram confirmados nessa revisão estática. Não há integração Python/MediaPipe/EEG validada de ponta a ponta. Esta revisão é documental; não modifica código, cena ou assets nem executa Play Mode.
+
+Guias anteriores: [Descanso](RestActivityAndProgression.md), [Dar patinha](GivePawActivity.md), [Bola](BallInteraction.md). Os resultados históricos permanecem válidos para as versões testadas, não para os novos parâmetros.

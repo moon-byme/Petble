@@ -5,7 +5,7 @@ Terceira atividade do Petble, sobre a main `20e703b`. Reutiliza a entrada, perma
 ## Fluxo e configuração
 
 - Shibi solicita Carinho automaticamente após Dar patinha e o intervalo mínimo; a criança também pode solicitar pelo coração, permanecendo **1,75 s**, sem clicar.
-- A solicitação apresenta o pictograma e um halo dourado menor, centralizado na cabeça. O cursor continua sendo a patinha habitual. O anel do cursor progride durante a seleção do ícone e do halo; a camada de progresso do halo também acompanha a confirmação.
+- A solicitação apresenta o pictograma e um halo dourado pequeno e achatado no topo da cabeça, entre as orelhas. O cursor continua sendo a patinha habitual. O anel do cursor progride durante a seleção do ícone e do halo; a camada de progresso do halo também acompanha a confirmação.
 - Permanecer **2,25 s** na região confirma a interação. O valor usa o mesmo `DwellSelector` de Descanso e Dar patinha. Sair, perder entrada válida ou pausar zera o progresso; é necessário sair validamente e aproximar novamente.
 - A resposta mantém Idle na camada corporal e ocupa o ciclo de atividade: outros ícones não iniciam ações corporais durante a reação. Ao terminar a mistura de saída, dois frames de Idle estável precedem `activity_ended` e o intervalo automático de 7 s.
 - O ciclo automático passa por Descanso → Dar patinha → Carinho → Descanso, somente depois do encerramento efetivo da anterior. Um convite pendente pode ser substituído. Os ícones continuam disponíveis no intervalo quando Shibi está livre.
@@ -15,8 +15,8 @@ Terceira atividade do Petble, sobre a main `20e703b`. Reutiliza a entrada, perma
 | Solicitação por ícone | RestInterfaceView / Menu Dwell Seconds | 1,75 s |
 | Confirmação dos halos | RestActivityController / DwellSelector / Dwell Seconds | 2,25 s |
 | Raios fixos do alvo | AffectionActivity de runtime / Halo Radii | 90 × 66 unidades do Canvas |
-| Raios visuais do halo | AffectionActivity de runtime / Halo Visual Radii | 56 × 48 unidades do Canvas |
-| Deslocamento da cabeça | AffectionActivity de runtime / Halo Offset | (4; -10) |
+| Raios visuais do halo | AffectionActivity de runtime / Halo Visual Radii | 34 × 14 unidades do Canvas |
+| Deslocamento da cabeça | AffectionActivity de runtime / Halo Offset | (8; 28) |
 | Ciclo do halo | AffectionActivity | 3,2 s |
 | Escala visual do anel | AffectionActivity | 1,02–1,15 |
 | Opacidade do anel | AffectionActivity | 0,88, sem flashes |
@@ -104,3 +104,9 @@ Asset final: `Assets/Resources/Affection/Pictogram.png`. Gerado com a ferramenta
 O halo passa a ficar centralizado na cabeça, com deslocamento (4; -10), em vez de aparecer ao lado. Os raios desenhados passam de 90 × 66 para 56 × 48. A região real de seleção permanece em 90 × 66, fixa durante a contração, para preservar a acessibilidade. Permanência de 2,25 s, reação e recompensas não mudam.
 
 Nesta revisão foram repetidas as 31 verificações de Carinho e as quatro resoluções, com aprovação; capturas e vídeo foram atualizados. Os 38 testes de Descanso/Dar patinha e os 40 de progressão acima pertencem à validação inicial e não foram repetidos neste ajuste visual. O Editor foi devolvido ao Play Mode, que já estava ativo ao iniciar a revisão; execução em segundo plano e auto-tick temporários foram restaurados.
+
+## Posicionamento pela marca vermelha da usuária
+
+O alvo visual foi refinado para um oval pequeno entre as orelhas, no topo da cabeça, seguindo a posição e a proporção da marca vermelha fornecida. Raios visuais atuais: 34 × 14; deslocamento relativo à cabeça: (8; 28). Os raios reais continuam em 90 × 66 e a confirmação permanece em 2,25 s.
+
+Compilação e enquadramento verificados em Play Mode nas quatro resoluções; a gravação do fluxo completo foi atualizada. As suítes de 31/38/40 verificações relatadas acima são das revisões anteriores e não foram repetidas nesta mudança restrita a dois parâmetros visuais.

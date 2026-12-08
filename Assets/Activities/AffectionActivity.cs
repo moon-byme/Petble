@@ -15,8 +15,8 @@ namespace Petble.Activities
         private enum Phase { Idle, Request, Reacting, Returning }
         private static readonly int TailWag = Animator.StringToHash("TailWag");
         [SerializeField] private Vector2 haloRadii = new Vector2(90, 66);
-        [SerializeField] private Vector2 haloOffset = new Vector2(4, -10);
-        [SerializeField] private Vector2 haloVisualRadii = new Vector2(56, 48);
+        [SerializeField] private Vector2 haloOffset = new Vector2(8, 28);
+        [SerializeField] private Vector2 haloVisualRadii = new Vector2(34, 14);
         [SerializeField, Min(2)] private float reactionSeconds = 4;
         [SerializeField, Min(.2f)] private float expressionBlendSeconds = .75f;
         // Existing validated RestMouthClosed pose, blended only during this activity.

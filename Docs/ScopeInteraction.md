@@ -96,3 +96,7 @@ Ao terminar: Play Mode encerrado, auto-tick desligado, preset da Game View resta
 Por solicitação da usuária, o tempo do ícone passa de 2,5 para 1,75 s e o do halo passa de 4 para 2,75 s. Atualizados os padrões de código, a configuração da SampleScene e o roteiro reproduzível. Os resultados de 07/12 acima permanecem históricos e usam os tempos anteriores.
 
 Validação de 08/12 no Play Mode: 38 asserções aprovadas, incluindo duração independente, saída, perda de entrada, pausa/rearme, conclusão única, recompensas e intervalo automático. Medidos 1,794 s entre entrada no ícone e solicitação e 2,758 s de permanência para confirmar o halo. Evidência: [ScopeInteractionTiming20261208.json](Validation/ScopeInteractionTiming20261208.json). A suíte de progressão e as quatro resoluções de 07/12 não foram repetidas neste ajuste restrito a durações.
+
+## Carinho e novo tempo de halo — 08/12/2026
+
+O incremento [AffectionActivity.md](AffectionActivity.md) implementa a terceira atividade usando a mesma entrada, permanência e progressão. Por orientação posterior da usuária, o tempo compartilhado dos halos passa a **2,25 s**; ícones permanecem em **1,75 s**. Os relatórios anteriores acima continuam históricos. O roteiro de regressão foi atualizado para os tempos atuais; Carinho deixa de integrar a lista de ícones sem implementação.

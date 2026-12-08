@@ -19,7 +19,7 @@ public static class ConfigureScopeInteraction
             throw new Exception("Expected clean SampleScene outside Play Mode; inspect before saving.");
         var rest=UnityEngine.Object.FindAnyObjectByType<RestActivityController>();
         var field=new SerializedObject(rest.Selector);
-        field.FindProperty("dwellSeconds").floatValue=2.75f;
+        field.FindProperty("dwellSeconds").floatValue=2.25f;
         field.ApplyModifiedProperties();
         var view=UnityEngine.Object.FindAnyObjectByType<RestInterfaceView>();
         var presentation=new SerializedObject(view);

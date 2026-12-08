@@ -88,14 +88,19 @@ public static class ValidateScopeInteraction
         var icon=(RectTransform)row.Find("Activity-give-paw");var menu=icon.GetComponent<DwellSelector>();
         try
         {
-            await Until(()=>rest.State==RestActivityState.AwaitingSelection&&menu.IsArmed,"initial invitation");
-            Check(rest.Selector.DwellSeconds==2.75f&&view.MenuDwellSeconds==1.75f,"Default icon 1.75 s and halo 2.75 s independently configured");
+            if(paw.IsActive)paw.Cancel();rest.Cancel();
+            await Until(()=>pose.IsIdle&&!paw.IsActive,"initial stable Idle");
+            input.Position=Outside;await Delay(.35f);await Until(()=>menu.IsArmed,"initial menu rearm");
+            input.Position=Center((RectTransform)row.Find("Activity-rest"));
+            await Until(()=>rest.State==RestActivityState.AwaitingSelection,"initial invitation");
+            input.Position=Outside;await Until(()=>menu.IsArmed,"paw menu rearm");
+            Check(rest.Selector.DwellSeconds==2.25f&&view.MenuDwellSeconds==1.75f,"Default icon 1.75 s and halo 2.25 s independently configured");
             Check(progress.Model.Total==0&&progress.Model.Level==0,"Initial balance 0 and level 0");
             view.MenuDwellSeconds=.7f;await Delay(.1f);
-            Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==2.75f,"Changing icon duration preserves halo duration");
+            Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==2.25f,"Changing icon duration preserves halo duration");
             rest.Selector.SetDwellSeconds(4.5f);
             Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==4.5f,"Changing halo duration preserves icon duration");
-            rest.Selector.SetDwellSeconds(2.75f);view.MenuDwellSeconds=1.75f;await Delay(.1f);
+            rest.Selector.SetDwellSeconds(2.25f);view.MenuDwellSeconds=1.75f;await Delay(.1f);
             Check(row.childCount==5,"Five approved activity icons retained");
             input.Position=Center(icon);await Until(()=>menu.Progress>.15f,"partial icon");
             Check(!paw.IsActive&&progress.Model.Total==0,"Brief icon hover grants no invitation or reward");
@@ -139,7 +144,7 @@ public static class ValidateScopeInteraction
             await Capture("GivePawInvitation");
             await Aim(input,rest.Selector,paw,canvas,()=>progress.Model.Total==5);
             var selected=rest.EventLog.Records.Last(e=>e.eventName=="selection_completed"&&e.activityId=="give-paw");
-            Check(selected.selectionSeconds>=2.75f&&selected.selectionSeconds<2.95f,"Halo confirms after 2.75 seconds",new{selected.selectionSeconds});
+            Check(selected.selectionSeconds>=2.25f&&selected.selectionSeconds<2.5f,"Halo confirms after 2.25 seconds",new{selected.selectionSeconds});
             await Until(()=>view.ActiveTokens==5,"reward presentation begins");
             Check(progress.Model.Total==5&&view.ActiveTokens==5,"First Give Paw conclusion grants five animated paws");
             await Delay(.75f);await Capture("FiveRewardPaws");
@@ -175,7 +180,7 @@ public static class ValidateScopeInteraction
             await Until(()=>!paw.IsActive&&view.DisplayedPaws==11,"repeat completes");
             Check(!Pending(row,"rest")&&!Pending(row,"give-paw")&&Pending(row,"play")&&Pending(row,"affection")&&Pending(row,"music"),"Only completed activity exclamations removed");
             // Placeholders cannot request or grant anything.
-            foreach(string id in new[]{"affection","music","play"})
+            foreach(string id in new[]{"music","play"})
             {input.Position=Center((RectTransform)row.Find("Activity-"+id));await Delay(2.7f);}
             Check(progress.Model.Total==11&&!paw.IsActive,"Unimplemented icons cannot complete activities or grant rewards");
             input.Position=Outside;await Capture("ActivitiesCompleted");
@@ -210,7 +215,7 @@ public static class ValidateScopeInteraction
     }
     public static async Task<object> Progression()
     {
-        Start("progression");var progress=Find<ProgressionController>();var view=Find<RestInterfaceView>();
+        Start("progression");var router=Find<PointerInputRouter>();router.SetSource(new Pointer());var progress=Find<ProgressionController>();var view=Find<RestInterfaceView>();
         var rest=Find<RestActivityController>();var paw=Find<GivePawActivity>();
         rest.Cancel();if(paw.IsActive)paw.Cancel();
         var original=Field<ActivityCatalog>(progress,"catalog");
@@ -253,7 +258,14 @@ public static class ValidateScopeInteraction
             await Capture("AllFiveSyntheticGate");
             File.Copy(Folder+"/checks.json",Folder+"/progression.json",true);File.WriteAllText(Folder+"/status.txt","PASS progression");return new{passed=Checks.Count,unlocks};
         }
-        catch(Exception e){File.WriteAllText(Folder+"/status.txt","FAIL "+e);throw;}
-        finally{progress.AccessoryUnlocked-=onUnlock;progress.Configure(original);progress.ResetSession();UnityEngine.Object.Destroy(synthetic);}
+        catch(Exception e)
+        {
+            var state=new {total=progress.Model.Total,view.DisplayedPaws,view.ActiveTokens,view.ArrivedTokens,
+                paused=(bool)typeof(RestInterfaceView).GetField("paused",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(view),
+                delta=Time.unscaledDeltaTime,frame=Time.frameCount};
+            File.WriteAllText(Folder+"/progression-failure.json",JsonConvert.SerializeObject(state,Formatting.Indented));
+            File.WriteAllText(Folder+"/status.txt","FAIL "+e);throw;
+        }
+        finally{router.SetSource(null);progress.AccessoryUnlocked-=onUnlock;progress.Configure(original);progress.ResetSession();UnityEngine.Object.Destroy(synthetic);}
     }
 }

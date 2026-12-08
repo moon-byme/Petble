@@ -46,3 +46,7 @@ Os pictogramas, contornos, halo, cursor e patinhas desta etapa foram gerados pro
 Os recursos TextMesh Pro foram importados do pacote uGUI 2.6.0 já instalado, sem adicionar ou atualizar pacotes. A fonte Liberation Sans acompanha SIL Open Font License 1.1; o aviso integral é preservado em Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt. Manter também os avisos e termos dos recursos oficiais Unity/TMP. Essa importação não altera as licenças dos modelos originais.
 
 O envio desta etapa permanece limitado ao repositório privado da titular.
+
+## Pictograma de Carinho — 08/12/2026
+
+`Assets/Resources/Affection/Pictogram.png` foi gerado com ImageGen integrado, usando o pictograma existente de Dar patinha como referência de estilo e a imagem fornecida pela usuária como referência do gesto. Não contém o quarto nem usa seus modelos como entrada de geração. Origem, prompt, caminho e limites da implementação estão em [AffectionActivity.md](AffectionActivity.md). As demais atribuições permanecem aplicáveis e inalteradas.

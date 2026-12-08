@@ -1,0 +1,99 @@
+# Carinho (Affection) — 08/12/2026
+
+Terceira atividade do Petble, sobre a main `20e703b`. Reutiliza a entrada, permanência, comunicação, HUD e progressão existentes. Música e Bola permanecem desativadas. Sem aquisição de webcam/EEG ou dados de participantes.
+
+## Fluxo e configuração
+
+- Shibi solicita Carinho automaticamente após Dar patinha e o intervalo mínimo; a criança também pode solicitar pelo coração, permanecendo **1,75 s**, sem clicar.
+- A solicitação apresenta o pictograma e um halo dourado amplo junto à lateral da cabeça. O cursor continua sendo a patinha habitual. O anel do cursor progride durante a seleção do ícone e do halo; a camada de progresso do halo também acompanha a confirmação.
+- Permanecer **2,25 s** na região confirma a interação. O valor usa o mesmo `DwellSelector` de Descanso e Dar patinha. Sair, perder entrada válida ou pausar zera o progresso; é necessário sair validamente e aproximar novamente.
+- A resposta mantém Idle na camada corporal e ocupa o ciclo de atividade: outros ícones não iniciam ações corporais durante a reação. Ao terminar a mistura de saída, dois frames de Idle estável precedem `activity_ended` e o intervalo automático de 7 s.
+- O ciclo automático passa por Descanso → Dar patinha → Carinho → Descanso, somente depois do encerramento efetivo da anterior. Um convite pendente pode ser substituído. Os ícones continuam disponíveis no intervalo quando Shibi está livre.
+
+| Parâmetro | Local | Inicial |
+|---|---|---:|
+| Solicitação por ícone | RestInterfaceView / Menu Dwell Seconds | 1,75 s |
+| Confirmação dos halos | RestActivityController / DwellSelector / Dwell Seconds | 2,25 s |
+| Raios fixos do alvo | AffectionActivity de runtime / Halo Radii | 90 × 66 unidades do Canvas |
+| Deslocamento da cabeça | AffectionActivity de runtime / Halo Offset | (-68; 12) |
+| Ciclo do halo | AffectionActivity | 3,2 s |
+| Escala visual do anel | AffectionActivity | 1,02–1,15 |
+| Opacidade do anel | AffectionActivity | 0,88, sem flashes |
+| Resposta antes de iniciar a saída | AffectionActivity / Reaction Seconds | 4 s |
+| Mistura da expressão | AffectionActivity / Expression Blend Seconds | 0,75 s |
+
+A contração é apenas visual: os raios reais não encolhem. A camada difusa tem opacidade 0,12. O centro acompanha a projeção da cabeça e respeita a área segura. O deslocamento lateral afasta o efeito dos pontos do balão. Nenhum transform do cenário ou da câmera foi editado. Os parâmetros específicos da atividade estão na instância criada em runtime, como em Dar patinha; os tempos comuns ficam serializados na cena.
+
+## Reação e recursos inspecionados
+
+Inspeção real do Animator `Shibi`, seus clipes e do rig: três camadas, sete juntas na máscara da cauda, cabeça `head_jnt.40`, mandíbula `jaw_jnt.41`, olhos e pálpebras articulados, zero blend shapes. Clipes disponíveis incluem Idle, LookAround, RestSide, RestBelly, GivePaw e TailWag; nenhuma animação própria de receber carinho foi encontrada.
+
+A resposta reutiliza `TailWag`, reduzindo temporariamente o peso da camada para 65% do anterior quando a atividade adquire a cauda. A cabeça recebe inclinação suave de aproximadamente 2,5–4,5° e um pequeno movimento de -2° em outro eixo. A mandíbula mistura 70% da pose já validada em `RestMouthClosed`, derivada da animação original. Os offsets são aplicados após o Animator e restaurados antes da avaliação seguinte. Pausa congela os relógios e a animação; saída e desativação restauram as propriedades adquiridas.
+
+**Limitação deliberada:** existem juntas de pálpebras, mas não uma pose específica de olhos fechados para carinho validada visualmente. Os olhos mantêm os movimentos naturais dos clipes existentes. Não foram alterados rig, geometria, clipes, máscaras, materiais nem Animator. Uma animação facial adicional precisa de avaliação própria; esta etapa não promete um sorriso ou fechamento de olhos novo.
+
+## Recompensa e controle
+
+O crédito ocorre após a mistura inicial da reação (aproximadamente 0,75 s após a seleção), quando a expressão e a cauda já estão visíveis. `ProgressionController.Complete` recebe o ID único da tentativa: +5 na primeira conclusão e +1 nas seguintes. O mesmo HUD remove a exclamação e anima as patinhas até o indicador. O saldo permanece crescente após 25; Música/Bola pendentes mantêm o nível 0. Abrir ou cancelar um convite não pontua. Cancelar durante a reação antes do crédito impede a conclusão; após um crédito válido, não há estorno nem novo recibo.
+
+Eventos usam `activityId=affection`, `requestOrigin=automatic|child_initiated|operator` e a fonte técnica separada. `selection_completed`, `activity_completed`, `reward_granted` e `activity_ended` permanecem distintos. O catálogo é habilitado pelo Editor somente após o roteiro completo registrar PASS; a primeira validação habilita a definição exclusivamente numa cópia em memória, restaurada no finally.
+
+## Sincronização e preservação
+
+`git fetch origin` confirmou main `20e703b`, que integrou o incremento de dwell anterior. A branch `codex/affection-activity` foi aberta diretamente dessa main; o conteúdo versionado era idêntico ao da branch anterior. Permaneceram locais o fallback TMP e `Assets/_Recovery`, com cópia adicional em `C:/Users/camar/.codex/backups/Petble-20261208-affection`.
+
+A cena inicialmente marcada como suja foi copiada como `EditorBefore.unity` nessa pasta e comparada byte a byte com a SampleScene em disco: nenhuma diferença. A gravação pelo Editor altera somente `dwellSeconds: 2.75 → 2.25`. Imagens e clipes de Descanso e Dar patinha foram preservados. Não houve alteração em Packages ou ProjectSettings.
+
+## Validação
+
+Unity Editor 6000.6.3f1 e Unity CLI 1.3.0. Habilidades utilizadas: Unity `unity-cli`/`unity-pipeline`, Unity Essentials `unity-feature-implementation`, `unity-mcp-workflow`, `unity-build-validation`, ImageGen e Computer Use para tentativa de foco da janela. Referências locais consultadas: `scripts.md`, `scenes.md`, `capture.md`, `editor-lifecycle-and-observability.md` e `playmode-verification-loop.md`.
+
+Carinho: **31 asserções aprovadas** com frames reais e entrada `SyntheticTest` pela interface comum. Medidos 1,786 s no ícone, 2,262 s no halo e 7,000 s entre o encerramento de Dar patinha e a solicitação automática de Carinho. A contração observada foi 1,020–1,150, alfa 0,88 e raios invariáveis.
+
+| Critério | Evidência |
+|---|---|
+| Ícone sem clique, pictograma, substituição do convite e anel progressivo | [Atividade](Validation/AffectionActivity.json) |
+| Alvo amplo, contração, confirmação em 2,25 s | [Atividade](Validation/AffectionActivity.json), capturas abaixo |
+| Saída, entrada inválida, pausa/rearme e pausa da reação | [Atividade](Validation/AffectionActivity.json) |
+| +5/+1, recibo único, exclamação, animação além de 25 e nível bloqueado | [Atividade](Validation/AffectionActivity.json) |
+| Intervalo automático, pausa da contagem e iniciativa durante o intervalo | [Eventos](Validation/AffectionEvents.json) |
+| HUD/halo dentro da área segura e sem sobreposição com o corpo do balão | [Quatro resoluções](Validation/AffectionLayout.json) |
+
+Regressão de Descanso e Dar patinha: **38 asserções aprovadas**, incluindo oito Z, despertar natural, Enter/Hold/Exit do cumprimento, 2,25 s de confirmação e intervalo mínimo após Idle. Evidências: [verificações](Validation/AffectionRegressionActivities.json) e [eventos](Validation/AffectionRegressionEvents.json).
+
+Progressão: **40 asserções aprovadas** em [AffectionProgression.json](Validation/AffectionProgression.json). Incluem recibos únicos, saldo crescente após 25, animações adicionais, reset e desbloqueio único condicionado às cinco obrigatórias. O portão de todas as cinco é exercitado com catálogo sintético em memória; não implementa Música/Bola. Total: **109 asserções** mais quatro resoluções.
+
+Intercorrências: o rearme inicial do roteiro foi corrigido após a compilação em memória; uma falha real no agendamento após Dar patinha foi corrigida antes da rodada final. A primeira captura PNG atrasava frames e reiniciava o dwell; o gravador final usa leitura assíncrona da GPU e codificação JPEG fora da thread principal. Uma primeira execução da regressão de progressão expirou ao esperar a fila artificial; a repetição, sem mudança no código de produção, passou nas 40 verificações em 80,8 s. A causa daquela expiração não foi isolada. Chamadas durante recarga retornaram EDITOR_NOT_READY/timeout e foram retomadas quando o Editor voltou a ready. O Console não foi limpo.
+
+Compilação concluída; [Console final](Validation/AffectionConsole.json) com **zero erros e zero avisos**, sem limpar o histórico. Play Mode encerrado, auto-tick desligado, execução em segundo plano restaurada e presets da Game View removidos/restaurados. [Preservação das alterações locais](Validation/AffectionPreservation.json) confirmada por SHA-256.
+
+A validação usa entrada sintética; não comprova integração de rastreamento nem uso infantil. Não foi executado build Player ou teste de webcam/EEG. A adequação perceptiva da expressão e do halo permanece sujeita à avaliação da responsável e à validação com o público no contexto de pesquisa aprovado.
+
+Roteiros (executar um de cada vez e aguardar a conclusão do job):
+
+```powershell
+unity command editor set_auto_tick --caller plugin --skill unity-pipeline --project-path C:/Users/camar/Petble
+unity command editor.playmode set_run_in_background --caller plugin --skill unity-pipeline --project-path C:/Users/camar/Petble
+unity command editor.playmode start --caller plugin --skill unity-pipeline --project-path C:/Users/camar/Petble
+unity command script run --caller plugin --skill unity-pipeline --project-path C:/Users/camar/Petble --detach -- --file AgentScripts/ValidateAffectionActivity.cs --entry ValidateAffectionActivity.Activities --timeout 240
+unity command script run --caller plugin --skill unity-pipeline --project-path C:/Users/camar/Petble --detach -- --file AgentScripts/ValidateAffectionLayout.cs --entry ValidateAffectionLayout.Run --timeout 180
+unity command script run --caller plugin --skill unity-pipeline --project-path C:/Users/camar/Petble --detach -- --file AgentScripts/RecordAffectionActivity.cs --entry RecordAffectionActivity.Run --timeout 180
+```
+
+Para regressão: `ValidateScopeInteraction.Activities` e `ValidateScopeInteraction.Progression` em `AgentScripts/ValidateScopeInteraction.cs`, com Play Mode recém-iniciado para Activities. Para configurar os novos assets, `BuildAffectionActivity.Configure` fora de Play Mode. `PublishValidatedCatalog` exige o relatório e status PASS em `Artifacts/Affection`; não deve ser executado para contornar uma falha.
+
+## Capturas e gravação reais
+
+![Solicitação e halo de carinho](Images/Affection/Invitation.png)
+
+![Progresso de permanência](Images/Affection/DwellProgress.png)
+
+[Cinco patinhas durante a reação](Images/Affection/FiveRewardPaws.png) · [Reação e recompensa](Images/Affection/ReactionAndRewards.png) · [800×600](Images/Affection/Layout-800x600.png) · [720×1280](Images/Affection/Layout-720x1280.png)
+
+[Atividade completa, do coração ao retorno a Idle](Recordings/Affection/AffectionFull.mp4). Captura real do Game View, com entrada sintética, sem áudio, sem interpolação de movimentos e com os intervalos medidos entre frames. A inversão vertical da leitura GPU é corrigida na codificação. Metadados: [AffectionRecording.json](Validation/AffectionRecording.json). `AgentScripts/EncodeAffectionRecording.py` recebe o caminho de um FFmpeg já instalado por `--ffmpeg`; não adiciona dependências ao Unity.
+
+## Origem do pictograma
+
+Asset final: `Assets/Resources/Affection/Pictogram.png`. Gerado com a ferramenta ImageGen integrada, fundo transparente. Entradas: pictograma de Dar patinha do projeto como referência de identidade e imagem anexada pela usuária como referência do gesto. Nenhum modelo ou imagem do quarto foi usado na geração. O coração do HUD foi mantido.
+
+[Prompt integral enviado ao ImageGen](Validation/AffectionPictogramPrompt.txt). Resumo: criar um único pictograma transparente para o balão infantil, com o Shiba dourado, contorno marrom suave e proporções do pictograma existente, sentado em três quartos, mão humana acariciando o topo da cabeça, expressão contente, margens transparentes, sem texto, moldura ou marca-d'água. Referência 1 define estilo; referência 2 define o gesto, sem cumprimento de pata.

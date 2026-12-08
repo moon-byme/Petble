@@ -5092,7 +5092,7 @@ MonoBehaviour:
   target: {fileID: 1808275611}
   projectionCamera: {fileID: 330585545}
   canvas: {fileID: 626283538}
-  dwellSeconds: 2.75
+  dwellSeconds: 2.25
 --- !u!114 &1912973082
 MonoBehaviour:
   m_ObjectHideFlags: 0

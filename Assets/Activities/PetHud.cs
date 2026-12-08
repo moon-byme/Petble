@@ -15,9 +15,9 @@ namespace Petble.Activities
         private readonly GameObject[] pendingBadges=new GameObject[Ids.Length];
         private Rect safeArea;
         private Vector2 canvasSize;
-        private readonly DwellSelector[] selectors=new DwellSelector[2];
-        public float Progress => Mathf.Max(selectors[0].Progress,selectors[1].Progress);
-        public bool IsInside => selectors[0].IsInside||selectors[1].IsInside;
+        private readonly DwellSelector[] selectors=new DwellSelector[3];
+        public float Progress => Mathf.Max(selectors[0].Progress,Mathf.Max(selectors[1].Progress,selectors[2].Progress));
+        public bool IsInside => selectors[0].IsInside||selectors[1].IsInside||selectors[2].IsInside;
         public void UpdateInteraction(bool available,float seconds)
         {
             foreach(var selector in selectors)
@@ -55,8 +55,8 @@ namespace Petble.Activities
                 item.gameObject.SetActive(true);
             }
 
-            var enabledItems=new[]{restItem,pawItem};
-            var needs=new[]{PetNeedType.Rest,PetNeedType.GivePaw};
+            var enabledItems=new[]{restItem,pawItem,affection};
+            var needs=new[]{PetNeedType.Rest,PetNeedType.GivePaw,PetNeedType.Affection};
             for(int i=0;i<enabledItems.Length;i++)
             {
                 var target=enabledItems[i].gameObject.AddComponent<ActivityIconTarget>();

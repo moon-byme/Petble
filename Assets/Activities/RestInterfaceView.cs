@@ -227,12 +227,13 @@ namespace Petble.Activities
             Vector2 screen=valid?Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height)):Vector2.zero;
             bool handVisible=GivePaw!=null&&GivePaw.DrawPointer(valid,screen,show);
             pointer.SetCustomCursorActive(cursorVisible||handVisible);
+            // Keep progress derived from shared selectors even while the cursor is hidden on focus loss.
+            if(cursorProgress!=null){cursorProgress.fillAmount=Mathf.Max(selector!=null?selector.Progress:0,hud!=null?hud.Progress:0);cursorProgress.enabled=cursorProgress.fillAmount>0;}
             if(!show||!valid)return;
             cursor.anchoredPosition=hand?Local(screen):Clamp(Local(screen),48);
             bool hover=(selector!=null&&selector.IsInside)||(hud!=null&&hud.IsInside);
             cursor.localScale=Vector3.Lerp(cursor.localScale,Vector3.one*(hover?1.07f:1),dt*10);
             if(cursorHalo!=null)cursorHalo.localScale=Vector3.one*(hover?1.08f:1);
-            if(cursorProgress!=null){cursorProgress.fillAmount=Mathf.Max(selector!=null?selector.Progress:0,hud!=null?hud.Progress:0);cursorProgress.enabled=cursorProgress.fillAmount>0;}
         }
         private void OnApplicationFocus(bool focused)
         {

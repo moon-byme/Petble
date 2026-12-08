@@ -65,12 +65,12 @@ namespace Petble.Communication
         }
         public bool TryRequest(PetNeedType need) => TryRequest(need, null);
 
-        public bool TryRequest(PetNeedType need, Sprite givePawPictogram)
+        public bool TryRequest(PetNeedType need, Sprite activityPictogram)
         {
             // Other enum values are architecture only. No simultaneous needs or pending queue.
-            if ((need != PetNeedType.Play && need != PetNeedType.Rest && need != PetNeedType.GivePaw) || !isActiveAndEnabled || paused || active) return false;
+            if ((need != PetNeedType.Play && need != PetNeedType.Rest && need != PetNeedType.GivePaw && need != PetNeedType.Affection) || !isActiveAndEnabled || paused || active) return false;
             startupPending = false;
-            Sprite icon=need==PetNeedType.GivePaw?givePawPictogram:need==PetNeedType.Rest?restPictogram:playPictogram;
+            Sprite icon=(need==PetNeedType.GivePaw||need==PetNeedType.Affection)?activityPictogram:need==PetNeedType.Rest?restPictogram:playPictogram;
             bool stableRest=need==PetNeedType.Rest&&animator!=null&&animator.isInitialized&&!animator.IsInTransition(0)&&
                 (animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestBelly.Rest")||animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.RestSide.Rest"));
             if (thoughtBubble == null || icon == null || (!IsBodyIdle&&!stableRest) ||

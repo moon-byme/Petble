@@ -1,0 +1,22 @@
+[
+  {
+    "passed": true,
+    "description": "Re-enabled view shows full goal with mandatory activities pending",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Completed bar uses neutral alpha copy, preserving source asset",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "New reward beyond goal accepted after re-enable",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Additional reward arrives while level remains blocked",
+    "data": null
+  }
+]

@@ -34,7 +34,7 @@ namespace Petble.Activities
             if(string.IsNullOrWhiteSpace(receipt)||string.IsNullOrWhiteSpace(activity)||
                 !definitions.TryGetValue(activity,out var definition)||!definition.implemented||receipts.Contains(receipt))return false;
             receipts.Add(receipt);
-            int amount=completed.Add(activity)?4:1;Total+=amount;
+            int amount=completed.Add(activity)?5:1;Total+=amount;
             var required=definitions.Values.Where(d=>d.mandatory).ToArray();
             if(Total>=25&&required.Length==5&&required.All(d=>d.implemented&&completed.Contains(d.id)))Level=1;
             grant=new RewardGrant(receipt,activity,amount,Total,Level);return true;

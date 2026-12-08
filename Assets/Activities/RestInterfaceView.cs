@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 using TMPro;
 using Petble.Communication;
 using Petble.Interaction;
@@ -52,7 +51,14 @@ namespace Petble.Activities
         private int arrived,displayed;
         private bool animating,paused;
         private PetHud hud;
-        private Action<PetNeedType> requestFromMenu;
+        private Func<bool> canRequestFromMenu;
+        [SerializeField,Min(.2f)] private float menuDwellSeconds=1.75f;
+        [SerializeField] private Color completedBarColor=new Color(.58f,.80f,.65f,1);
+        private Color initialBarColor;
+        private Sprite initialBarSprite,completedBarSprite;
+        private Texture2D completedBarTexture;
+        private bool hasInitialBarColor;
+        public float MenuDwellSeconds { get=>menuDwellSeconds; set=>menuDwellSeconds=Mathf.Max(.2f,value); }
         internal Canvas ActivityCanvas => canvas;
         internal Camera ActivityCamera => worldCamera;
         internal Sprite ActivityHalo => cursorHalo != null ? cursorHalo.GetComponent<Image>()?.sprite : null;
@@ -62,15 +68,15 @@ namespace Petble.Activities
         public int ActiveTokens=>animating?grant.Amount-arrived:0;
         public void Configure(Canvas owner,Camera camera,Transform anchor,PointerInputRouter input,DwellSelector dwell,RestPoseController rest,ProgressionController progress,InteractionEventLog log)
         {canvas=owner;worldCamera=camera;head=anchor;pointer=input;selector=dwell;pose=rest;progression=progress;eventLog=log;}
-        internal void ConfigureHud(PetNeedsController needs,Action<PetNeedType> request)
+        internal void ConfigureHud(PetNeedsController needs,Action<PetNeedType> request,Func<bool> available)
         {
-            requestFromMenu=request;
+            canRequestFromMenu=available;
             if(hud!=null||canvas==null||menuItems==null)return;
             var affection=Array.Find(menuItems,item=>item!=null&&item.name=="Affection");
             var givePaw=Array.Find(menuItems,item=>item!=null&&item.name=="GivePaw");
             var music=Array.Find(menuItems,item=>item!=null&&item.name=="Music");
             if(affection==null||givePaw==null||music==null)return;
-            hud=new PetHud(canvas,affection,givePaw,music,needs.RestPictogram,needs.PlayPictogram);
+            hud=new PetHud(canvas,affection,givePaw,music,needs.RestPictogram,needs.PlayPictogram,pointer,worldCamera,request);
             hud.RefreshBadges(progression?.Model);
         }
 
@@ -82,11 +88,12 @@ namespace Petble.Activities
         private void OnDisable()
         {
             if(progression!=null){progression.Awarded-=OnAward;progression.Reset-=ResetSessionDisplay;}
-            HideCustomCursor();pointer?.SetCustomCursorActive(false);queue.Clear();animating=false;StopSleepSignals();ReleaseRewardPoseMesh();
+            hud?.UpdateInteraction(false,menuDwellSeconds);HideCustomCursor();pointer?.SetCustomCursorActive(false);queue.Clear();animating=false;StopSleepSignals();ReleaseRewardPoseMesh();
             if(tokenImages!=null)foreach(var item in tokenImages)if(item!=null)item.enabled=false;
             displayed=progression!=null&&progression.Model!=null?progression.Model.Total:0;
         }
-        public void SetPaused(bool value)=>paused=value;
+        public void SetPaused(bool value)
+        { paused=value;hud?.UpdateInteraction(false,menuDwellSeconds); }
         private void ResetSessionDisplay()
         {
             ResetDisplay();
@@ -94,7 +101,7 @@ namespace Petble.Activities
 
         private void ResetDisplay()
         {
-            hud?.RefreshBadges(progression?.Model);
+            hud?.RefreshBadges(progression?.Model);hud?.UpdateInteraction(false,menuDwellSeconds);
             queue.Clear();animating=false;displayed=progression!=null&&progression.Model!=null?progression.Model.Total:0;fill=Mathf.Clamp01((float)displayed/ProgressionController.Goal);ArrivedTokens=0;
             if(tokenImages!=null)foreach(var item in tokenImages)if(item!=null)item.enabled=false;
             RefreshCounter();
@@ -106,8 +113,42 @@ namespace Petble.Activities
         }
         private void RefreshCounter()
         {
-            if(counter!=null)counter.text=displayed+"/"+ProgressionController.Goal;
-            if(level!=null)level.text=(progression!=null&&progression.Model!=null&&displayed>=progression.Model.Total?progression.Model.Level:0).ToString();
+            bool goalReached=displayed>=ProgressionController.Goal;
+            if(counter!=null){counter.text=displayed+"/"+ProgressionController.Goal;counter.enabled=!goalReached;}
+            if(barFill!=null)
+            {
+                if(!hasInitialBarColor){initialBarColor=barFill.color;initialBarSprite=barFill.sprite;hasInitialBarColor=true;}
+                if(goalReached&&completedBarSprite==null)CreateCompletedBarSprite();
+                barFill.sprite=goalReached&&completedBarSprite!=null?completedBarSprite:initialBarSprite;
+                barFill.color=goalReached?completedBarColor:initialBarColor;
+                if(goalReached)fill=barFill.fillAmount=1;
+            }
+            if(level!=null)level.text=(progression!=null&&progression.Model!=null?progression.Model.Level:0).ToString();
+        }
+        private void CreateCompletedBarSprite()
+        {
+            if(initialBarSprite==null)return;
+            // Preserve the approved alpha silhouette; its golden RGB would tint green olive.
+            // Read a temporary GPU copy so the asset/importer need not become readable or change.
+            var source=initialBarSprite.texture;
+            var temporary=RenderTexture.GetTemporary(source.width,source.height,0,RenderTextureFormat.ARGB32);
+            var previous=RenderTexture.active;
+            try
+            {
+                Graphics.Blit(source,temporary);RenderTexture.active=temporary;
+                completedBarTexture=new Texture2D(source.width,source.height,TextureFormat.RGBA32,false)
+                    {name="Completed progress alpha",hideFlags=HideFlags.HideAndDontSave};
+                completedBarTexture.ReadPixels(new Rect(0,0,source.width,source.height),0,0);
+                var pixels=completedBarTexture.GetPixels32();
+                for(int i=0;i<pixels.Length;i++)pixels[i]=new Color32(255,255,255,pixels[i].a);
+                completedBarTexture.SetPixels32(pixels);completedBarTexture.Apply(false,true);
+                var rect=initialBarSprite.rect;
+                var pivot=Vector2.Scale(initialBarSprite.pivot,new Vector2(1/rect.width,1/rect.height));
+                completedBarSprite=Sprite.Create(completedBarTexture,rect,pivot,initialBarSprite.pixelsPerUnit,
+                    0,SpriteMeshType.FullRect,initialBarSprite.border);
+                completedBarSprite.hideFlags=HideFlags.HideAndDontSave;
+            }
+            finally{RenderTexture.active=previous;RenderTexture.ReleaseTemporary(temporary);}
         }
         private Vector2 Local(Vector2 screen)
         {
@@ -123,9 +164,7 @@ namespace Petble.Activities
             if(canvas==null){pointer?.SetCustomCursorActive(false);return;}
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);if(!paused)visualTime+=dt;
             hud?.Layout();
-            var mouse=Mouse.current;
-            if(!paused&&Application.isFocused&&mouse!=null&&mouse.leftButton.wasPressedThisFrame)
-                HandleActivityMenuClick(mouse.position.ReadValue());
+            hud?.UpdateInteraction(!paused&&canRequestFromMenu!=null&&canRequestFromMenu(),menuDwellSeconds);
             UpdateCursor(dt);
             UpdateSleepSignals(dt);
             if(paused)return;
@@ -190,10 +229,10 @@ namespace Petble.Activities
             pointer.SetCustomCursorActive(cursorVisible||handVisible);
             if(!show||!valid)return;
             cursor.anchoredPosition=hand?Local(screen):Clamp(Local(screen),48);
-            bool hover=selector!=null&&selector.IsInside;
+            bool hover=(selector!=null&&selector.IsInside)||(hud!=null&&hud.IsInside);
             cursor.localScale=Vector3.Lerp(cursor.localScale,Vector3.one*(hover?1.07f:1),dt*10);
             if(cursorHalo!=null)cursorHalo.localScale=Vector3.one*(hover?1.08f:1);
-            if(cursorProgress!=null){cursorProgress.fillAmount=selector!=null?selector.Progress:0;cursorProgress.enabled=selector!=null&&selector.Progress>0;}
+            if(cursorProgress!=null){cursorProgress.fillAmount=Mathf.Max(selector!=null?selector.Progress:0,hud!=null?hud.Progress:0);cursorProgress.enabled=cursorProgress.fillAmount>0;}
         }
         private void OnApplicationFocus(bool focused)
         {
@@ -206,7 +245,6 @@ namespace Petble.Activities
             GivePaw?.DrawPointer(false,Vector2.zero,false);
         }
 
-        internal void HandleActivityMenuClick(Vector2 point)=>hud?.HandleClick(point,requestFromMenu);
 
         private Rect CurrentRewardBodyRect()
         {
@@ -246,16 +284,28 @@ namespace Petble.Activities
         private void OnDestroy()
         {
             ReleaseRewardPoseMesh();
+            if(completedBarSprite!=null)Destroy(completedBarSprite);
+            if(completedBarTexture!=null)Destroy(completedBarTexture);
         }
         private void BeginTokens(RewardGrant value)
         {
+            if(tokenImages.Length<value.Amount)
+            {
+                int previous=tokenImages.Length;
+                Array.Resize(ref tokenImages,value.Amount);
+                for(int i=previous;i<value.Amount;i++)
+                {
+                    tokenImages[i]=Instantiate(tokenImages[0],tokenImages[0].transform.parent);
+                    tokenImages[i].name="RewardPaw"+(i+1);tokenImages[i].enabled=false;
+                }
+            }
             grant=value;clock=0;arrived=0;animating=true;starts=new Vector2[value.Amount];
             rewardBodyRect=CurrentRewardBodyRect();Vector2 origin=rewardBodyRect.center;
             Vector2 half=tokenImages[0].rectTransform.sizeDelta*.5f;
             const float distanceScale=.6f,gap=12;
             Vector2 radii=new Vector2(Mathf.Max(205*distanceScale,rewardBodyRect.width*.5f+half.x+gap),
                 Mathf.Max(255*distanceScale,rewardBodyRect.height*.5f+half.y+gap+floatSeconds*22));
-            float[] angles={53,130,193,317};
+            float[] angles={53,130,193,317,255};
             for(int i=0;i<value.Amount;i++)
             {
                 float angle=angles[i%angles.Length]*Mathf.Deg2Rad;

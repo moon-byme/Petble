@@ -1602,6 +1602,8 @@ MonoBehaviour:
   floatSeconds: 0.65
   flightSeconds: 1.15
   tokenStagger: 0.16
+  menuDwellSeconds: 1.75
+  completedBarColor: {r: 0.58, g: 0.8, b: 0.65, a: 1}
 --- !u!224 &626283537
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5090,7 +5092,7 @@ MonoBehaviour:
   target: {fileID: 1808275611}
   projectionCamera: {fileID: 330585545}
   canvas: {fileID: 626283538}
-  dwellSeconds: 1
+  dwellSeconds: 2.75
 --- !u!114 &1912973082
 MonoBehaviour:
   m_ObjectHideFlags: 0

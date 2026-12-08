@@ -18,13 +18,18 @@ namespace Petble.Activities
         private readonly DwellSelector[] selectors=new DwellSelector[3];
         public float Progress => Mathf.Max(selectors[0].Progress,Mathf.Max(selectors[1].Progress,selectors[2].Progress));
         public bool IsInside => selectors[0].IsInside||selectors[1].IsInside||selectors[2].IsInside;
-        public void UpdateInteraction(bool available,float seconds)
+        public void UpdateInteraction(bool available,float seconds,bool prepareWhileBusy=false)
         {
             foreach(var selector in selectors)
             {
                 selector.SetDwellSeconds(seconds);
-                if(!available){selector.StopSelection("menu_unavailable");continue;}
-                if(!selector.IsSelecting)selector.BeginSelection();
+                if(!available)
+                {
+                    if(prepareWhileBusy)selector.SuspendSelection("menu_body_busy");
+                    else selector.StopSelection("menu_unavailable");
+                    continue;
+                }
+                if(!selector.IsSelecting)selector.ResumeSelection();
             }
         }
 

@@ -1,0 +1,38 @@
+[
+  {
+    "trial": 0,
+    "holdIcon": true,
+    "interruption": "input-loss",
+    "busyBlocked": true,
+    "interruptionResets": true,
+    "secondsAfterIdle": 4.1125283999863314,
+    "restState": "Awake",
+    "IsIdle": true,
+    "armedAtWake": false,
+    "canMenu": true,
+    "requested": false,
+    "afterExit": true,
+    "remaining": 4.8859725,
+    "total": 5,
+    "need": "Affection",
+    "menuProgress": 0.0
+  },
+  {
+    "trial": 1,
+    "holdIcon": true,
+    "interruption": "input-loss",
+    "busyBlocked": true,
+    "interruptionResets": true,
+    "secondsAfterIdle": 4.110418700001901,
+    "restState": "Awake",
+    "IsIdle": true,
+    "armedAtWake": false,
+    "canMenu": true,
+    "requested": false,
+    "afterExit": true,
+    "remaining": 4.88191938,
+    "total": 6,
+    "need": "GivePaw",
+    "menuProgress": 0.0
+  }
+]

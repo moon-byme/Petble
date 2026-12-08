@@ -100,3 +100,7 @@ Validação de 08/12 no Play Mode: 38 asserções aprovadas, incluindo duração
 ## Carinho e novo tempo de halo — 08/12/2026
 
 O incremento [AffectionActivity.md](AffectionActivity.md) implementa a terceira atividade usando a mesma entrada, permanência e progressão. Por orientação posterior da usuária, o tempo compartilhado dos halos passa a **2,25 s**; ícones permanecem em **1,75 s**. Os relatórios anteriores acima continuam históricos. O roteiro de regressão foi atualizado para os tempos atuais; Carinho deixa de integrar a lista de ícones sem implementação.
+
+## Recuperação dos ícones após Descanso
+
+Correção do rearme após retorno completo a Idle: [RestMenuRecovery.md](RestMenuRecovery.md). O menu conserva uma saída válida observada durante a ação corporal, sem acumular permanência enquanto indisponível. Pausa, perda de entrada e reset continuam exigindo rearme. Não há alteração dos tempos de 1,75/2,25 s nem do intervalo automático.

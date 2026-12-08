@@ -164,7 +164,8 @@ namespace Petble.Activities
             if(canvas==null){pointer?.SetCustomCursorActive(false);return;}
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);if(!paused)visualTime+=dt;
             hud?.Layout();
-            hud?.UpdateInteraction(!paused&&canRequestFromMenu!=null&&canRequestFromMenu(),menuDwellSeconds);
+            hud?.UpdateInteraction(!paused&&canRequestFromMenu!=null&&canRequestFromMenu(),menuDwellSeconds,
+                prepareWhileBusy:!paused&&pose!=null&&pose.Ready);
             UpdateCursor(dt);
             UpdateSleepSignals(dt);
             if(paused)return;

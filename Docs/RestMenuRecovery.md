@@ -55,3 +55,7 @@ Aprovadas **38 verificações de Descanso/Dar patinha** e **31 de Carinho**, al�
 [Regressão comum](Validation/RestMenuRecoveryRegressionActivities.json) · [Eventos](Validation/RestMenuRecoveryRegressionEvents.json) · [Carinho](Validation/RestMenuRecoveryRegressionAffection.json) · [Resumo](Validation/RestMenuRecoverySummary.json).
 
 Compilação concluída e [Console final](Validation/RestMenuRecoveryConsole.json) com zero erros e zero avisos, sem limpar o histórico. Play Mode encerrado, auto-tick desligado e execução em segundo plano restaurada ao valor anterior. Não foram modificados assets de cena, animação, modelos, imagens, Packages ou ProjectSettings. A alteração local de TMP e a pasta de recuperação permaneceram fora do commit.
+
+## Revalidação com bloqueio de balão e halo de 2 s
+
+A revisão posterior de [Carinho](AffectionActivity.md#revisão-de-convite-duração-e-reação--08122026) bloqueia ícones durante convites e reduz o halo compartilhado para 2 s. Os oito cenários foram repetidos por `ValidateRestMenuRecovery.All`, com aprovação. O resultado histórico acima usa a versão anterior; [as evidências atuais](AffectionActivity.md) estão identificadas por `AffectionRevisionRest-*`. O bloqueio termina quando Shibi está disponível e o balão desaparece; o intervalo automático não impede a iniciativa da criança.

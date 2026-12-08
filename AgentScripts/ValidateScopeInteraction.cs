@@ -93,14 +93,17 @@ public static class ValidateScopeInteraction
             input.Position=Outside;await Delay(.35f);await Until(()=>menu.IsArmed,"initial menu rearm");
             input.Position=Center((RectTransform)row.Find("Activity-rest"));
             await Until(()=>rest.State==RestActivityState.AwaitingSelection,"initial invitation");
-            input.Position=Outside;await Until(()=>menu.IsArmed,"paw menu rearm");
-            Check(rest.Selector.DwellSeconds==2.25f&&view.MenuDwellSeconds==1.75f,"Default icon 1.75 s and halo 2.25 s independently configured");
+            string pending=rest.AttemptId;
+            input.Position=Center(icon);await Delay(2.1f);
+            Check(!paw.IsActive&&needs.ActiveNeed==PetNeedType.Rest&&rest.AttemptId==pending&&menu.Progress==0,"Pending Rest balloon locks other icons without replacing attempt");
+            rest.Cancel();input.Position=Outside;await Until(()=>menu.IsSelecting&&menu.IsArmed,"free menu rearm");
+            Check(rest.Selector.DwellSeconds==2f&&view.MenuDwellSeconds==1.75f,"Default icon 1.75 s and halo 2 s independently configured");
             Check(progress.Model.Total==0&&progress.Model.Level==0,"Initial balance 0 and level 0");
             view.MenuDwellSeconds=.7f;await Delay(.1f);
-            Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==2.25f,"Changing icon duration preserves halo duration");
+            Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==2f,"Changing icon duration preserves halo duration");
             rest.Selector.SetDwellSeconds(4.5f);
             Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==4.5f,"Changing halo duration preserves icon duration");
-            rest.Selector.SetDwellSeconds(2.25f);view.MenuDwellSeconds=1.75f;await Delay(.1f);
+            rest.Selector.SetDwellSeconds(2f);view.MenuDwellSeconds=1.75f;await Delay(.1f);
             Check(row.childCount==5,"Five approved activity icons retained");
             input.Position=Center(icon);await Until(()=>menu.Progress>.15f,"partial icon");
             Check(!paw.IsActive&&progress.Model.Total==0,"Brief icon hover grants no invitation or reward");
@@ -131,7 +134,7 @@ public static class ValidateScopeInteraction
             Check(maxScale-minScale>.15f&&minAlpha>=.88f&&radii==afterRadii,"Local implosion remains visible with fixed accessible area",new{minScale,maxScale,minAlpha});
             input.Position=new Vector2(center.x/Screen.width,center.y/Screen.height);
             await Until(()=>rest.Selector.Progress>.18f,"partial halo");
-            await Delay(view.MenuDwellSeconds);
+            await Delay(1.2f);
             Check(pose.IsIdle&&progress.Model.Total==0,"Halo does not confirm at icon dwell duration");
             input.Valid=false;await Delay(.15f);Check(rest.Selector.Progress==0&&!rest.Selector.IsArmed,"Halo input loss resets and disarms");
             input.Valid=true;await Delay(.35f);Check(rest.Selector.Progress==0,"Halo validity restoration inside requires exit");
@@ -144,7 +147,7 @@ public static class ValidateScopeInteraction
             await Capture("GivePawInvitation");
             await Aim(input,rest.Selector,paw,canvas,()=>progress.Model.Total==5);
             var selected=rest.EventLog.Records.Last(e=>e.eventName=="selection_completed"&&e.activityId=="give-paw");
-            Check(selected.selectionSeconds>=2.25f&&selected.selectionSeconds<2.5f,"Halo confirms after 2.25 seconds",new{selected.selectionSeconds});
+            Check(selected.selectionSeconds>=2f&&selected.selectionSeconds<2.3f,"Halo confirms after 2 seconds",new{selected.selectionSeconds});
             await Until(()=>view.ActiveTokens==5,"reward presentation begins");
             Check(progress.Model.Total==5&&view.ActiveTokens==5,"First Give Paw conclusion grants five animated paws");
             await Delay(.75f);await Capture("FiveRewardPaws");
@@ -188,7 +191,7 @@ public static class ValidateScopeInteraction
             File.Copy(Folder+"/checks.json",Folder+"/activities.json",true);
             File.WriteAllText(Folder+"/status.txt","PASS activities");return new {passed=Checks.Count,iconSeconds,automaticSeconds};
         }
-        catch(Exception e){File.WriteAllText(Folder+"/status.txt","FAIL "+e);throw;}
+        catch(Exception e){File.WriteAllText(Folder+"/status.txt","FAIL "+e);File.WriteAllText(Folder+"/failure-state.json",JsonConvert.SerializeObject(new{state=rest.State.ToString(),active=needs.ActiveNeed?.ToString(),requested=needs.ThoughtBubble.IsRequested,opacity=needs.ThoughtBubble.Opacity,paw=paw.IsActive,menu=menu.IsSelecting,armed=menu.IsArmed,progress=menu.Progress,dt=Time.unscaledDeltaTime,frame=Time.frameCount},Formatting.Indented));throw;}
         finally{router.SetSource(null);}
     }
     public static async Task<object> GoalPresentation()

@@ -9,7 +9,7 @@ namespace Petble.Interaction
         [SerializeField] private MonoBehaviour target;
         [SerializeField] private Camera projectionCamera;
         [SerializeField] private Canvas canvas;
-        [SerializeField, Min(.2f)] private float dwellSeconds=2.25f;
+        [SerializeField, Min(.2f)] private float dwellSeconds=2f;
         private IInteractionPointerSource source;
         private bool active, armed, inside, completed, suspended;
         private float elapsed;
@@ -49,8 +49,8 @@ namespace Petble.Interaction
         // Pause, reset, configuration changes and input loss still discard the rearm.
         public void SuspendSelection(string reason="target_busy")
         {
-            bool ready=armed;
-            StopSelection(reason);suspended=true;armed=ready;
+            bool ready=armed&&!completed;
+            StopSelection(reason);suspended=true;armed=ready;completed=false;
             bool valid=ReadHit(out var sample,out bool hit);LastSample=sample;
             if(!valid)armed=false;
             else if(!hit)armed=true;

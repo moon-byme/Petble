@@ -17,7 +17,7 @@ public static class BuildAffectionActivity
         importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.maxTextureSize=1024;
         importer.textureCompression=TextureImporterCompression.Uncompressed;importer.SaveAndReimport();
         var rest=UnityEngine.Object.FindAnyObjectByType<RestActivityController>();
-        var so=new SerializedObject(rest.Selector);so.FindProperty("dwellSeconds").floatValue=2.25f;so.ApplyModifiedProperties();
+        var so=new SerializedObject(rest.Selector);so.FindProperty("dwellSeconds").floatValue=2f;so.ApplyModifiedProperties();
         EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
         return new{scene=scene.path,dwell=rest.Selector.DwellSeconds,pictogram=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Affection/Pictogram.png")!=null};
     }

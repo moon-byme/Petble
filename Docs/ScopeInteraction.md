@@ -104,3 +104,9 @@ O incremento [AffectionActivity.md](AffectionActivity.md) implementa a terceira 
 ## Recuperação dos ícones após Descanso
 
 Correção do rearme após retorno completo a Idle: [RestMenuRecovery.md](RestMenuRecovery.md). O menu conserva uma saída válida observada durante a ação corporal, sem acumular permanência enquanto indisponível. Pausa, perda de entrada e reset continuam exigindo rearme. Não há alteração dos tempos de 1,75/2,25 s nem do intervalo automático.
+
+## Contrato vigente de convites e confirmação — 08/12/2026
+
+A solicitação posterior da usuária substitui a troca de convites descrita historicamente acima: enquanto há pedido no balão, nenhum ícone solicita outra atividade. O bloqueio considera ActiveNeed, IsRequested e toda a saída visual do balão, além da ocupação corporal. Cancelamento e pausa continuam disponíveis. Sem balão e com Idle disponível, a criança pode escolher durante o intervalo automático de 7 s.
+
+Confirmação compartilhada dos halos: **2 s**. Solicitação nos ícones: **1,75 s**. O valor de 2,25 s da revisão anterior permanece histórico. O rearme conservado durante indisponibilidade não conserva uma seleção consumida: segurar o ícone após cancelar exige saída válida antes de novo convite. Reação e evidências atuais em [AffectionActivity.md](AffectionActivity.md).

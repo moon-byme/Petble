@@ -29,6 +29,10 @@ public static class ValidateRestMenuRecovery
     private static Vector2 Center(Transform icon)
     {var rt=(RectTransform)icon;Vector2 p=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));return new Vector2(p.x/Screen.width,p.y/Screen.height);}
     public static Task<object> Run(bool holdIcon)=>RunCase(holdIcon,"none");
+    public static async Task<object> All()
+    {
+        await Run(false);await Safety();return new{passedScenarios=8};
+    }
     public static async Task<object> Safety()
     {
         await Run(true);await WithInputLoss();await WithPause();

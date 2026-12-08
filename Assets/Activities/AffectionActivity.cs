@@ -19,8 +19,10 @@ namespace Petble.Activities
         [SerializeField] private Vector2 haloVisualRadii = new Vector2(34, 14);
         [SerializeField, Min(2)] private float reactionSeconds = 4;
         [SerializeField, Min(.2f)] private float expressionBlendSeconds = .75f;
-        // Existing validated RestMouthClosed pose, blended only during this activity.
-        private static readonly Quaternion RelaxedJaw = new Quaternion(-.06525675f,.0008591504f,-.0019604592f,.9978662f);
+        [SerializeField,Range(1,1.5f)] private float tailMotionGain=1.35f;
+        private AffectionReactionPose reactionPose;
+        private Transform[] reactionHeadBones,reactionTailBones;
+        private Quaternion[] baseHeadRotations,baseTailRotations;
         private RestActivityController rest;
         private PetNeedsController needs;
         private DwellSelector selector;
@@ -36,14 +38,13 @@ namespace Petble.Activities
         private Image halo, glow, progress;
         private Phase phase;
         private bool paused, completed, ownsTail, expressionApplied;
-        private Quaternion baseHead, baseJaw;
         private float clock, haloClock, expressionWeight, tailWeight;
         private int tailLayer=-1, stableFrames;
         private string attempt, requestOrigin;
         public bool IsActive => phase != Phase.Idle;
         public bool FollowsPointer => phase == Phase.Request;
         public bool IsPaused => paused;
-        public bool IsReady => isActiveAndEnabled && halo != null && head != null && pictogram != null;
+        public bool IsReady => isActiveAndEnabled && halo != null && head != null && pictogram != null && reactionPose != null;
         public bool Available => FollowsPointer && !paused && halo != null && halo.enabled;
 
         internal void Configure(RestActivityController owner, PetNeedsController communication, DwellSelector dwell,
@@ -58,6 +59,15 @@ namespace Petble.Activities
                 if(joint.name=="head_jnt.40")head=joint;
                 if(joint.name=="jaw_jnt.41")jaw=joint;
             }
+            reactionPose=Resources.Load<AffectionReactionPose>("Affection/ReactionPose");
+            if(reactionPose==null||reactionPose.headBones==null||reactionPose.headBones.Length!=4||
+                reactionPose.tailReference==null||reactionPose.tailReference.Length!=7)return;
+            var joints=pose.Animator.GetComponentsInChildren<Transform>(true);
+            reactionHeadBones=ResolveBones(joints,reactionPose.headBones);
+            reactionTailBones=ResolveBones(joints,reactionPose.tailReference);
+            if(reactionHeadBones==null||reactionTailBones==null)return;
+            baseHeadRotations=new Quaternion[reactionHeadBones.Length];
+            baseTailRotations=new Quaternion[reactionTailBones.Length];
             pictogram=Resources.Load<Sprite>("Affection/Pictogram");
             tailLayer=pose.Animator.GetLayerIndex("Tail");
             if(head==null||jaw==null||pictogram==null||tailLayer<0)return;
@@ -151,10 +161,17 @@ namespace Petble.Activities
                 progress.fillAmount=selector.Progress;
                 return;
             }
-            baseHead=head.localRotation;baseJaw=jaw.localRotation;
-            float gentleTilt=3.5f+1.0f*Mathf.Sin(clock*1.5f);
-            head.localRotation=baseHead*Quaternion.Euler(-2*expressionWeight,0,gentleTilt*expressionWeight);
-            jaw.localRotation=Quaternion.Slerp(baseJaw,RelaxedJaw,expressionWeight*.7f);
+            for(int i=0;i<reactionHeadBones.Length;i++)
+            {
+                baseHeadRotations[i]=reactionHeadBones[i].localRotation;
+                reactionHeadBones[i].localRotation=Quaternion.Slerp(baseHeadRotations[i],reactionPose.headBones[i].localRotation,expressionWeight);
+            }
+            float gain=Mathf.Lerp(1,tailMotionGain,expressionWeight);
+            for(int i=0;i<reactionTailBones.Length;i++)
+            {
+                baseTailRotations[i]=reactionTailBones[i].localRotation;
+                reactionTailBones[i].localRotation=Quaternion.SlerpUnclamped(reactionPose.tailReference[i].localRotation,baseTailRotations[i],gain);
+            }
             expressionApplied=true;
         }
         public bool ProjectArea(Camera camera,float scale,out Vector2 center,out Vector2 radii)
@@ -178,7 +195,7 @@ namespace Petble.Activities
             Record("selection_completed",seconds,sample:sample);needs.ClearNeed();HideHalo();
             clock=0;phase=Phase.Reacting;
             ownsTail=!pose.Animator.GetBool(TailWag);tailWeight=pose.Animator.GetLayerWeight(tailLayer);
-            if(ownsTail){pose.Animator.SetLayerWeight(tailLayer,tailWeight*.65f);pose.Animator.SetBool(TailWag,true);}
+            if(ownsTail){pose.Animator.SetLayerWeight(tailLayer,1);pose.Animator.SetBool(TailWag,true);}
         }
         public void SetPaused(bool value)
         {
@@ -207,8 +224,21 @@ namespace Petble.Activities
         private void RestoreExpression()
         {
             if(!expressionApplied)return;
-            if(head!=null)head.localRotation=baseHead;if(jaw!=null)jaw.localRotation=baseJaw;
+            for(int i=0;i<reactionHeadBones.Length;i++)
+                if(reactionHeadBones[i]!=null)reactionHeadBones[i].localRotation=baseHeadRotations[i];
+            for(int i=0;i<reactionTailBones.Length;i++)
+                if(reactionTailBones[i]!=null)reactionTailBones[i].localRotation=baseTailRotations[i];
             expressionApplied=false;
+        }
+        private static Transform[] ResolveBones(Transform[] joints,AffectionReactionPose.BonePose[] bones)
+        {
+            var result=new Transform[bones.Length];
+            for(int i=0;i<bones.Length;i++)
+            {
+                foreach(var joint in joints)if(joint.name==bones[i].jointName){result[i]=joint;break;}
+                if(result[i]==null)return null;
+            }
+            return result;
         }
         private void OnDisable(){if(IsActive)Finish(false);}
         private void OnDestroy()

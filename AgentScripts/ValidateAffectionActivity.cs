@@ -64,11 +64,8 @@ public static class ValidateAffectionActivity
             if(paw.IsActive)paw.Cancel();if(affection.IsActive)affection.Cancel();rest.Cancel();
             await Until(()=>pose.IsIdle&&!paw.IsActive&&!affection.IsActive,"initial stable Idle");
             input.position=Outside;await Delay(.35f);await Until(()=>menu.IsArmed,"initial menu rearm");
-            input.position=IconCenter(row.Find("Activity-rest"));
-            await Until(()=>rest.State==RestActivityState.AwaitingSelection,"initial rest invitation");
-            input.position=Outside;await Until(()=>menu.IsArmed,"heart rearm");
             int frame=Time.frameCount;await Delay(.2f);Check(Time.frameCount>frame+2,"Real Play Mode frames advance");
-            Check(affection.IsReady&&rest.Selector.DwellSeconds==2.25f&&view.MenuDwellSeconds==1.75f,"Affection assets ready; independent dwell defaults 1.75 / 2.25 seconds");
+            Check(affection.IsReady&&rest.Selector.DwellSeconds==2f&&view.MenuDwellSeconds==1.75f,"Affection assets ready; independent dwell defaults 1.75 / 2 seconds");
             input.position=IconCenter(icon);await Until(()=>menu.Progress>.2f,"partial icon");
             var cursorProgress=(Image)new SerializedObject(view).FindProperty("cursorProgress").objectReferenceValue;
             await Delay(.05f);Check(cursorProgress.fillAmount>0&&cursorProgress.fillAmount<1,"Paw cursor ring fills continuously while dwelling on heart");
@@ -76,7 +73,15 @@ public static class ValidateAffectionActivity
             input.position=IconCenter(icon);double start=Time.realtimeSinceStartupAsDouble;
             await Until(()=>affection.IsActive,"heart invitation");double iconSeconds=Time.realtimeSinceStartupAsDouble-start;
             Check(iconSeconds>=1.75&&iconSeconds<2.3,"Heart requests without click after 1.75 seconds",new{iconSeconds});
-            Check(needs.ActiveNeed==PetNeedType.Affection&&progress.Model.Total==0,"Affection invitation replaces pending Rest without reward");
+            Check(needs.ActiveNeed==PetNeedType.Affection&&progress.Model.Total==0,"Affection invitation opens from free Idle without reward");
+            var invitation=rest.EventLog.Records.Last(e=>e.activityId=="affection"&&e.eventName=="request_presented");
+            foreach(string id in new[]{"rest","give-paw","affection"})
+            {
+                input.position=IconCenter(row.Find("Activity-"+id));await Delay(2.1f);
+                Check(needs.ActiveNeed==PetNeedType.Affection&&affection.FollowsPointer&&progress.Model.Total==0&&
+                    rest.EventLog.Records.Last(e=>e.eventName=="request_presented").attemptId==invitation.attemptId,
+                    "Affection balloon locks icon "+id+" without a new attempt");
+            }
             input.position=Outside;await Until(()=>affection.Available&&rest.Selector.IsArmed,"halo armed");
             Check(needs.ThoughtBubble.CurrentImage.name=="Pictogram","Affection thought bubble uses pictogram");
             await Capture("Invitation");
@@ -103,13 +108,18 @@ public static class ValidateAffectionActivity
             await Until(()=>!affection.FollowsPointer,"reaction begins");
             Check(progress.Model.Total==0,"Selection starts reaction before awarding");
             var selected=rest.EventLog.Records.Last(e=>e.activityId=="affection"&&e.eventName=="selection_completed");
-            Check(selected.selectionSeconds>=2.25f&&selected.selectionSeconds<2.5f,"Halo confirms after 2.25 seconds",new{selected.selectionSeconds});
+            Check(selected.selectionSeconds>=2f&&selected.selectionSeconds<2.3f,"Halo confirms after 2 seconds",new{selected.selectionSeconds});
             rest.Pause();float normalized=pose.Animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
             await Delay(.4f);Check(progress.Model.Total==0&&pose.Animator.speed==0,"Pause freezes reaction and postpones reward");rest.Resume();
             input.position=IconCenter(row.Find("Activity-give-paw"));
             await Until(()=>progress.Model.Total==5,"first reward");await Delay(.15f);
             Check(view.ActiveTokens==5&&!paw.IsActive,"First Affection awards five tokens without overlapping body activity");
-            Check(pose.Animator.GetBool("TailWag")&&pose.Animator.GetLayerWeight(tail)<originalTailWeight,"Existing tail overlay gives softer reaction");
+            Check(pose.Animator.GetBool("TailWag")&&pose.Animator.GetLayerWeight(tail)==1,"Full tail layer accompanies affection reaction");
+            var reaction=Resources.Load<AffectionReactionPose>("Affection/ReactionPose");
+            var joints=pose.Animator.GetComponentsInChildren<Transform>();
+            await Awaitable.EndOfFrameAsync();
+            float error=reaction.headBones.Max(b=>Quaternion.Angle(joints.Single(t=>t.name==b.jointName).localRotation,b.localRotation));
+            Check(error<.1f,"Head, neck and jaw reach approved native head-up pose",new{error});
             Check(!icon.Find("Pending").gameObject.activeSelf,"Affection exclamation removed after first completion");
             Check(!progress.Complete("affection",selected.attemptId),"Duplicate completion receipt rejected");
             await Capture("ReactionAndRewards");input.position=Outside;

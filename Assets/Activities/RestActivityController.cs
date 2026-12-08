@@ -141,35 +141,21 @@ namespace Petble.Activities
         internal bool CanRequestGivePaw(bool fromMenu) => (fromMenu||cooldown<=0)&&pose.IsIdle&&(affection==null||!affection.IsActive)&&
             (State==RestActivityState.Preparing||State==RestActivityState.Awake||State==RestActivityState.Cancelled);
 
-        internal bool CanRequestFromMenu => isActiveAndEnabled&&pose!=null&&pose.IsIdle&&
+        private bool HasPendingInvitation => needs!=null &&
+            (needs.ActiveNeed.HasValue || (needs.ThoughtBubble!=null &&
+             (needs.ThoughtBubble.IsRequested || needs.ThoughtBubble.Opacity>.001f)));
+
+        internal bool CanRequestFromMenu => isActiveAndEnabled&&pose!=null&&pose.IsIdle&&!HasPendingInvitation&&
             State!=RestActivityState.Paused&&State!=RestActivityState.Unavailable&&
-            (givePaw==null||!givePaw.IsActive||givePaw.FollowsPointer)&&
-            (givePaw==null||!givePaw.IsPaused)&&
-            (affection==null||!affection.IsActive||affection.FollowsPointer)&&
-            (affection==null||!affection.IsPaused)&&
-            (State==RestActivityState.Preparing||State==RestActivityState.AwaitingSelection||
-             State==RestActivityState.Awake||State==RestActivityState.Cancelled);
+            (givePaw==null||!givePaw.IsActive)&&(affection==null||!affection.IsActive)&&
+            (State==RestActivityState.Preparing||State==RestActivityState.Awake||State==RestActivityState.Cancelled);
 
         private void RequestFromMenu(PetNeedType activity)
         {
             if(!CanRequestFromMenu||!selector.HasConfiguration)return;
-            if(affection!=null&&affection.FollowsPointer)affection.Cancel();
-            if(activity==PetNeedType.Rest)
-            {
-                if(givePaw.FollowsPointer)givePaw.Cancel();
-                TryRequestRest(fromMenu:true);
-            }
-            else if(activity==PetNeedType.GivePaw&&givePaw.IsReady)
-            {
-                if(State==RestActivityState.AwaitingSelection)Cancel();
-                givePaw.TryRequest(fromMenu:true);
-            }
-            else if(activity==PetNeedType.Affection&&affection.IsReady)
-            {
-                if(givePaw.FollowsPointer)givePaw.Cancel();
-                if(State==RestActivityState.AwaitingSelection)Cancel();
-                affection.TryRequest(true);
-            }
+            if(activity==PetNeedType.Rest)TryRequestRest(fromMenu:true);
+            else if(activity==PetNeedType.GivePaw&&givePaw.IsReady)givePaw.TryRequest(fromMenu:true);
+            else if(activity==PetNeedType.Affection&&affection.IsReady)affection.TryRequest(true);
         }
         public bool TryRequestRest()=>TryRequestRest(fromMenu:false,origin:"operator");
 
@@ -195,7 +181,7 @@ namespace Petble.Activities
         public void Pause()
         {
             if(affection!=null&&affection.IsActive){affection.SetPaused(true);return;}
-            if(State==RestActivityState.Paused||State==RestActivityState.Unavailable||(State==RestActivityState.Cancelled&&cooldown<=0))return;
+            if(State==RestActivityState.Paused||State==RestActivityState.Unavailable)return;
             beforePause=State;State=RestActivityState.Paused;
             selector.StopSelection("paused");needs.SetPaused(true);pose.SetPaused(true);view.SetPaused(true);Log("paused");
         }

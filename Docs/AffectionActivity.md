@@ -5,7 +5,7 @@ Terceira atividade do Petble, sobre a main `20e703b`. Reutiliza a entrada, perma
 ## Fluxo e configuração
 
 - Shibi solicita Carinho automaticamente após Dar patinha e o intervalo mínimo; a criança também pode solicitar pelo coração, permanecendo **1,75 s**, sem clicar.
-- A solicitação apresenta o pictograma e um halo dourado amplo junto à lateral da cabeça. O cursor continua sendo a patinha habitual. O anel do cursor progride durante a seleção do ícone e do halo; a camada de progresso do halo também acompanha a confirmação.
+- A solicitação apresenta o pictograma e um halo dourado menor, centralizado na cabeça. O cursor continua sendo a patinha habitual. O anel do cursor progride durante a seleção do ícone e do halo; a camada de progresso do halo também acompanha a confirmação.
 - Permanecer **2,25 s** na região confirma a interação. O valor usa o mesmo `DwellSelector` de Descanso e Dar patinha. Sair, perder entrada válida ou pausar zera o progresso; é necessário sair validamente e aproximar novamente.
 - A resposta mantém Idle na camada corporal e ocupa o ciclo de atividade: outros ícones não iniciam ações corporais durante a reação. Ao terminar a mistura de saída, dois frames de Idle estável precedem `activity_ended` e o intervalo automático de 7 s.
 - O ciclo automático passa por Descanso → Dar patinha → Carinho → Descanso, somente depois do encerramento efetivo da anterior. Um convite pendente pode ser substituído. Os ícones continuam disponíveis no intervalo quando Shibi está livre.
@@ -15,14 +15,15 @@ Terceira atividade do Petble, sobre a main `20e703b`. Reutiliza a entrada, perma
 | Solicitação por ícone | RestInterfaceView / Menu Dwell Seconds | 1,75 s |
 | Confirmação dos halos | RestActivityController / DwellSelector / Dwell Seconds | 2,25 s |
 | Raios fixos do alvo | AffectionActivity de runtime / Halo Radii | 90 × 66 unidades do Canvas |
-| Deslocamento da cabeça | AffectionActivity de runtime / Halo Offset | (-68; 12) |
+| Raios visuais do halo | AffectionActivity de runtime / Halo Visual Radii | 56 × 48 unidades do Canvas |
+| Deslocamento da cabeça | AffectionActivity de runtime / Halo Offset | (4; -10) |
 | Ciclo do halo | AffectionActivity | 3,2 s |
 | Escala visual do anel | AffectionActivity | 1,02–1,15 |
 | Opacidade do anel | AffectionActivity | 0,88, sem flashes |
 | Resposta antes de iniciar a saída | AffectionActivity / Reaction Seconds | 4 s |
 | Mistura da expressão | AffectionActivity / Expression Blend Seconds | 0,75 s |
 
-A contração é apenas visual: os raios reais não encolhem. A camada difusa tem opacidade 0,12. O centro acompanha a projeção da cabeça e respeita a área segura. O deslocamento lateral afasta o efeito dos pontos do balão. Nenhum transform do cenário ou da câmera foi editado. Os parâmetros específicos da atividade estão na instância criada em runtime, como em Dar patinha; os tempos comuns ficam serializados na cena.
+A contração é apenas visual: os raios reais não encolhem. A camada difusa tem opacidade 0,12. O centro acompanha a projeção da cabeça e respeita a área segura. A apresentação menor fica sobre a cabeça; a área de seleção continua ampla e independente do tamanho desenhado. Nenhum transform do cenário ou da câmera foi editado. Os parâmetros específicos da atividade estão na instância criada em runtime, como em Dar patinha; os tempos comuns ficam serializados na cena.
 
 ## Reação e recursos inspecionados
 
@@ -97,3 +98,9 @@ Para regressão: `ValidateScopeInteraction.Activities` e `ValidateScopeInteracti
 Asset final: `Assets/Resources/Affection/Pictogram.png`. Gerado com a ferramenta ImageGen integrada, fundo transparente. Entradas: pictograma de Dar patinha do projeto como referência de identidade e imagem anexada pela usuária como referência do gesto. Nenhum modelo ou imagem do quarto foi usado na geração. O coração do HUD foi mantido.
 
 [Prompt integral enviado ao ImageGen](Validation/AffectionPictogramPrompt.txt). Resumo: criar um único pictograma transparente para o balão infantil, com o Shiba dourado, contorno marrom suave e proporções do pictograma existente, sentado em três quartos, mão humana acariciando o topo da cabeça, expressão contente, margens transparentes, sem texto, moldura ou marca-d'água. Referência 1 define estilo; referência 2 define o gesto, sem cumprimento de pata.
+
+## Ajuste visual solicitado após a primeira revisão
+
+O halo passa a ficar centralizado na cabeça, com deslocamento (4; -10), em vez de aparecer ao lado. Os raios desenhados passam de 90 × 66 para 56 × 48. A região real de seleção permanece em 90 × 66, fixa durante a contração, para preservar a acessibilidade. Permanência de 2,25 s, reação e recompensas não mudam.
+
+Nesta revisão foram repetidas as 31 verificações de Carinho e as quatro resoluções, com aprovação; capturas e vídeo foram atualizados. Os 38 testes de Descanso/Dar patinha e os 40 de progressão acima pertencem à validação inicial e não foram repetidos neste ajuste visual. O Editor foi devolvido ao Play Mode, que já estava ativo ao iniciar a revisão; execução em segundo plano e auto-tick temporários foram restaurados.

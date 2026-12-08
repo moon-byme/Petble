@@ -23,7 +23,7 @@
     "passed": true,
     "description": "Heart requests without click after 1.75 seconds",
     "data": {
-      "iconSeconds": 1.7863125000003492
+      "iconSeconds": 1.7931754000019282
     }
   },
   {
@@ -41,8 +41,8 @@
     "description": "Broad halo placed by head",
     "data": {
       "center": [
-        858.6132,
-        536.251038
+        930.4631,
+        514.238342
       ],
       "radii": [
         90.0,
@@ -54,8 +54,8 @@
     "passed": true,
     "description": "Halo contracts smoothly, stays visible, and keeps fixed hit area",
     "data": {
-      "lo": 1.02000976,
-      "hi": 1.14996433,
+      "lo": 1.02001321,
+      "hi": 1.1499995,
       "minAlpha": 0.88
     }
   },
@@ -93,7 +93,7 @@
     "passed": true,
     "description": "Halo confirms after 2.25 seconds",
     "data": {
-      "selectionSeconds": 2.26179862
+      "selectionSeconds": 2.264403
     }
   },
   {
@@ -165,7 +165,7 @@
     "passed": true,
     "description": "Shibi requests Affection spontaneously after stable Idle plus seven seconds",
     "data": {
-      "automaticSeconds": 7.0001003000070341
+      "automaticSeconds": 7.0057245999923907
     }
   },
   {

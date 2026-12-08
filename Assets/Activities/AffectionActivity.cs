@@ -15,7 +15,8 @@ namespace Petble.Activities
         private enum Phase { Idle, Request, Reacting, Returning }
         private static readonly int TailWag = Animator.StringToHash("TailWag");
         [SerializeField] private Vector2 haloRadii = new Vector2(90, 66);
-        [SerializeField] private Vector2 haloOffset = new Vector2(-68, 12);
+        [SerializeField] private Vector2 haloOffset = new Vector2(4, -10);
+        [SerializeField] private Vector2 haloVisualRadii = new Vector2(56, 48);
         [SerializeField, Min(2)] private float reactionSeconds = 4;
         [SerializeField, Min(.2f)] private float expressionBlendSeconds = .75f;
         // Existing validated RestMouthClosed pose, blended only during this activity.
@@ -73,7 +74,7 @@ namespace Petble.Activities
         {
             var image=new GameObject(name,typeof(RectTransform),typeof(Image)).GetComponent<Image>();
             image.transform.SetParent(canvas.transform,false);image.transform.SetAsFirstSibling();
-            image.rectTransform.sizeDelta=haloRadii*2;image.sprite=ringSprite;image.color=color;
+            image.rectTransform.sizeDelta=haloVisualRadii*2;image.sprite=ringSprite;image.color=color;
             image.raycastTarget=false;image.enabled=false;return image;
         }
         private Sprite CreateRing()

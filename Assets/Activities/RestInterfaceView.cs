@@ -52,7 +52,7 @@ namespace Petble.Activities
         private bool animating,paused;
         private PetHud hud;
         private Func<bool> canRequestFromMenu;
-        [SerializeField,Min(.2f)] private float menuDwellSeconds=2.5f;
+        [SerializeField,Min(.2f)] private float menuDwellSeconds=1.75f;
         [SerializeField] private Color completedBarColor=new Color(.58f,.80f,.65f,1);
         private Color initialBarColor;
         private Sprite initialBarSprite,completedBarSprite;

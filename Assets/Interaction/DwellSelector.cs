@@ -9,7 +9,7 @@ namespace Petble.Interaction
         [SerializeField] private MonoBehaviour target;
         [SerializeField] private Camera projectionCamera;
         [SerializeField] private Canvas canvas;
-        [SerializeField, Min(.2f)] private float dwellSeconds=4;
+        [SerializeField, Min(.2f)] private float dwellSeconds=2.75f;
         private IInteractionPointerSource source;
         private bool active, armed, inside, completed;
         private float elapsed;

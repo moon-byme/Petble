@@ -1,4 +1,4 @@
-# Escopo funcional vigente — 07/12/2026
+# Escopo funcional vigente — atualizado em 08/12/2026
 
 Este documento complementa [AGENTS.md](../AGENTS.md) e prevalece sobre decisões funcionais anteriores registradas nos guias históricos. Os valores são requisitos para os próximos incrementos, não alegações de implementação ou validação clínica.
 
@@ -16,12 +16,14 @@ Não retirar a bola do catálogo obrigatório. Alimentação, banho, amiga human
 
 ## Interação e interface
 
+Ajuste solicitado em 08/12/2026: reduzir a permanência de 2,5 para 1,75 s nos ícones e de 4 para 2,75 s nos halos. Os dois parâmetros continuam independentes e configuráveis.
+
 Shibi pode iniciar solicitações automaticamente, e a criança pode escolher a próxima atividade disponível pelos cinco ícones do canto inferior esquerdo. Não exigir clique do mouse nem gesto específico dos dedos. A entrada do mouse é apenas simulação da posição do cursor; o futuro rastreamento motor deve poder executar o mesmo fluxo.
 
 | Parâmetro | Valor inicial proposto | Regra |
 |---|---:|---|
-| Permanência no ícone | 2,5 s | Solicita a atividade e apresenta convite/halo, sem recompensa. |
-| Permanência no halo/alvo | 4 s | Confirma a interação, sem clique. |
+| Permanência no ícone | 1,75 s | Solicita a atividade e apresenta convite/halo, sem recompensa. |
+| Permanência no halo/alvo | 2,75 s | Confirma a interação, sem clique. |
 | Intervalo entre solicitações automáticas | 7 s mínimo | Inicia após retorno completo a Idle, sem transições pendentes. |
 
 Os dois tempos de permanência são independentes e configuráveis. São valores técnicos iniciais para avaliação e adaptação, não prescrição clínica. Exibir progresso contínuo; sair, perder validade da entrada ou pausar reinicia a permanência e exige rearme. Evitar ativação por simples passagem do cursor. Não impor prazo de resposta nem penalizar demora.
@@ -46,7 +48,7 @@ O halo de Dar patinha deve ficar mais próximo da pata (mais baixo em relação 
 
 ## Critérios de aceitação para implementação futura
 
-1. Solicitar pelo ícone mantendo cursor 2,5 s sem botão; sair antes cancela. Confirmação no halo usa 4 s independentemente do tempo do ícone. Validar perda de entrada, pausa e rearme.
+1. Solicitar pelo ícone mantendo cursor 1,75 s sem botão; sair antes cancela. Confirmação no halo usa 2,75 s independentemente do tempo do ícone. Validar perda de entrada, pausa e rearme.
 2. Validar seleção manual durante os 7 s em Idle e impossibilidade de interromper sono, levantamento ou cumprimento em andamento. Medir intervalo automático desde activity_ended.
 3. Cinco primeiras conclusões concedem 5 cada e desbloqueiam nível 1 exatamente ao atingir as condições; repetição concede 1; cancelar sem sucesso não pontua; não duplicar recibos. Conferir cinco ícones visuais de recompensa. Testar também 25 ou mais pontos com atividade obrigatória pendente: barra verde cheia sem contador, nível 0, saldo interno crescente e animações preservadas; concluir a última obrigatória deve liberar o nível uma única vez.
 4. Conferir halo mais baixo e mão contextual em Play Mode, sem alterar o rig, cenário ou animações aprovadas.

@@ -4,7 +4,7 @@ Na SampleScene, cinco ícones circulares ficam em uma fileira no canto inferior 
 
 O selo dourado com exclamação indica uma atividade pendente. Ele some quando a primeira conclusão é registrada na sessão e volta ao reiniciar o progresso da sessão. Os botões usam o acabamento do próprio sprite, sem contorno adicional por estado.
 
-Carinho, Música e Bola permanecem visuais. Permanecer 2,5 s sobre Descanso ou Dar patinha solicita o convite e o halo, sem clique. O halo confirma com permanência independente de 4 s. A seleção pode trocar um convite pendente e abrir outro assim que Shibi retornar a Idle. Sair, perder entrada ou pausar zera a permanência e exige rearme. O intervalo de sete segundos continua valendo para os convites automáticos. O menu respeita pausas e atividades em andamento.
+Carinho, Música e Bola permanecem visuais. Permanecer 1,75 s sobre Descanso ou Dar patinha solicita o convite e o halo, sem clique. O halo confirma com permanência independente de 2,75 s. A seleção pode trocar um convite pendente e abrir outro assim que Shibi retornar a Idle. Sair, perder entrada ou pausar zera a permanência e exige rearme. O intervalo de sete segundos continua valendo para os convites automáticos. O menu respeita pausas e atividades em andamento.
 
 O indicador de nível e patinhas usa o objeto original no canto superior esquerdo, com escala e ancoragem originais. A trajetória das recompensas continua acompanhando o centro do círculo de patinhas. Os balões do Shibi seguem acima dele.
 

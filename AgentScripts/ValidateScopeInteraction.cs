@@ -89,13 +89,13 @@ public static class ValidateScopeInteraction
         try
         {
             await Until(()=>rest.State==RestActivityState.AwaitingSelection&&menu.IsArmed,"initial invitation");
-            Check(rest.Selector.DwellSeconds==4&&view.MenuDwellSeconds==2.5f,"Default icon 2.5 s and halo 4 s independently configured");
+            Check(rest.Selector.DwellSeconds==2.75f&&view.MenuDwellSeconds==1.75f,"Default icon 1.75 s and halo 2.75 s independently configured");
             Check(progress.Model.Total==0&&progress.Model.Level==0,"Initial balance 0 and level 0");
             view.MenuDwellSeconds=.7f;await Delay(.1f);
-            Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==4,"Changing icon duration preserves halo duration");
+            Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==2.75f,"Changing icon duration preserves halo duration");
             rest.Selector.SetDwellSeconds(4.5f);
             Check(menu.DwellSeconds==.7f&&rest.Selector.DwellSeconds==4.5f,"Changing halo duration preserves icon duration");
-            rest.Selector.SetDwellSeconds(4);view.MenuDwellSeconds=2.5f;await Delay(.1f);
+            rest.Selector.SetDwellSeconds(2.75f);view.MenuDwellSeconds=1.75f;await Delay(.1f);
             Check(row.childCount==5,"Five approved activity icons retained");
             input.Position=Center(icon);await Until(()=>menu.Progress>.15f,"partial icon");
             Check(!paw.IsActive&&progress.Model.Total==0,"Brief icon hover grants no invitation or reward");
@@ -110,7 +110,7 @@ public static class ValidateScopeInteraction
             input.Position=Outside;await Until(()=>menu.IsArmed,"icon rearm after pause");
             double started=Time.realtimeSinceStartupAsDouble;input.Position=Center(icon);
             await Until(()=>paw.IsActive,"icon request");double iconSeconds=Time.realtimeSinceStartupAsDouble-started;
-            Check(iconSeconds>=2.5&&iconSeconds<3.1,"Icon requests without click after 2.5 s",new{iconSeconds});
+            Check(iconSeconds>=1.75&&iconSeconds<2.25,"Icon requests without click after 1.75 s",new{iconSeconds});
             Check(progress.Model.Total==0&&needs.ActiveNeed==PetNeedType.GivePaw,"Icon only opens original pictogram and invitation");
             Check(rest.EventLog.Records.Last(e=>e.eventName=="request_presented").requestOrigin=="child_initiated","Request origin separate from synthetic input source");
             input.Position=Outside;await Until(()=>paw.Available&&rest.Selector.IsArmed,"paw halo");
@@ -126,6 +126,7 @@ public static class ValidateScopeInteraction
             Check(maxScale-minScale>.15f&&minAlpha>=.88f&&radii==afterRadii,"Local implosion remains visible with fixed accessible area",new{minScale,maxScale,minAlpha});
             input.Position=new Vector2(center.x/Screen.width,center.y/Screen.height);
             await Until(()=>rest.Selector.Progress>.18f,"partial halo");
+            await Delay(view.MenuDwellSeconds);
             Check(pose.IsIdle&&progress.Model.Total==0,"Halo does not confirm at icon dwell duration");
             input.Valid=false;await Delay(.15f);Check(rest.Selector.Progress==0&&!rest.Selector.IsArmed,"Halo input loss resets and disarms");
             input.Valid=true;await Delay(.35f);Check(rest.Selector.Progress==0,"Halo validity restoration inside requires exit");
@@ -138,7 +139,7 @@ public static class ValidateScopeInteraction
             await Capture("GivePawInvitation");
             await Aim(input,rest.Selector,paw,canvas,()=>progress.Model.Total==5);
             var selected=rest.EventLog.Records.Last(e=>e.eventName=="selection_completed"&&e.activityId=="give-paw");
-            Check(selected.selectionSeconds>=4&&selected.selectionSeconds<4.2f,"Halo confirms after four seconds",new{selected.selectionSeconds});
+            Check(selected.selectionSeconds>=2.75f&&selected.selectionSeconds<2.95f,"Halo confirms after 2.75 seconds",new{selected.selectionSeconds});
             await Until(()=>view.ActiveTokens==5,"reward presentation begins");
             Check(progress.Model.Total==5&&view.ActiveTokens==5,"First Give Paw conclusion grants five animated paws");
             await Delay(.75f);await Capture("FiveRewardPaws");

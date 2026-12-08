@@ -34,9 +34,9 @@ O primeiro nível deve conter cinco atividades obrigatórias: dar patinha, bola,
 ### Core loop
 
 1. Iniciar sessão supervisionada com rastreamento ativo quando disponível; durante o desenvolvimento, utilizar mouse/debug pelo mesmo contrato de entrada.
-2. Shibi apresenta uma solicitação no balão pictográfico, ou a criança solicita uma atividade disponível permanecendo sobre seu ícone por 2,5 s. O balão é uma pista, não o alvo. Uma solicitação pendente pode ser substituída com segurança; uma atividade em execução não pode ser interrompida por outra.
+2. Shibi apresenta uma solicitação no balão pictográfico, ou a criança solicita uma atividade disponível permanecendo sobre seu ícone por 1,75 s. O balão é uma pista, não o alvo. Uma solicitação pendente pode ser substituída com segurança; uma atividade em execução não pode ser interrompida por outra.
 3. Destacar o alvo acessível da atividade. O cursor principal é uma patinha virtual; durante Dar patinha, usar temporariamente a mão humana de palma aberta, com manga curta e desvanecimento suave do punho. Ocultar a seta nativa enquanto o cursor personalizado estiver ativo e restaurá-la ao perder foco ou sair. Usar guias contextuais apenas quando úteis.
-4. Receber tentativa motora, validar entrada e progressão. Usar seleção por permanência (dwell) configurável: 2,5 s no ícone para solicitar e 4 s no halo/alvo para confirmar, como valores iniciais de desenvolvimento sujeitos a validação. Exibir progresso, reiniciar ao sair ou perder entrada válida, exigir rearme e evitar ativações duplicadas; não exigir clique, arrastar ou destreza fina.
+4. Receber tentativa motora, validar entrada e progressão. Usar seleção por permanência (dwell) configurável: 1,75 s no ícone para solicitar e 2,75 s no halo/alvo para confirmar, como valores iniciais de desenvolvimento sujeitos a validação. Exibir progresso, reiniciar ao sair ou perder entrada válida, exigir rearme e evitar ativações duplicadas; não exigir clique, arrastar ou destreza fina.
 5. Oferecer assistência graduada e possibilidade de repetir, recusar, pausar ou parar. Distinguir ausência de resposta e perda de rastreamento.
 6. Confirmar uma única conclusão, oferecer feedback positivo, registrar o resultado e creditar patinhas conforme as regras do MVP.
 7. Mostrar patinhas indo ao indicador como feedback visual. Registrar sucesso motor e recompensa no momento adequado à atividade (repouso acomodado ou GivePaw.Hold, por exemplo), separadamente de activity_ended. O intervalo automático mínimo de 7 s inicia somente após retorno estável a Idle, sem transição; pausa congela a contagem. A criança pode solicitar manualmente por dwell no ícone durante esse intervalo se Shibi estiver disponível; nova atividade não pode interromper outra em execução. Após o encerramento da nova atividade, reiniciar o intervalo automático.
@@ -100,7 +100,7 @@ Research prototype only; no validated therapy or medical device claims. Obtain e
 ## Incremental plan
 
 1. Base Unity, Animator, balões, entrada comum, Descanso e Dar patinha já desenvolvidos; verificar integração e regressões.
-2. Consolidar o HUD final, seleção por permanência sem clique (2,5 s no ícone, 4 s no alvo), halo de Dar patinha e exceção manual ao intervalo automático.
+2. Consolidar o HUD final, seleção por permanência sem clique (1,75 s no ícone, 2,75 s no alvo), halo de Dar patinha e exceção manual ao intervalo automático.
 3. Preservar e reintegrar a bola existente; implementar Carinho e Música com a mesma infraestrutura até completar as cinco atividades.
 4. Atualizar progressão para +5/+1, cinco primeiras conclusões = 25, desbloqueio condicionado a todas as obrigatórias, e validar eventos e recompensas sem duplicação.
 5. Implementar configurações motoras, educativas e comunicativas independentes e assistência por regras com supervisão.

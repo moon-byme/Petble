@@ -1,6 +1,6 @@
 # Dar patinha
 
-> **Escopo vigente (07/12/2026):** este guia descreve a implementação e os testes históricos. Consulte [Scope.md](Scope.md) para as novas regras de permanência (2,5 s no ícone e 4 s no alvo, configuráveis), iniciativa da criança sem clique, pontuação +5/+1 e intervalo automático após Idle. Os valores e resultados históricos abaixo não comprovam implementação das novas regras.
+> **Escopo vigente (07/12/2026):** este guia descreve a implementação e os testes históricos. Consulte [Scope.md](Scope.md) para as novas regras de permanência (1,75 s no ícone e 2,75 s no alvo, configuráveis), iniciativa da criança sem clique, pontuação +5/+1 e intervalo automático após Idle. Os valores e resultados históricos abaixo não comprovam implementação das novas regras.
 
 
 No Play Mode da `SampleScene`, a atividade de descanso mantém o convite inicial. Depois do despertar natural e do intervalo livre, Shibi apresenta automaticamente o convite de Dar patinha uma vez por sessão. O ícone de patinha do menu e a tecla **G** também permitem solicitar a atividade quando disponível. Para testar diretamente, **Esc** cancela o convite inicial de descanso e **G** faz Shibi apresentar o novo pictograma. **Espaço** pausa ou retoma, **Esc** cancela e **G** repete após o intervalo. **R** continua solicitando Descanso. Os atalhos servem ao operador da sessão. A criança movimenta o cursor até o halo e permanece nele por um segundo.
@@ -9,7 +9,7 @@ O balão usa uma ilustração original de Shibi sentado, com a pata sobre uma pa
 
 ## Atualização de 07/12/2026
 
-A implementação atual usa 2,5 s no ícone e 4 s no halo, configuráveis e sem clique; +5/+1 nas recompensas; halo baixado de 32 para 12 pixels de referência, preservando a implosão local e a mão com manga. O restante deste guia registra a versão histórica. Consulte [ScopeInteraction.md](ScopeInteraction.md) para parâmetros e evidências atuais.
+Após o ajuste de 08/12/2026, a implementação usa 1,75 s no ícone e 2,75 s no halo, configuráveis e sem clique; +5/+1 nas recompensas; halo baixado de 32 para 12 pixels de referência, preservando a implosão local e a mão com manga. O restante deste guia registra a versão histórica. Consulte [ScopeInteraction.md](ScopeInteraction.md) para parâmetros e evidências atuais.
 
 ## Animator e recompensas (histórico)
 

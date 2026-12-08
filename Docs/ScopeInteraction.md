@@ -14,8 +14,8 @@ Não foram alterados modelos, rig, Animator, clipes, materiais, câmera, quarto 
 
 | Configuração | Local | Inicial |
 |---|---|---:|
-| Permanência no ícone | RestInterfaceView / Menu Dwell Seconds | 2,5 s |
-| Permanência nos halos ativos | DwellSelector do RestActivityController / Dwell Seconds | 4 s |
+| Permanência no ícone | RestInterfaceView / Menu Dwell Seconds | 1,75 s |
+| Permanência nos halos ativos | DwellSelector do RestActivityController / Dwell Seconds | 2,75 s |
 | Intervalo automático | RestActivityController / Free Interval Seconds | mínimo 7 s |
 | Cor da barra ao completar a meta visual | RestInterfaceView / Completed Bar Color | verde suave RGBA (0,58; 0,80; 0,65; 1) |
 | Deslocamento vertical do halo de Dar patinha | GivePawActivity / Halo Vertical Offset, instância de runtime | 12 pixels de referência |
@@ -61,7 +61,7 @@ unity command script run --caller plugin --skill unity-pipeline --project-path C
 
 Executar uma etapa de cada vez e aguardar seu resultado. A etapa Progression usa primeiro o catálogo real, depois um catálogo sintético com as cinco definições habilitadas apenas em memória; isso testa a regra futura sem implementar nem simular atividades na sessão infantil. O catálogo original é restaurado no finally. Evidências brutas são gravadas em `Artifacts/ScopeInteraction` (ignorado no Git).
 
-## Resultado de Play Mode
+## Resultado de Play Mode — execução histórica de 07/12/2026
 
 **Aprovado para este incremento.** 38 verificações do fluxo de atividades, 40 da progressão e 4 da apresentação/reativação: **82 asserções aprovadas**. Quatro resoluções aprovadas adicionalmente: 1920×1080, 1280×720, 800×600 e 720×1280. Compilação concluída e Console final com **zero erros e zero avisos**, sem limpar o histórico.
 
@@ -90,3 +90,9 @@ Os testes foram executados no Editor com entrada sintética pela interface comum
 Falhas intermediárias do exportador JSON, observação antes do LateUpdate e rearme sintético após captura foram corrigidas no roteiro antes dos resultados finais. A cor inicial renderizava verde oliva por multiplicação com o sprite dourado; o ajuste final foi recompilado, teve a progressão repetida e foi inspecionado visualmente. A conexão caiu durante uma recarga de scripts, recuperou-se após a compilação e os testes seguintes confirmaram avanço real dos frames.
 
 Ao terminar: Play Mode encerrado, auto-tick desligado, preset da Game View restaurado, catálogo original restaurado, sem mudanças em ProjectSettings/Packages ou assets de animação. Evidências e ferramentas reproduzíveis acompanham a PR; artefatos intermediários permanecem locais.
+
+## Ajuste de permanência — 08/12/2026
+
+Por solicitação da usuária, o tempo do ícone passa de 2,5 para 1,75 s e o do halo passa de 4 para 2,75 s. Atualizados os padrões de código, a configuração da SampleScene e o roteiro reproduzível. Os resultados de 07/12 acima permanecem históricos e usam os tempos anteriores.
+
+Validação de 08/12 no Play Mode: 38 asserções aprovadas, incluindo duração independente, saída, perda de entrada, pausa/rearme, conclusão única, recompensas e intervalo automático. Medidos 1,794 s entre entrada no ícone e solicitação e 2,758 s de permanência para confirmar o halo. Evidência: [ScopeInteractionTiming20261208.json](Validation/ScopeInteractionTiming20261208.json). A suíte de progressão e as quatro resoluções de 07/12 não foram repetidas neste ajuste restrito a durações.

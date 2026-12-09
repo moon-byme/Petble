@@ -20,7 +20,7 @@ namespace Petble.Activities
         [SerializeField, Min(2)] private float reactionSeconds = 4;
         [SerializeField, Min(.2f)] private float expressionBlendSeconds = .75f;
         [SerializeField,Min(.2f)] private float rewardMomentSeconds=1.25f;
-        [SerializeField] private Vector2 reactionHandOffset=new Vector2(4,24);
+        [SerializeField] private Vector2 reactionHandOffset=new Vector2(-5,24);
         [SerializeField,Min(0)] private float strokeHeight=7;
         [SerializeField,Min(.6f)] private float strokePeriodSeconds=1.4f;
         private AffectionReactionPose reactionPose;

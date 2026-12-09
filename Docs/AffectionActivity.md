@@ -24,6 +24,7 @@ Terceira atividade do Petble, sobre a main `20e703b`. Reutiliza a entrada, perma
 | Ampliação da cauda no clipe | curva derivada de TailWag, com entrada gradual | até 1,35 |
 | Momento da recompensa | AffectionActivity / Reward Moment Seconds | 1,25 s após confirmar |
 | Mistura da expressão | AffectionActivity / Expression Blend Seconds | 0,75 s |
+| Deslocamento da mão na reação | AffectionActivity / Reaction Hand Offset | (-5; 24) unidades do Canvas |
 
 A contração é apenas visual: os raios reais não encolhem. A camada difusa tem opacidade 0,12. O centro acompanha a projeção da cabeça e respeita a área segura. A apresentação menor fica sobre a cabeça; a área de seleção continua ampla e independente do tamanho desenhado. Nenhum transform do cenário ou da câmera foi editado. Os parâmetros específicos da atividade estão na instância criada em runtime, como em Dar patinha; os tempos comuns ficam serializados na cena.
 
@@ -198,3 +199,11 @@ Por solicitação posterior, a mão durante a reação foi deslocada 8 unidades 
 ### Captura e regressão finais com o quarto reduzido
 
 Depois do deslocamento da mão e da remoção dos demais cômodos, Carinho passou novamente nas 37 verificações e Descanso/Dar patinha nas 39 verificações comuns. A última gravação substitui a anterior: **93 quadros reais em 11,435 s, todos com foco**, mão visível, cinco recompensas e retorno a Idle. Em 21 amostras durante a reação, deslocamento lateral zero, vertical 13,79 unidades e três inversões verticais. O contato horizontal capturado fica em 4 unidades relativas à cabeça, oito unidades à esquerda da revisão anterior. Capturas acima atualizadas. [Limpeza da cena e preservação do quarto](BedroomOnlyScene.md). Os 10 testes de bloqueio/cancelamento e a medição de orelhas desta revisão precederam a limpeza da cena e não foram repetidos depois dela.
+
+### Mais oito unidades à esquerda — 09/12/2026
+
+Atendendo à última sugestão da usuária, a mão durante o carinho recebe mais 8 unidades à esquerda: `Reaction Hand Offset` passa de (4; 24) para (-4; 24). Altura, gesto vertical, orientação, halo e demais atividades são preservados. Os resultados de 37/39 verificações acima pertencem à revisão anterior; este ajuste restrito de posição usa compilação, leitura do componente real e nova captura do fluxo completo.
+
+Ajuste fino seguinte: mais **1 unidade à esquerda**, resultando em `Reaction Hand Offset = (-5; 24)`. O valor foi confirmado no componente real em Play Mode, após compilação sem erros. A gravação geral anterior foi mantida: as novas tentativas completaram o fluxo, mas perderam o foco e não forneceram evidência visual suficiente da posição final.
+
+[Posição final lida no componente em Play Mode](Validation/AffectionHandPosition.json) · [Console do ajuste](Validation/AffectionHandPositionConsole.json). O gravador agora realiza saída/reentrada válidas se perder o rearme durante frames longos; não altera a validade de entrada nem o seletor de produção.

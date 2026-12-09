@@ -1,0 +1,17 @@
+{
+  "validation": "readback from actual Play Mode AffectionActivity via SerializedObject",
+  "reactionHandOffset": [
+    -5,
+    24
+  ],
+  "previousPublishedOffset": [
+    4,
+    24
+  ],
+  "additionalLeftShift": 9,
+  "lastRequestedIncrement": 1,
+  "compilationCompleted": true,
+  "componentReadbackFrame": 550,
+  "newFocusedRecordingValidated": false,
+  "previousRecordingPreserved": true
+}

@@ -97,13 +97,13 @@ public static class RecordAffectionActivity
             var icon=view.transform.Find("ShibiPanel/Activity-affection");var menu=icon.GetComponent<DwellSelector>();
             await Delay(.35f);await Until(()=>menu.IsArmed,"heart armed");
             recording=true;capture=CaptureFrames(folder);await Delay(.4f);
-            input.position=Center(icon);await Until(()=>affection.FollowsPointer,"heart request");
+            await Until(()=>{if(affection.FollowsPointer)return true;input.position=menu.IsSelecting&&menu.IsArmed?Center(icon):new Vector2(.97f,.08f);return false;},"heart request");
             input.position=new Vector2(.97f,.08f);
             await Until(()=>affection.Available&&rest.Selector.IsArmed,"halo ready");await Delay(1.2f);
             var canvas=view.GetComponent<Canvas>();
             affection.ProjectArea(Camera.main,canvas.scaleFactor,out var center,out _);
             input.position=new Vector2(center.x/Screen.width,center.y/Screen.height);
-            await Until(()=>progress.Model.Total==5,"reaction reward");input.position=new Vector2(.97f,.08f);
+            await Until(()=>{if(progress.Model.Total==5)return true;input.position=affection.FollowsPointer&&rest.Selector.IsArmed?new Vector2(center.x/Screen.width,center.y/Screen.height):new Vector2(.97f,.08f);return false;},"reaction reward");input.position=new Vector2(.97f,.08f);
             await Until(()=>!affection.IsActive&&view.DisplayedPaws==5,"complete reaction");await Delay(1);
             return new{frames=frames.Count,paws=progress.Model.Total};
         }

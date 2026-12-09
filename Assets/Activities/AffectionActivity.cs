@@ -19,10 +19,14 @@ namespace Petble.Activities
         [SerializeField] private Vector2 haloVisualRadii = new Vector2(34, 14);
         [SerializeField, Min(2)] private float reactionSeconds = 4;
         [SerializeField, Min(.2f)] private float expressionBlendSeconds = .75f;
-        [SerializeField,Range(1,1.5f)] private float tailMotionGain=1.35f;
+        [SerializeField,Min(.2f)] private float rewardMomentSeconds=1.25f;
         private AffectionReactionPose reactionPose;
-        private Transform[] reactionHeadBones,reactionTailBones;
-        private Quaternion[] baseHeadRotations,baseTailRotations;
+        private Transform[] reactionBones;
+        private Quaternion[] baseRotations;
+        private HandCursorVisual handVisual;
+        private Vector2 selectedAt;
+        private bool cancelled;
+        private float cancelledAt;
         private RestActivityController rest;
         private PetNeedsController needs;
         private DwellSelector selector;
@@ -44,6 +48,7 @@ namespace Petble.Activities
         public bool IsActive => phase != Phase.Idle;
         public bool FollowsPointer => phase == Phase.Request;
         public bool IsPaused => paused;
+        internal bool UsesHand => IsActive;
         public bool IsReady => isActiveAndEnabled && halo != null && head != null && pictogram != null && reactionPose != null;
         public bool Available => FollowsPointer && !paused && halo != null && halo.enabled;
 
@@ -60,17 +65,16 @@ namespace Petble.Activities
                 if(joint.name=="jaw_jnt.41")jaw=joint;
             }
             reactionPose=Resources.Load<AffectionReactionPose>("Affection/ReactionPose");
-            if(reactionPose==null||reactionPose.headBones==null||reactionPose.headBones.Length!=4||
-                reactionPose.tailReference==null||reactionPose.tailReference.Length!=7)return;
+            if(reactionPose==null||reactionPose.responseClip==null||reactionPose.animatedJoints==null)return;
             var joints=pose.Animator.GetComponentsInChildren<Transform>(true);
-            reactionHeadBones=ResolveBones(joints,reactionPose.headBones);
-            reactionTailBones=ResolveBones(joints,reactionPose.tailReference);
-            if(reactionHeadBones==null||reactionTailBones==null)return;
-            baseHeadRotations=new Quaternion[reactionHeadBones.Length];
-            baseTailRotations=new Quaternion[reactionTailBones.Length];
+            reactionBones=ResolveBones(joints,reactionPose.animatedJoints);
+            if(reactionBones==null||reactionBones.Length==0)return;
+            baseRotations=new Quaternion[reactionBones.Length];
             pictogram=Resources.Load<Sprite>("Affection/Pictogram");
             tailLayer=pose.Animator.GetLayerIndex("Tail");
             if(head==null||jaw==null||pictogram==null||tailLayer<0)return;
+            var palm=Resources.Load<Sprite>("GivePaw/OpenPalm");if(palm==null)return;
+            handVisual=new HandCursorVisual(canvas,"Affection",palm,true);view.Affection=this;
             ringSprite=CreateRing();
             glow=CreateImage("AffectionGlow",new Color(1,.75f,.28f,.12f));
             halo=CreateImage("AffectionHalo",new Color(1,.77f,.32f,.88f));
@@ -108,7 +112,7 @@ namespace Petble.Activities
         {
             if(!IsReady||IsActive||!rest.CanRequestGivePaw(fromMenu)||!selector.HasConfiguration||
                 !needs.TryRequest(PetNeedType.Affection,pictogram))return false;
-            phase=Phase.Request;completed=false;clock=haloClock=expressionWeight=0;stableFrames=0;
+            cancelled=false;phase=Phase.Request;completed=false;clock=haloClock=expressionWeight=0;stableFrames=0;
             attempt=Guid.NewGuid().ToString("N");requestOrigin=fromMenu?"child_initiated":origin??"automatic";
             selector.SetTarget(this);Record("request_presented");return true;
         }
@@ -134,7 +138,7 @@ namespace Petble.Activities
             }
             clock+=dt;
             expressionWeight=Mathf.MoveTowards(expressionWeight,phase==Phase.Reacting?1:0,dt/expressionBlendSeconds);
-            if(phase==Phase.Reacting&&clock>=expressionBlendSeconds&&expressionWeight>=.99f&&!completed)
+            if(phase==Phase.Reacting&&clock>=Mathf.Max(expressionBlendSeconds,rewardMomentSeconds)&&expressionWeight>=.99f&&!completed)
             {
                 // Credit after the response has visibly blended in, never on invitation/selection.
                 completed=true;
@@ -161,17 +165,12 @@ namespace Petble.Activities
                 progress.fillAmount=selector.Progress;
                 return;
             }
-            for(int i=0;i<reactionHeadBones.Length;i++)
-            {
-                baseHeadRotations[i]=reactionHeadBones[i].localRotation;
-                reactionHeadBones[i].localRotation=Quaternion.Slerp(baseHeadRotations[i],reactionPose.headBones[i].localRotation,expressionWeight);
-            }
-            float gain=Mathf.Lerp(1,tailMotionGain,expressionWeight);
-            for(int i=0;i<reactionTailBones.Length;i++)
-            {
-                baseTailRotations[i]=reactionTailBones[i].localRotation;
-                reactionTailBones[i].localRotation=Quaternion.SlerpUnclamped(reactionPose.tailReference[i].localRotation,baseTailRotations[i],gain);
-            }
+            for(int i=0;i<reactionBones.Length;i++)baseRotations[i]=reactionBones[i].localRotation;
+            float time=(cancelled?cancelledAt:clock)*reactionPose.responseClip.length/(reactionSeconds+expressionBlendSeconds);
+            reactionPose.responseClip.SampleAnimation(pose.Animator.gameObject,Mathf.Min(time,reactionPose.responseClip.length));
+            for(int i=0;i<reactionBones.Length;i++)
+                reactionBones[i].localRotation=Quaternion.Slerp(baseRotations[i],reactionBones[i].localRotation,expressionWeight);
+            if(handVisual.Hand.enabled)PlaceReactionHand();
             expressionApplied=true;
         }
         public bool ProjectArea(Camera camera,float scale,out Vector2 center,out Vector2 radii)
@@ -193,6 +192,7 @@ namespace Petble.Activities
             if(!FollowsPointer||paused)return;
             if(!pose.IsIdle){Cancel();return;}
             Record("selection_completed",seconds,sample:sample);needs.ClearNeed();HideHalo();
+            selectedAt=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height));
             clock=0;phase=Phase.Reacting;
             ownsTail=!pose.Animator.GetBool(TailWag);tailWeight=pose.Animator.GetLayerWeight(tailLayer);
             if(ownsTail){pose.Animator.SetLayerWeight(tailLayer,1);pose.Animator.SetBool(TailWag,true);}
@@ -209,7 +209,7 @@ namespace Petble.Activities
             if(!IsActive)return;
             SetPaused(false);selector.StopSelection("cancelled");Record("cancelled");
             if(phase==Phase.Request){Finish(false);return;}
-            phase=Phase.Returning;HideHalo();
+            cancelled=true;cancelledAt=clock;phase=Phase.Returning;HideHalo();
         }
         private void HideHalo(){if(halo!=null)halo.enabled=glow.enabled=progress.enabled=false;}
         private void Finish(bool atIdle)
@@ -218,31 +218,45 @@ namespace Petble.Activities
             if(ownsTail&&pose.Ready){pose.Animator.SetBool(TailWag,false);pose.Animator.SetLayerWeight(tailLayer,tailWeight);}
             ownsTail=false;
             if(needs.ActiveNeed==PetNeedType.Affection)needs.ClearNeed(true);
-            phase=Phase.Idle;HideHalo();selector.SetTarget(previousTarget);
+            phase=Phase.Idle;HideHalo();handVisual?.SetVisible(false);selector.SetTarget(previousTarget);
             if(atIdle&&completed)rest.BeginFreeInterval("affection",attempt,requestOrigin);
         }
         private void RestoreExpression()
         {
             if(!expressionApplied)return;
-            for(int i=0;i<reactionHeadBones.Length;i++)
-                if(reactionHeadBones[i]!=null)reactionHeadBones[i].localRotation=baseHeadRotations[i];
-            for(int i=0;i<reactionTailBones.Length;i++)
-                if(reactionTailBones[i]!=null)reactionTailBones[i].localRotation=baseTailRotations[i];
+            for(int i=0;i<reactionBones.Length;i++)
+                if(reactionBones[i]!=null)reactionBones[i].localRotation=baseRotations[i];
             expressionApplied=false;
         }
-        private static Transform[] ResolveBones(Transform[] joints,AffectionReactionPose.BonePose[] bones)
+        private static Transform[] ResolveBones(Transform[] joints,string[] bones)
         {
             var result=new Transform[bones.Length];
             for(int i=0;i<bones.Length;i++)
             {
-                foreach(var joint in joints)if(joint.name==bones[i].jointName){result[i]=joint;break;}
+                foreach(var joint in joints)if(joint.name==bones[i]){result[i]=joint;break;}
                 if(result[i]==null)return null;
             }
             return result;
         }
+        internal bool DrawPointer(bool valid,Vector2 screen,bool show)
+        {
+            if(handVisual==null)return false;
+            handVisual.SetVisible(show&&UsesHand&&(!FollowsPointer||valid));
+            if(!handVisual.Hand.enabled)return false;
+            if(FollowsPointer)handVisual.Place(screen,1);else PlaceReactionHand();
+            return true;
+        }
+        private void PlaceReactionHand()
+        {
+            Vector2 contact=(Vector2)view.ActivityCamera.WorldToScreenPoint(head.position)+new Vector2(12,24)*canvas.scaleFactor;
+            contact+=Vector2.right*(3*Mathf.Sin(clock*3))*canvas.scaleFactor;
+            float approach=Mathf.SmoothStep(0,1,Mathf.Clamp01(clock/.45f));
+            handVisual.Place(Vector2.Lerp(selectedAt,contact,approach),phase==Phase.Returning?expressionWeight:1);
+        }
         private void OnDisable(){if(IsActive)Finish(false);}
         private void OnDestroy()
         {
+            handVisual?.Dispose();
             if(selector!=null){selector.Entered-=OnEntered;selector.Exited-=OnExited;selector.Selected-=OnSelected;}
             foreach(var image in new[]{halo,glow,progress})if(image!=null)Destroy(image.gameObject);
             if(ringSprite!=null)Destroy(ringSprite);if(ringTexture!=null)Destroy(ringTexture);

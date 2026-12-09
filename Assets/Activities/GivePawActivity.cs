@@ -33,7 +33,7 @@ namespace Petble.Activities
         private Canvas canvas;
         private Sprite pictogram;
         private Image halo, hand, cuff;
-        private Texture2D cuffTexture;
+        private HandCursorVisual handVisual;
         private Phase phase;
         private string attempt;
         private Vector2 selectedAt;
@@ -72,10 +72,8 @@ namespace Petble.Activities
             halo = CreateImage("GivePawHalo", ui.ActivityHalo, HaloRadii * 2);
             halo.transform.SetAsFirstSibling();
             halo.color = new Color(1, .74f, .29f, 0);
-            hand = CreateImage("GivePawOpenPalm", handSprite, new Vector2(99, 57));
-            hand.rectTransform.pivot = new Vector2(.60f, .68f);
-            cuff = CreateImage("GivePawSleeveHem", CreateSleeveHem(), new Vector2(23, 28));
-            cuff.transform.SetSiblingIndex(hand.transform.GetSiblingIndex());
+            handVisual=new HandCursorVisual(canvas,"GivePaw",handSprite);
+            hand=handVisual.Hand;cuff=handVisual.Cuff;
             view.GivePaw = this;
             selector.Entered += OnEntered;
             selector.Exited += OnExited;
@@ -91,31 +89,6 @@ namespace Petble.Activities
             image.raycastTarget = false;
             image.enabled = false;
             return image;
-        }
-
-        private Sprite CreateSleeveHem()
-        {
-            const int size = 48;
-            cuffTexture = new Texture2D(size, size, TextureFormat.RGBA32, false)
-                { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-            var pixels = new Color32[size * size];
-            var shade = new Color32(48, 58, 76, 255);
-            var light = new Color32(83, 101, 120, 255);
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                float dx = Mathf.Max(0, Mathf.Abs(x - 23.5f) - 11.5f);
-                float dy = Mathf.Max(0, Mathf.Abs(y - 23.5f) - 11.5f);
-                float distance = Mathf.Sqrt(dx * dx + dy * dy);
-                Color color = Color.Lerp(shade, light, Mathf.Clamp01(y / 47f) * .9f);
-                float edgeAlpha = Mathf.Clamp01(11.5f - distance);
-                float wristFade = Mathf.SmoothStep(0, 1, x / 18f);
-                color.a = edgeAlpha * wristFade;
-                pixels[y * size + x] = color;
-            }
-            cuffTexture.SetPixels32(pixels);
-            cuffTexture.Apply(false, true);
-            return Sprite.Create(cuffTexture, new Rect(0, 0, size, size), Vector2.one * .5f);
         }
 
         public bool TryRequest()=>TryRequest(fromMenu:false,origin:"operator");
@@ -234,10 +207,7 @@ namespace Petble.Activities
 
         private void PlaceHand(Vector2 screen, float alpha)
         {
-            Place(hand, screen);
-            cuff.rectTransform.anchoredPosition = hand.rectTransform.anchoredPosition
-                + new Vector2(hand.rectTransform.rect.xMin + 3, hand.rectTransform.rect.yMin + 16);
-            cuff.color = hand.color = new Color(1, 1, 1, alpha);
+            handVisual.Place(screen,alpha);
         }
 
         private void Place(Image image, Vector2 screen)
@@ -319,12 +289,7 @@ namespace Petble.Activities
 
         private void OnDestroy()
         {
-            if (cuff != null)
-            {
-                Destroy(cuff.sprite);
-                Destroy(cuff.gameObject);
-            }
-            if (cuffTexture != null) Destroy(cuffTexture);
+            handVisual?.Dispose();
             if (selector != null)
             {
                 selector.Entered -= OnEntered;
@@ -332,7 +297,6 @@ namespace Petble.Activities
                 selector.Selected -= OnSelected;
             }
             if (halo != null) Destroy(halo.gameObject);
-            if (hand != null) Destroy(hand.gameObject);
         }
 
         private void Record(string name, float duration = 0, string reason = "", PointerSample? sample = null)

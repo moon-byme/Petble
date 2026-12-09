@@ -10,6 +10,9 @@ namespace Petble.Activities
             public string jointName;
             public Quaternion localRotation;
         }
+        public AnimationClip responseClip;
+        public string[] animatedJoints;
+        public float blinkSourceSeconds;
         public float sourceSeconds=.6f;
         public BonePose[] headBones;
         public BonePose[] tailReference;

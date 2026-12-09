@@ -74,9 +74,9 @@ public static class ValidateInvitationLock
             var data=Resources.Load<AffectionReactionPose>("Affection/ReactionPose");var joints=pose.Animator.GetComponentsInChildren<Transform>();
             await Awaitable.EndOfFrameAsync();
             var tailJoint=joints.Single(t=>t.name==data.tailReference[0].jointName);
-            var baseline=(Quaternion[])typeof(AffectionActivity).GetField("baseTailRotations",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(affection);
-            float native=Quaternion.Angle(data.tailReference[0].localRotation,baseline[0]);float actual=Quaternion.Angle(data.tailReference[0].localRotation,tailJoint.localRotation);
-            Check(native>.01f&&Mathf.Abs(actual/native-1.35f)<.03f,"Tail rotation amplitude follows configurable 1.35 gain",new{native,actual,gain=actual/native});
+            var first=tailJoint.localRotation;await Delay(.12f);await Awaitable.EndOfFrameAsync();
+            float moved=Quaternion.Angle(first,tailJoint.localRotation);
+            Check(data.responseClip!=null&&moved>.05f,"Authored tail motion advances during reaction",new{moved});
             var head=joints.Single(t=>t.name=="head_jnt.40");var before=head.localRotation;var tailBefore=tailJoint.localRotation;
             rest.Pause();await Delay(.4f);
             await Awaitable.EndOfFrameAsync();

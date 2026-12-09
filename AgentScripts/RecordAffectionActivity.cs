@@ -46,7 +46,7 @@ public static class RecordAffectionActivity
                     else received.TrySetResult(request.GetData<byte>().ToArray());
                 });
                 var raw=await received.Task;
-                frames.Add(new{file=name,seconds,frame=Time.frameCount});
+                frames.Add(new{file=name,seconds,frame=Time.frameCount,focused=Application.isFocused});
                 await Task.Run(()=>File.WriteAllBytes(path,ImageConversion.EncodeArrayToJPG(raw,
                     UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,(uint)width,(uint)height,0,88)));
                 await Task.Delay(15);
@@ -56,9 +56,12 @@ public static class RecordAffectionActivity
     }
     private static Vector2 Center(Transform transform)
     {var rt=(RectTransform)transform;Vector2 p=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));return new Vector2(p.x/Screen.width,p.y/Screen.height);}
+    public static async Task<object> Delayed(){await Task.Delay(5000);return await Run();}
     public static async Task<object> Run()
     {
         if(!Application.isPlaying)throw new Exception("Play Mode required");
+        var gameType=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+        if(gameType!=null)EditorWindow.GetWindow(gameType).Focus();
         const string folder="Artifacts/Affection/FramesJpeg";Directory.CreateDirectory(folder);frames.Clear();
         var router=UnityEngine.Object.FindAnyObjectByType<PointerInputRouter>();var input=new Pointer();router.SetSource(input);
         var rest=UnityEngine.Object.FindAnyObjectByType<RestActivityController>();var affection=UnityEngine.Object.FindAnyObjectByType<AffectionActivity>();

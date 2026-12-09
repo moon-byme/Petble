@@ -118,8 +118,14 @@ public static class ValidateAffectionActivity
             var reaction=Resources.Load<AffectionReactionPose>("Affection/ReactionPose");
             var joints=pose.Animator.GetComponentsInChildren<Transform>();
             await Awaitable.EndOfFrameAsync();
-            float error=reaction.headBones.Max(b=>Quaternion.Angle(joints.Single(t=>t.name==b.jointName).localRotation,b.localRotation));
-            Check(error<.1f,"Head, neck and jaw reach approved native head-up pose",new{error});
+            float difference=Quaternion.Angle(head.localRotation,reaction.headBones.Single(b=>b.jointName==head.name).localRotation);
+            Check(reaction.responseClip!=null&&reaction.responseClip.length==4.75f&&difference>5,
+                "Authored sequence replaces the previous stronger static head pose",new{difference});
+            var hand=view.transform.Find("AffectionOpenPalm").GetComponent<Image>();
+            var cuff=view.transform.Find("AffectionSleeveHem").GetComponent<Image>();
+            Check(hand.sprite==Resources.Load<Sprite>("GivePaw/OpenPalm")&&Quaternion.Angle(hand.transform.localRotation,Quaternion.Euler(0,0,180))<.1f&&
+                cuff.rectTransform.anchoredPosition.x>hand.rectTransform.anchoredPosition.x,
+                "Same approved palm is inverted with sleeve on the right");
             Check(!icon.Find("Pending").gameObject.activeSelf,"Affection exclamation removed after first completion");
             Check(!progress.Complete("affection",selected.attemptId),"Duplicate completion receipt rejected");
             await Capture("ReactionAndRewards");input.position=Outside;

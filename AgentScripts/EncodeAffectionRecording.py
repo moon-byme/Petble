@@ -31,6 +31,7 @@ subprocess.run([args.ffmpeg,'-y','-hide_banner','-loglevel','error','-safe','0',
     '-vf','vflip,format=yuv420p','-vsync','vfr','-c:v','libx264','-crf','20','-preset','fast','-movflags','+faststart',str(output)],check=True)
 metadata={'source':'real Unity Game View, synthetic pointer','width':960,'height':540,'frames':len(frames),
     'seconds':frames[-1]['seconds']-frames[0]['seconds'], 'interpolation':False,'audio':False,
-    'orientation':'GPU readback vertical inversion corrected during encoding'}
+    'orientation':'GPU readback vertical inversion corrected during encoding',
+    'focusedFrames':sum(1 for f in frames if f.get('focused') is True)}
 Path('Docs/Validation/AffectionRecording.json').write_text(json.dumps(metadata,indent=2),encoding='utf-8')
 print(json.dumps(metadata))

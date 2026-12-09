@@ -20,6 +20,8 @@ namespace Petble.Activities
         [SerializeField, Min(2)] private float reactionSeconds = 4;
         [SerializeField, Min(.2f)] private float expressionBlendSeconds = .75f;
         [SerializeField,Min(.2f)] private float rewardMomentSeconds=1.25f;
+        [SerializeField] private Vector2 strokeRadii=new Vector2(12,4);
+        [SerializeField,Min(.6f)] private float strokePeriodSeconds=1.25f;
         private AffectionReactionPose reactionPose;
         private Transform[] reactionBones;
         private Quaternion[] baseRotations;
@@ -73,8 +75,8 @@ namespace Petble.Activities
             pictogram=Resources.Load<Sprite>("Affection/Pictogram");
             tailLayer=pose.Animator.GetLayerIndex("Tail");
             if(head==null||jaw==null||pictogram==null||tailLayer<0)return;
-            var palm=Resources.Load<Sprite>("GivePaw/OpenPalm");if(palm==null)return;
-            handVisual=new HandCursorVisual(canvas,"Affection",palm,true);view.Affection=this;
+            var palm=Resources.Load<Sprite>("Affection/PettingHand");if(palm==null)return;
+            handVisual=new HandCursorVisual(canvas,"Affection",palm,true);handVisual.Hand.preserveAspect=true;view.Affection=this;
             ringSprite=CreateRing();
             glow=CreateImage("AffectionGlow",new Color(1,.75f,.28f,.12f));
             halo=CreateImage("AffectionHalo",new Color(1,.77f,.32f,.88f));
@@ -249,7 +251,11 @@ namespace Petble.Activities
         private void PlaceReactionHand()
         {
             Vector2 contact=(Vector2)view.ActivityCamera.WorldToScreenPoint(head.position)+new Vector2(12,24)*canvas.scaleFactor;
-            contact+=Vector2.right*(3*Mathf.Sin(clock*3))*canvas.scaleFactor;
+            float strokeTime=Mathf.Max(0,(cancelled?cancelledAt:clock)-.45f);
+            float strokePhase=strokeTime*Mathf.PI*2/Mathf.Max(.6f,strokePeriodSeconds);
+            float strokeWeight=Mathf.SmoothStep(0,1,Mathf.Clamp01(strokeTime/.35f))*expressionWeight;
+            var stroke=new Vector2(Mathf.Sin(strokePhase)*strokeRadii.x,Mathf.Sin(strokePhase*2)*strokeRadii.y);
+            contact+=stroke*strokeWeight*canvas.scaleFactor;
             float approach=Mathf.SmoothStep(0,1,Mathf.Clamp01(clock/.45f));
             handVisual.Place(Vector2.Lerp(selectedAt,contact,approach),phase==Phase.Returning?expressionWeight:1);
         }

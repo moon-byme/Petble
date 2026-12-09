@@ -2,10 +2,10 @@
   "source": "real Unity Game View, synthetic pointer",
   "width": 960,
   "height": 540,
-  "frames": 93,
-  "seconds": 11.588222899998073,
+  "frames": 103,
+  "seconds": 11.43060240000068,
   "interpolation": false,
   "audio": false,
   "orientation": "GPU readback vertical inversion corrected during encoding",
-  "focusedFrames": 93
+  "focusedFrames": 103
 }

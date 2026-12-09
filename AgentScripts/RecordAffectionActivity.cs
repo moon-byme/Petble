@@ -8,6 +8,7 @@ using Petble.Activities;
 using Petble.Interaction;
 using UnityEngine;
 using UnityEditor;
+using UnityEngine.UI;
 public static class RecordAffectionActivity
 {
     private sealed class Pointer:IInteractionPointerSource
@@ -31,6 +32,11 @@ public static class RecordAffectionActivity
         int width=960,height=Mathf.RoundToInt(960f*Screen.height/Screen.width);
         var small=new RenderTexture(width,height,0,RenderTextureFormat.ARGB32);
         full.Create();small.Create();
+        var view=UnityEngine.Object.FindAnyObjectByType<RestInterfaceView>();
+        var affection=UnityEngine.Object.FindAnyObjectByType<AffectionActivity>();
+        var hand=view.transform.Find("AffectionOpenPalm").GetComponent<Image>();
+        var head=UnityEngine.Object.FindAnyObjectByType<RestPoseController>().Animator.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="head_jnt.40");
+        double reactionStart=-1;
         try
         {
             while(recording)
@@ -38,6 +44,12 @@ public static class RecordAffectionActivity
                 await Awaitable.EndOfFrameAsync();
                 string name=$"frame-{index++:0000}.jpg";string path=folder+"/"+name;
                 double seconds=Time.realtimeSinceStartupAsDouble-start;
+                bool stroking=affection.IsActive&&!affection.FollowsPointer;
+                if(stroking&&reactionStart<0)reactionStart=Time.realtimeSinceStartupAsDouble;
+                double reactionAge=reactionStart<0?-1:Time.realtimeSinceStartupAsDouble-reactionStart;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)view.transform,Camera.main.WorldToScreenPoint(head.position),null,out var headLocal);
+                var handRelative=hand.rectTransform.anchoredPosition-headLocal;
+                bool handVisible=hand.enabled;int capturedFrame=Time.frameCount;bool focused=Application.isFocused;
                 ScreenCapture.CaptureScreenshotIntoRenderTexture(full);Graphics.Blit(full,small);
                 var received=new TaskCompletionSource<byte[]>();
                 UnityEngine.Rendering.AsyncGPUReadback.Request(small,0,TextureFormat.RGBA32,request=>
@@ -46,7 +58,7 @@ public static class RecordAffectionActivity
                     else received.TrySetResult(request.GetData<byte>().ToArray());
                 });
                 var raw=await received.Task;
-                frames.Add(new{file=name,seconds,frame=Time.frameCount,focused=Application.isFocused});
+                frames.Add(new{file=name,seconds,frame=capturedFrame,focused,stroking,reactionAge,handVisible,handRelativeX=handRelative.x,handRelativeY=handRelative.y});
                 await Task.Run(()=>File.WriteAllBytes(path,ImageConversion.EncodeArrayToJPG(raw,
                     UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,(uint)width,(uint)height,0,88)));
                 await Task.Delay(15);

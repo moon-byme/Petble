@@ -59,3 +59,7 @@ Compilação concluída e [Console final](Validation/RestMenuRecoveryConsole.jso
 ## Revalidação com bloqueio de balão e halo de 2 s
 
 A revisão posterior de [Carinho](AffectionActivity.md#revisão-de-convite-duração-e-reação--08122026) bloqueia ícones durante convites e reduz o halo compartilhado para 2 s. Os oito cenários foram repetidos por `ValidateRestMenuRecovery.All`, com aprovação. O resultado histórico acima usa a versão anterior; [as evidências atuais](AffectionActivity.md) estão identificadas por `AffectionRevisionRest-*`. O bloqueio termina quando Shibi está disponível e o balão desaparece; o intervalo automático não impede a iniciativa da criança.
+
+## Limpeza do anel após a confirmação — 09/12/2026
+
+A seleção dos ícones após Descanso continua sendo um fluxo separado da apresentação do progresso. A usuária confirmou o acesso recuperado, mas relatou o anel cheio depois de acordar. A [correção do progresso consumido](RestCursorProgress.md) zera elapsed ao confirmar e preserva completed, armed e a conservação de saída válida durante indisponibilidade. O roteiro de recuperação registra agora pausas de frame acima de 200 ms para distinguir invalidação deliberada da entrada de bloqueios de atividade.

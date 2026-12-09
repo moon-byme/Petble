@@ -123,9 +123,9 @@ public static class ValidateAffectionActivity
                 "Authored sequence replaces the previous stronger static head pose",new{difference});
             var hand=view.transform.Find("AffectionOpenPalm").GetComponent<Image>();
             var cuff=view.transform.Find("AffectionSleeveHem").GetComponent<Image>();
-            Check(hand.sprite==Resources.Load<Sprite>("GivePaw/OpenPalm")&&Quaternion.Angle(hand.transform.localRotation,Quaternion.Euler(0,0,180))<.1f&&
+            Check(hand.sprite==Resources.Load<Sprite>("Affection/PettingHand")&&Quaternion.Angle(hand.transform.localRotation,Quaternion.Euler(0,0,180))<.1f&&
                 cuff.rectTransform.anchoredPosition.x>hand.rectTransform.anchoredPosition.x,
-                "Same approved palm is inverted with sleeve on the right");
+                "Downward-facing petting hand keeps sleeve on the right");
             Check(!icon.Find("Pending").gameObject.activeSelf,"Affection exclamation removed after first completion");
             Check(!progress.Complete("affection",selected.attemptId),"Duplicate completion receipt rejected");
             await Capture("ReactionAndRewards");input.position=Outside;

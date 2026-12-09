@@ -32,7 +32,7 @@ Durante o intervalo automático, a criança pode iniciar uma atividade pelos íc
 
 Preservar balões, pictogramas existentes, acabamento dos cinco ícones, exclamação nas atividades não concluídas (desaparece após primeira conclusão), indicador de nível/patinhas na parte superior e ausência de retrato/nome vertical. Não restaurar contornos extras ou marcas de confirmação. Ícones de atividades ainda não implementadas não devem conceder recompensas nem simular conclusão.
 
-Cursor padrão: patinha virtual. Durante Carinho: reutilizar a mão de Dar patinha girada 180°, com manga à direita. Durante Dar patinha: mão humana de palma aberta, manga curta e transição gradual de transparência no punho. Ocultar seta nativa quando cursor personalizado estiver ativo, restaurando-a ao perder foco ou sair.
+Cursor padrão: patinha virtual. Durante Carinho: usar uma variação da mão de Dar patinha com palma voltada para baixo, dorso visível e manga à direita; após confirmar, movimento automático suave de carinho. Durante Dar patinha: mão humana de palma aberta, manga curta e transição gradual de transparência no punho. Ocultar seta nativa quando cursor personalizado estiver ativo, restaurando-a ao perder foco ou sair.
 
 O halo de Dar patinha deve ficar mais próximo da pata (mais baixo em relação à posição observada pela usuária). A contração suave já observada por ela deve ser preservada na versão que a contém; confirmar o código e a cena correspondentes. Não deixar o halo desaparecer durante a contração; brilho perceptível sem flashes. O efeito de orientação não deve reduzir a área real de seleção; manter o alvo alinhado e o progresso de permanência distinguível.
 

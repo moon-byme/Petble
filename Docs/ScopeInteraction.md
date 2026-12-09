@@ -114,3 +114,9 @@ Confirmação compartilhada dos halos: **2 s**. Solicitação nos ícones: **1,7
 ## Mão contextual em Carinho — 08/12/2026
 
 A solicitação posterior da usuária estende a mão humana contextual para Carinho: reutilizar a palma de Dar patinha girada 180°, com extremidade da manga à direita. O cursor de patinha retorna ao terminar. A fonte de entrada, progresso e seleção continuam compartilhados; não há gesto adicional nem clique. Permanências de 1,75/2 s, bloqueio de convites, recibos e intervalo automático são preservados. [Nova animação e validação](AffectionActivity.md).
+
+## Progresso consumido e mão voltada para baixo — 09/12/2026
+
+O seletor comum zera o progresso ao consumir a confirmação e entrega a duração completa ao callback. O latch de conclusão continua impedindo duplicação. Isso corrige o anel cheio após Descanso sem mudar a disponibilidade dos ícones; [reprodução antes/depois](RestCursorProgress.md).
+
+Carinho passa a usar uma variação da mão original com palma para baixo, dorso visível e manga à direita. O movimento de carinho em zigue-zague suave é automático após confirmar e congela na pausa. Mantidos 1,75 s no ícone, 2 s no halo e a região real fixa. [Asset, prompt e validação](AffectionActivity.md).

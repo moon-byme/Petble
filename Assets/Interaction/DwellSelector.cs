@@ -91,8 +91,9 @@ namespace Petble.Interaction
             if(!inside) { inside=true;elapsed=0;Entered?.Invoke(sample);return; }
             elapsed+=Time.unscaledDeltaTime;
             if(elapsed<Mathf.Max(.2f,dwellSeconds))return;
-            completed=true;active=false;inside=false;
-            Selected?.Invoke(sample,elapsed); // Latch before callbacks prevents duplicate selection.
+            float confirmedSeconds=elapsed;
+            completed=true;active=false;inside=false;elapsed=0;
+            Selected?.Invoke(sample,confirmedSeconds); // Latch before callbacks prevents duplicate selection.
         }
     }
 }

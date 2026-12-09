@@ -17,7 +17,13 @@ public static class ValidateRestMenuRecovery
     private sealed class Pointer:IInteractionPointerSource
     {
         public Vector2 position=Outside;public bool valid=true;
-        public PointerSample ReadSample()=>new PointerSample(position,Time.realtimeSinceStartupAsDouble,valid,PointerDataKind.SyntheticTest,"rest-menu-recovery");
+        public int slowFrames;private int lastSlowFrame=-1;public float maximumDelta;
+        public PointerSample ReadSample()
+        {
+            maximumDelta=Mathf.Max(maximumDelta,Time.unscaledDeltaTime);
+            if(Time.unscaledDeltaTime>.2f&&lastSlowFrame!=Time.frameCount){lastSlowFrame=Time.frameCount;slowFrames++;}
+            return new PointerSample(position,Time.realtimeSinceStartupAsDouble,valid,PointerDataKind.SyntheticTest,"rest-menu-recovery");
+        }
     }
     private static async Task Until(Func<bool> condition,string reason,float seconds=35)
     {
@@ -56,12 +62,18 @@ public static class ValidateRestMenuRecovery
             await Until(()=>pose.IsIdle&&!paw.IsActive&&!affection.IsActive,"initial Idle");progress.ResetSession();await Delay(.4f);
             for(int trial=0;trial<2;trial++)
             {
+                int gapsBefore=input.slowFrames;
                 var restIcon=row.Find("Activity-rest");var restMenu=restIcon.GetComponent<DwellSelector>();
-                input.position=Outside;await Until(()=>restMenu.IsArmed,"rest menu rearm");input.position=Center(restIcon);
-                await Until(()=>rest.State==RestActivityState.AwaitingSelection,"rest request");input.position=Outside;
+                input.position=Outside;await Until(()=>restMenu.IsArmed,"rest menu rearm");
+                await Until(()=>{if(rest.State==RestActivityState.AwaitingSelection)return true;input.position=restMenu.IsSelecting&&restMenu.IsArmed?Center(restIcon):Outside;return false;},"rest request");input.position=Outside;
                 await Until(()=>rest.Selector.IsSelecting&&rest.Selector.IsArmed,"rest target rearm");
-                target.ProjectArea(Camera.main,canvas.scaleFactor,out var c,out _);input.position=new Vector2(c.x/Screen.width,c.y/Screen.height);
-                await Until(()=>rest.State==RestActivityState.Resting,"settled rest");
+                await Until(()=>
+                {
+                    if(rest.State==RestActivityState.Resting)return true;
+                    if(!rest.Selector.IsSelecting||!rest.Selector.IsArmed)input.position=Outside;
+                    else if(target.ProjectArea(Camera.main,canvas.scaleFactor,out var c,out _))input.position=new Vector2(c.x/Screen.width,c.y/Screen.height);
+                    return false;
+                },"settled rest");
                 var otherIcon=row.Find(trial==0?"Activity-affection":"Activity-give-paw");var menu=otherIcon.GetComponent<DwellSelector>();
                 input.position=holdIcon?Center(otherIcon):Outside;
                 await Delay(.3f);
@@ -97,13 +109,20 @@ public static class ValidateRestMenuRecovery
                 double secondsAfterIdle=requestTime-ended.monotonicSeconds;
                 allRequested &= requested==(interruption=="none") && afterExit && remaining>0 &&
                     progress.Model.Total==(trial==0?5:6) && busyBlocked && interruptionResets && secondsAfterIdle>=view.MenuDwellSeconds;
-                result.Add(new{trial,holdIcon,interruption,busyBlocked,interruptionResets,secondsAfterIdle,restState=rest.State.ToString(),pose.IsIdle,armedAtWake,canMenu,requested,afterExit,remaining,
+                result.Add(new{trial,holdIcon,interruption,slowFrames=input.slowFrames-gapsBefore,input.maximumDelta,busyBlocked,interruptionResets,secondsAfterIdle,restState=rest.State.ToString(),pose.IsIdle,armedAtWake,canMenu,requested,afterExit,remaining,
                     total=progress.Model.Total,need=needs.ActiveNeed.ToString(),menuProgress=menu.Progress});
                 File.WriteAllText(Folder+"/"+suffix+".json",JsonConvert.SerializeObject(result,Formatting.Indented));
                 if(affection.IsActive)affection.Cancel();if(paw.IsActive)paw.Cancel();input.position=Outside;await Delay(.2f);
             }
             if(!allRequested)throw new Exception("Menus failed to recover immediately after natural Rest, or rewards/cooldown changed");
             return new{passed=result.Count,holdIcon,results=result};
+        }
+        catch(Exception error)
+        {
+            var menu=row.Find("Activity-rest").GetComponent<DwellSelector>();
+            File.WriteAllText(Folder+"/failure.json",JsonConvert.SerializeObject(new{error=error.Message,state=rest.State.ToString(),need=needs.ActiveNeed?.ToString(),bubbleRequested=needs.ThoughtBubble.IsRequested,opacity=needs.ThoughtBubble.Opacity,
+                pawActive=paw.IsActive,affectionActive=affection.IsActive,pose.IsIdle,menuActive=menu.IsSelecting,menuArmed=menu.IsArmed,progress=menu.Progress,input.slowFrames,input.maximumDelta},Formatting.Indented));
+            throw;
         }
         finally{router.SetSource(null);if(affection.IsActive)affection.Cancel();if(paw.IsActive)paw.Cancel();}
     }

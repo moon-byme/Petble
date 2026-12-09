@@ -68,7 +68,14 @@ public static class RecordAffectionActivity
     }
     private static Vector2 Center(Transform transform)
     {var rt=(RectTransform)transform;Vector2 p=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));return new Vector2(p.x/Screen.width,p.y/Screen.height);}
-    public static async Task<object> Delayed(){await Task.Delay(5000);return await Run();}
+    public static async Task<object> Delayed()
+    {
+        await Task.Delay(5000);
+        var gameType=typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView");
+        if(gameType!=null)EditorWindow.GetWindow(gameType).Focus();
+        await Until(()=>Application.isFocused,"real Game View focus before capture",60);
+        return await Run();
+    }
     public static async Task<object> Run()
     {
         if(!Application.isPlaying)throw new Exception("Play Mode required");

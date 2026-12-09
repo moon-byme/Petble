@@ -9,8 +9,8 @@ def turns(values):
  signs=[s for s in signs if s];return sum(a!=b for a,b in zip(signs,signs[1:]))
 result={'source':'real Game View hand position relative to head; synthetic input',
  'samples':len(samples),'focusedFrames':sum(f.get('focused') is True for f in frames),'frames':len(frames),
- 'horizontalSpan':max(xs)-min(xs) if xs else 0,'verticalSpan':max(ys)-min(ys) if ys else 0,'horizontalTurns':turns(xs)}
-result['passed']=len(samples)>=8 and result['horizontalSpan']>18 and result['verticalSpan']>5 and result['horizontalTurns']>=2
+ 'horizontalSpan':max(xs)-min(xs) if xs else 0,'verticalSpan':max(ys)-min(ys) if ys else 0,'horizontalTurns':turns(xs),'verticalTurns':turns(ys)}
+result['passed']=len(samples)>=8 and result['horizontalSpan']<1 and result['verticalSpan']>10 and result['verticalTurns']>=2
 Path('Artifacts/PettingPolish').mkdir(parents=True,exist_ok=True)
 Path('Artifacts/PettingPolish/motion.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
 print(json.dumps(result))

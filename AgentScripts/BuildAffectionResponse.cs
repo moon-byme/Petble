@@ -9,6 +9,11 @@ using Petble.Activities;
 public static class BuildAffectionResponse
 {
     private static float Ease(float time,float start,float end)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(start,end,time));
+    private static void RotateInHeadSpace(Transform bone,Transform head,Vector3 axis,float degrees)
+    {
+        Vector3 parentAxis=bone.parent.InverseTransformDirection(head.TransformDirection(axis));
+        bone.localRotation=Quaternion.AngleAxis(degrees,parentAxis)*bone.localRotation;
+    }
     public static object Run()
     {
         if(Application.isPlaying)throw new Exception("Edit Mode required");
@@ -34,7 +39,7 @@ public static class BuildAffectionResponse
             source.SampleAnimation(copy,blinkTime);var closed=lids.Select(t=>t.localRotation).ToArray();
             string[] headNames=data.headBones.Select(b=>b.jointName).ToArray();
             var heads=headNames.Select(n=>all.Single(t=>t.name==n)).ToArray();
-            var ears=new[]{"L_ear_base_jnt.66","R_ear_base_jnt.64"}.Select(n=>all.Single(t=>t.name==n)).ToArray();
+            var ears=new[]{"L_ear_base_jnt.66","R_ear_base_jnt.64","L_ear_tip_jnt.67","R_ear_tip_jnt.65"}.Select(n=>all.Single(t=>t.name==n)).ToArray();
             var tails=data.tailReference.Select(b=>all.Single(t=>t.name==b.jointName)).ToArray();
             var joints=heads.Concat(ears).Concat(lids).Concat(tails).ToArray();
             var curves=joints.Select(t=>new[]{new AnimationCurve(),new AnimationCurve(),new AnimationCurve(),new AnimationCurve()}).ToArray();
@@ -51,8 +56,14 @@ public static class BuildAffectionResponse
                     heads[j].localRotation=Quaternion.Slerp(native[j],data.headBones[j].localRotation,.34f*lift);
                 // Small roll to the left of the displayed head; no body/root motion.
                 heads[2].localRotation=Quaternion.AngleAxis(4*receive,Vector3.forward)*heads[2].localRotation;
-                ears[0].localRotation=Quaternion.AngleAxis(13*receive,Vector3.forward)*ears[0].localRotation;
-                ears[1].localRotation=Quaternion.AngleAxis(-13*receive,Vector3.forward)*ears[1].localRotation;
+                for(int side=0;side<2;side++)
+                {
+                    float sign=side==0?1:-1;
+                    RotateInHeadSpace(ears[side],heads[2],Vector3.forward,sign*22*receive);
+                    RotateInHeadSpace(ears[side],heads[2],Vector3.right,-12*receive);
+                    RotateInHeadSpace(ears[side+2],heads[2],Vector3.forward,sign*18*receive);
+                    RotateInHeadSpace(ears[side+2],heads[2],Vector3.right,-15*receive);
+                }
                 float blink=.22f*Mathf.Exp(-Mathf.Pow((t-2.05f)/.28f,2));
                 float softness=(.5f+blink)*receive;
                 for(int j=0;j<lids.Length;j++)lids[j].localRotation=Quaternion.Slerp(native[heads.Length+ears.Length+j],closed[j],softness);
@@ -70,7 +81,7 @@ public static class BuildAffectionResponse
             const string path="Assets/Resources/Affection/Response.anim";
             var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>(path);bool create=clip==null;
             if(create)clip=new AnimationClip();else clip.ClearCurves();
-            clip.name="AffectionResponse";clip.frameRate=30;clip.wrapMode=WrapMode.ClampForever;
+            clip.name="Response";clip.frameRate=30;clip.wrapMode=WrapMode.ClampForever;
             for(int j=0;j<joints.Length;j++)for(int axis=0;axis<4;axis++)
             {
                 var curve=curves[j][axis];

@@ -130,3 +130,11 @@ Critérios mínimos de aceitação do primeiro incremento: alvo acessível, prog
 - Recompensa pode ocorrer durante a atividade no momento visual adequado; activity_ended é separado e inicia o intervalo automático somente ao retornar a Idle estável. Solicitações pela criança podem ocorrer durante esse intervalo se o cachorro estiver disponível.
 - Não confundir requisito vigente com implementação atual. Consultar [escopo e critérios de aceitação](Docs/Scope.md); documentos de implementação e relatórios históricos registram versões anteriores.
 - Não alterar cenário, câmera, modelos ou animações aprovadas sem autorização. Commit e PR para revisão; não realizar merge automático.
+
+### Refinamento de Carinho — 09/12/2026
+
+A orientação solicitada posteriormente mantém a mão dorsal com dedos voltados para baixo e manga à direita, usando espelhamento horizontal e inclinação em vez da rotação de 180°. Após confirmar, o gesto automático é somente vertical, suave, sem exigir movimento adicional da criança. Articular bases e pontas existentes das orelhas para relaxamento discreto, restaurando o Idle e preservando rig e clipes originais. [Detalhes e evidências](Docs/AffectionActivity.md).
+
+### Cena somente com o quarto — 09/12/2026
+
+A usuária autorizou retirar os outros cômodos da instância da casa na SampleScene. Preservar integralmente o quarto aprovado, câmera, Shibi, meshes e materiais compartilhados. A fonte GLB permanece reutilizável; não confundir a limpeza das instâncias da cena com recorte ou exclusão do asset fonte. [Implementação e evidências](Docs/BedroomOnlyScene.md).

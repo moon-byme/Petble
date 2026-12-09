@@ -107,6 +107,6 @@ O clipe bruto permanece com 1,458 s e curvas intactas. No Animator, Enter usa ve
 
 ## Clipe próprio de Carinho — 08/12/2026
 
-`Assets/Resources/Affection/Response.anim`: 4,75 s, 30 fps de autoria, 145 amostras e 68 curvas de rotação sobre 17 juntas (pescoço, cabeça, mandíbula, bases das orelhas, bases das pálpebras e cauda). Reaproveita o material existente e cria a sequência de elevação discreta, inclinação para a esquerda, orelhas relaxadas, fechadinha dos olhos, cauda e retorno. A pose facial fechada foi localizada na fonte aos 1,416667 s; a pose de cabeça aos 0,6 s é usada parcialmente. Não altera as curvas originais.
+`Assets/Resources/Affection/Response.anim`: 4,75 s, 30 fps de autoria, 145 amostras e 76 curvas de rotação sobre 19 juntas (pescoço, cabeça, mandíbula, bases e pontas das orelhas, bases das pálpebras e cauda). Reaproveita o material existente e cria a sequência de elevação discreta, inclinação para a esquerda, orelhas relaxadas, fechadinha dos olhos, cauda e retorno. A pose facial fechada foi localizada na fonte aos 1,416667 s; a pose de cabeça aos 0,6 s é usada parcialmente. Não altera as curvas originais.
 
 A atividade amostra o clipe em LateUpdate e mistura/restaura apenas suas juntas. Animator, máscaras, rig e modelo permanecem preservados. Recompensas e conclusão continuam no sistema comum, sem Animation Events. Autoria: `AgentScripts/BuildAffectionResponse.cs`; validação do movimento: `AgentScripts/ValidateAffectionResponse.cs`. [Configuração, evidências e gravação](AffectionActivity.md).

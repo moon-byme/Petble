@@ -1,0 +1,11 @@
+{
+  "source": "real Game View hand position relative to head; synthetic input",
+  "samples": 21,
+  "focusedFrames": 93,
+  "frames": 93,
+  "horizontalSpan": 0.0,
+  "verticalSpan": 13.791320800000001,
+  "horizontalTurns": 0,
+  "verticalTurns": 3,
+  "passed": true
+}

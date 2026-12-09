@@ -1,0 +1,2846 @@
+{
+  "scene": "Assets/Scenes/SampleScene.unity",
+  "dirtyBefore": false,
+  "dirtyAfter": false,
+  "renderers": [
+    {
+      "name": "Mesh_0",
+      "active": true,
+      "mesh": "Mesh_0",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 10000,
+      "inside": 10000,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -327.790771,
+          -121.2646,
+          -279.030334
+        ],
+        "max": [
+          -270.009216,
+          -106.3354,
+          -227.369659
+        ]
+      },
+      "materials": [
+        {
+          "name": "Material_0",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_2",
+      "active": true,
+      "mesh": "Object_0",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 18,
+      "inside": 0,
+      "cross": 0,
+      "outside": 18,
+      "bounds": {
+        "min": [
+          23.5518,
+          -85.77825,
+          102.552032
+        ],
+        "max": [
+          26.9611015,
+          -85.45286,
+          106.432022
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_12",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_4",
+      "active": true,
+      "mesh": "Object_2",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 16,
+      "inside": 0,
+      "cross": 0,
+      "outside": 16,
+      "bounds": {
+        "min": [
+          -147.737,
+          -118.433029,
+          -145.877991
+        ],
+        "max": [
+          -145.496,
+          -11.0646172,
+          -87.92865
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_31",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_5",
+      "active": true,
+      "mesh": "Object_3",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 40,
+      "inside": 0,
+      "cross": 0,
+      "outside": 40,
+      "bounds": {
+        "min": [
+          72.51471,
+          -26.2515678,
+          89.12049
+        ],
+        "max": [
+          131.113,
+          2.98972034,
+          115.458
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_33",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_6",
+      "active": true,
+      "mesh": "Object_4",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 2,
+      "inside": 0,
+      "cross": 0,
+      "outside": 2,
+      "bounds": {
+        "min": [
+          -133.36,
+          -116.588135,
+          -397.64093
+        ],
+        "max": [
+          94.2242,
+          -116.588043,
+          -146.759949
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_32",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_7",
+      "active": true,
+      "mesh": "Object_5",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 30,
+      "inside": 0,
+      "cross": 0,
+      "outside": 30,
+      "bounds": {
+        "min": [
+          18.5047,
+          -86.53806,
+          85.97443
+        ],
+        "max": [
+          79.6576,
+          -80.19265,
+          114.96402
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_40",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_8",
+      "active": true,
+      "mesh": "Object_6",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 2,
+      "inside": 0,
+      "cross": 0,
+      "outside": 2,
+      "bounds": {
+        "min": [
+          -145.096,
+          -117.120148,
+          -422.762878
+        ],
+        "max": [
+          155.494,
+          -117.119949,
+          114.94104
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_43",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_9",
+      "active": true,
+      "mesh": "Object_7",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 36,
+      "inside": 0,
+      "cross": 0,
+      "outside": 36,
+      "bounds": {
+        "min": [
+          6.60726929,
+          -117.568954,
+          84.3355255
+        ],
+        "max": [
+          80.1994,
+          -80.38545,
+          115.011032
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_41",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_10",
+      "active": true,
+      "mesh": "Object_8",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 92,
+      "inside": 0,
+      "cross": 0,
+      "outside": 92,
+      "bounds": {
+        "min": [
+          -87.5975,
+          -82.50531,
+          -55.65777
+        ],
+        "max": [
+          -69.59549,
+          -69.29181,
+          -33.48697
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_47",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_11",
+      "active": true,
+      "mesh": "Object_9",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 2,
+      "inside": 0,
+      "cross": 0,
+      "outside": 2,
+      "bounds": {
+        "min": [
+          -146.966,
+          -116.875046,
+          -133.289978
+        ],
+        "max": [
+          -146.966,
+          -13.042942,
+          -118.590958
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_48",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_13",
+      "active": true,
+      "mesh": "Object_11",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 5,
+      "inside": 5,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -593.465,
+          -122.390091,
+          -290.570923
+        ],
+        "max": [
+          -160.549988,
+          -122.389984,
+          18.31514
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_70",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_14",
+      "active": true,
+      "mesh": "Object_12",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 18,
+      "inside": 18,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -211.371,
+          -121.898094,
+          -287.722961
+        ],
+        "max": [
+          -164.834991,
+          -23.4318924,
+          -263.4909
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_80",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_15",
+      "active": true,
+      "mesh": "Object_13",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 56,
+      "inside": 56,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -487.194,
+          -104.49601,
+          -41.92646
+        ],
+        "max": [
+          -397.946,
+          -103.972984,
+          10.0363359
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_87",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_16",
+      "active": true,
+      "mesh": "Object_14",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 2,
+      "inside": 0,
+      "cross": 0,
+      "outside": 2,
+      "bounds": {
+        "min": [
+          -52.4018,
+          -115.687111,
+          -336.721924
+        ],
+        "max": [
+          46.3742027,
+          -115.68705,
+          -185.82196
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_9",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_17",
+      "active": true,
+      "mesh": "Object_15",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 165,
+      "inside": 0,
+      "cross": 0,
+      "outside": 165,
+      "bounds": {
+        "min": [
+          -145.562,
+          -118.467148,
+          -422.255951
+        ],
+        "max": [
+          154.820023,
+          4.079525,
+          117.97403
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_18",
+      "active": true,
+      "mesh": "Object_16",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 104,
+      "inside": 0,
+      "cross": 2,
+      "outside": 102,
+      "bounds": {
+        "min": [
+          -197.409,
+          -142.603149,
+          -467.9049
+        ],
+        "max": [
+          167.988,
+          13.8681488,
+          117.039047
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_1",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_19",
+      "active": true,
+      "mesh": "Object_17",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 152,
+      "inside": 0,
+      "cross": 0,
+      "outside": 152,
+      "bounds": {
+        "min": [
+          -48.8715,
+          -79.39416,
+          86.45442
+        ],
+        "max": [
+          -1.09375,
+          -73.8424454,
+          111.948029
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_10",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_20",
+      "active": true,
+      "mesh": "Object_18",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 80,
+      "inside": 80,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -458.91,
+          -122.390991,
+          -4.47578
+        ],
+        "max": [
+          -234.365021,
+          -53.38669,
+          19.1948414
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_101",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_21",
+      "active": true,
+      "mesh": "Object_19",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 120,
+      "inside": 120,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -375.278,
+          -66.5347,
+          -289.197937
+        ],
+        "max": [
+          -293.128967,
+          -34.9776,
+          -287.619934
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_102",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_22",
+      "active": true,
+      "mesh": "Object_20",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 20,
+      "inside": 20,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -399.782,
+          -3.23292947,
+          -166.868988
+        ],
+        "max": [
+          -343.679,
+          0.113400459,
+          -110.765991
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_123",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_23",
+      "active": true,
+      "mesh": "Object_21",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 60,
+      "inside": 0,
+      "cross": 0,
+      "outside": 60,
+      "bounds": {
+        "min": [
+          87.00171,
+          -116.198135,
+          -411.006958
+        ],
+        "max": [
+          147.591,
+          -74.86577,
+          85.8886261
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_13",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_25",
+      "active": true,
+      "mesh": "Object_23",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 16,
+      "inside": 16,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -349.222,
+          -122.923,
+          -8.89648
+        ],
+        "max": [
+          -254.495,
+          -81.97579,
+          16.029644
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_107",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_26",
+      "active": true,
+      "mesh": "Object_24",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 17,
+      "inside": 0,
+      "cross": 0,
+      "outside": 17,
+      "bounds": {
+        "min": [
+          -118.30899,
+          -57.57167,
+          77.90001
+        ],
+        "max": [
+          -111.961,
+          -47.33187,
+          78.3134155
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_11",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_27",
+      "active": true,
+      "mesh": "Object_25",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 144,
+      "inside": 0,
+      "cross": 0,
+      "outside": 144,
+      "bounds": {
+        "min": [
+          -147.551,
+          -118.590134,
+          -424.500946
+        ],
+        "max": [
+          157.524017,
+          3.70393,
+          137.031036
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_18",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_28",
+      "active": true,
+      "mesh": "Object_26",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 170,
+      "inside": 0,
+      "cross": 0,
+      "outside": 170,
+      "bounds": {
+        "min": [
+          149.938,
+          -114.980125,
+          -359.384949
+        ],
+        "max": [
+          154.891,
+          -22.8937,
+          -4.921509
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_19",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_29",
+      "active": true,
+      "mesh": "Object_27",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 53,
+      "inside": 0,
+      "cross": 0,
+      "outside": 53,
+      "bounds": {
+        "min": [
+          -145.83,
+          -118.128143,
+          -422.763
+        ],
+        "max": [
+          155.494,
+          2.95632553,
+          114.942032
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_14",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_30",
+      "active": true,
+      "mesh": "Object_28",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 48,
+      "inside": 0,
+      "cross": 0,
+      "outside": 48,
+      "bounds": {
+        "min": [
+          -145.726013,
+          -74.1166458,
+          -143.977951
+        ],
+        "max": [
+          -142.672,
+          -68.968544,
+          -139.061935
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_15",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_31",
+      "active": true,
+      "mesh": "Object_29",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 162,
+      "inside": 0,
+      "cross": 0,
+      "outside": 162,
+      "bounds": {
+        "min": [
+          -50.4743,
+          -117.350113,
+          -359.997955
+        ],
+        "max": [
+          156.638,
+          -23.4554443,
+          137.625031
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_16",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_32",
+      "active": true,
+      "mesh": "Object_30",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 582,
+      "inside": 0,
+      "cross": 0,
+      "outside": 582,
+      "bounds": {
+        "min": [
+          -144.412,
+          -116.413139,
+          -421.211945
+        ],
+        "max": [
+          145.53801,
+          -35.26847,
+          72.32526
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_17",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_33",
+      "active": true,
+      "mesh": "Object_31",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 70,
+      "inside": 0,
+      "cross": 0,
+      "outside": 70,
+      "bounds": {
+        "min": [
+          -144.21,
+          -117.455017,
+          -54.90269
+        ],
+        "max": [
+          -88.68761,
+          -10.3284111,
+          -32.4983559
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_20",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_34",
+      "active": true,
+      "mesh": "Object_32",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 8,
+      "inside": 0,
+      "cross": 0,
+      "outside": 8,
+      "bounds": {
+        "min": [
+          -144.007,
+          -74.090744,
+          -422.01593
+        ],
+        "max": [
+          104.147995,
+          -10.3874588,
+          -175.93895
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_21",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_35",
+      "active": true,
+      "mesh": "Object_33",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 20,
+      "inside": 0,
+      "cross": 0,
+      "outside": 20,
+      "bounds": {
+        "min": [
+          -145.335,
+          -116.65004,
+          -145.969971
+        ],
+        "max": [
+          1.90605164,
+          -50.60316,
+          114.44503
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_2",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_36",
+      "active": true,
+      "mesh": "Object_34",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 143,
+      "inside": 0,
+      "cross": 0,
+      "outside": 143,
+      "bounds": {
+        "min": [
+          -144.495,
+          -117.284134,
+          -421.926971
+        ],
+        "max": [
+          148.97998,
+          3.52122116,
+          115.401031
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_23",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_37",
+      "active": true,
+      "mesh": "Object_35",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 372,
+      "inside": 0,
+      "cross": 0,
+      "outside": 372,
+      "bounds": {
+        "min": [
+          -12.387701,
+          -116.515106,
+          -324.651947
+        ],
+        "max": [
+          50.6269,
+          -81.99046,
+          -194.43692
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_27",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_38",
+      "active": true,
+      "mesh": "Object_36",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 134,
+      "inside": 0,
+      "cross": 0,
+      "outside": 134,
+      "bounds": {
+        "min": [
+          -88.366,
+          -118.405014,
+          -56.1219673
+        ],
+        "max": [
+          136.499,
+          -81.93376,
+          83.96974
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_28",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_39",
+      "active": true,
+      "mesh": "Object_37",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 202,
+      "inside": 0,
+      "cross": 0,
+      "outside": 202,
+      "bounds": {
+        "min": [
+          -145.231,
+          -95.41081,
+          -334.722961
+        ],
+        "max": [
+          156.752,
+          -2.00323868,
+          -47.723175
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_22",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_40",
+      "active": true,
+      "mesh": "Object_38",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 42,
+      "inside": 0,
+      "cross": 0,
+      "outside": 42,
+      "bounds": {
+        "min": [
+          83.5276947,
+          -113.841972,
+          83.35001
+        ],
+        "max": [
+          127.476,
+          -70.64846,
+          102.993019
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_24",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_41",
+      "active": true,
+      "mesh": "Object_39",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 100,
+      "inside": 0,
+      "cross": 0,
+      "outside": 100,
+      "bounds": {
+        "min": [
+          -145.808,
+          -117.307144,
+          -422.935944
+        ],
+        "max": [
+          155.743,
+          3.31932449,
+          115.565033
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_25",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_42",
+      "active": true,
+      "mesh": "Object_40",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 122,
+      "inside": 0,
+      "cross": 0,
+      "outside": 122,
+      "bounds": {
+        "min": [
+          -124.17,
+          -113.989143,
+          -419.886932
+        ],
+        "max": [
+          154.283981,
+          2.23421478,
+          104.47403
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_26",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_43",
+      "active": true,
+      "mesh": "Object_41",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 1024,
+      "inside": 0,
+      "cross": 0,
+      "outside": 1024,
+      "bounds": {
+        "min": [
+          -52.4514,
+          -117.657089,
+          -300.895935
+        ],
+        "max": [
+          83.8309,
+          -75.6532745,
+          -221.285934
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_29",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_44",
+      "active": true,
+      "mesh": "Object_42",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 8,
+      "inside": 0,
+      "cross": 0,
+      "outside": 8,
+      "bounds": {
+        "min": [
+          -79.3628,
+          -115.1621,
+          -311.215942
+        ],
+        "max": [
+          85.7604,
+          -115.162071,
+          -208.879944
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_3",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_45",
+      "active": true,
+      "mesh": "Object_43",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 182,
+      "inside": 0,
+      "cross": 0,
+      "outside": 182,
+      "bounds": {
+        "min": [
+          -144.917,
+          -74.42615,
+          -422.817932
+        ],
+        "max": [
+          104.58,
+          -9.40794,
+          -55.4644623
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_30",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_46",
+      "active": true,
+      "mesh": "Object_44",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 72,
+      "inside": 0,
+      "cross": 0,
+      "outside": 72,
+      "bounds": {
+        "min": [
+          -32.791,
+          -45.4607773,
+          -218.991
+        ],
+        "max": [
+          28.3030014,
+          4.29881859,
+          115.230011
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_34",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_47",
+      "active": true,
+      "mesh": "Object_45",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 71,
+      "inside": 0,
+      "cross": 0,
+      "outside": 71,
+      "bounds": {
+        "min": [
+          -105.184,
+          -117.052963,
+          83.4823
+        ],
+        "max": [
+          155.819,
+          3.26021957,
+          115.673035
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_39",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_48",
+      "active": true,
+      "mesh": "Object_46",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 62,
+      "inside": 0,
+      "cross": 0,
+      "outside": 62,
+      "bounds": {
+        "min": [
+          -147.577,
+          -119.444138,
+          -410.027
+        ],
+        "max": [
+          155.938019,
+          4.470524,
+          115.091034
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_4",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_49",
+      "active": true,
+      "mesh": "Object_47",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 734,
+      "inside": 0,
+      "cross": 0,
+      "outside": 734,
+      "bounds": {
+        "min": [
+          -140.542,
+          -117.209137,
+          -410.21698
+        ],
+        "max": [
+          143.528,
+          -6.88818359,
+          102.868027
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_35",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_50",
+      "active": true,
+      "mesh": "Object_48",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 217,
+      "inside": 0,
+      "cross": 0,
+      "outside": 217,
+      "bounds": {
+        "min": [
+          -2.425171,
+          -81.43831,
+          -319.338928
+        ],
+        "max": [
+          45.1446,
+          -70.20705,
+          113.299026
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_36",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_51",
+      "active": true,
+      "mesh": "Object_49",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 68,
+      "inside": 0,
+      "cross": 0,
+      "outside": 68,
+      "bounds": {
+        "min": [
+          80.6040955,
+          -117.501953,
+          82.97252
+        ],
+        "max": [
+          151.389,
+          -71.2267456,
+          115.176025
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_37",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_52",
+      "active": true,
+      "mesh": "Object_50",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 99,
+      "inside": 0,
+      "cross": 0,
+      "outside": 99,
+      "bounds": {
+        "min": [
+          -144.601,
+          -117.216972,
+          78.3981
+        ],
+        "max": [
+          -104.214005,
+          -21.7358627,
+          113.361023
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_38",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_53",
+      "active": true,
+      "mesh": "Object_51",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 68,
+      "inside": 0,
+      "cross": 0,
+      "outside": 68,
+      "bounds": {
+        "min": [
+          -145.088,
+          -116.369049,
+          -161.576965
+        ],
+        "max": [
+          132.665,
+          -48.0586548,
+          114.378029
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_44",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_54",
+      "active": true,
+      "mesh": "Object_52",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 648,
+      "inside": 0,
+      "cross": 0,
+      "outside": 648,
+      "bounds": {
+        "min": [
+          -139.137,
+          -79.1689148,
+          -50.4711838
+        ],
+        "max": [
+          -37.9774,
+          -21.3133583,
+          113.169014
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_42",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_55",
+      "active": true,
+      "mesh": "Object_53",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 10,
+      "inside": 0,
+      "cross": 0,
+      "outside": 10,
+      "bounds": {
+        "min": [
+          -147.774,
+          -116.853043,
+          -153.983978
+        ],
+        "max": [
+          44.3802948,
+          -63.87044,
+          138.763031
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_51",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_56",
+      "active": true,
+      "mesh": "Object_54",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 36,
+      "inside": 36,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -510.185,
+          -127.53109,
+          -292.751953
+        ],
+        "max": [
+          -160.284,
+          -0.493232727,
+          17.3719482
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_52",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_57",
+      "active": true,
+      "mesh": "Object_55",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 34,
+      "inside": 0,
+      "cross": 0,
+      "outside": 34,
+      "bounds": {
+        "min": [
+          -144.129,
+          -118.214142,
+          -421.794952
+        ],
+        "max": [
+          -80.8156,
+          -76.32573,
+          -382.6589
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_45",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_58",
+      "active": true,
+      "mesh": "Object_56",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 72,
+      "inside": 0,
+      "cross": 0,
+      "outside": 72,
+      "bounds": {
+        "min": [
+          -125.589005,
+          -76.38405,
+          -421.097931
+        ],
+        "max": [
+          -90.2928,
+          -42.7986374,
+          -387.802948
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_46",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_59",
+      "active": true,
+      "mesh": "Object_57",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 80,
+      "inside": 0,
+      "cross": 0,
+      "outside": 80,
+      "bounds": {
+        "min": [
+          -48.2384,
+          -108.709106,
+          -339.805
+        ],
+        "max": [
+          155.621,
+          -25.953949,
+          135.463028
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_49",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_60",
+      "active": true,
+      "mesh": "Object_58",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 46,
+      "inside": 0,
+      "cross": 0,
+      "outside": 46,
+      "bounds": {
+        "min": [
+          -143.64,
+          -112.229134,
+          -409.633972
+        ],
+        "max": [
+          144.507,
+          -6.3724823,
+          102.752029
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_5",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_61",
+      "active": true,
+      "mesh": "Object_59",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 12,
+      "inside": 0,
+      "cross": 0,
+      "outside": 12,
+      "bounds": {
+        "min": [
+          -48.9581,
+          -111.96611,
+          -358.537964
+        ],
+        "max": [
+          155.907,
+          -25.0484428,
+          136.804031
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_50",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_62",
+      "active": true,
+      "mesh": "Object_60",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 128,
+      "inside": 128,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -595.412,
+          -125.334091,
+          -292.335938
+        ],
+        "max": [
+          -159.259018,
+          -84.3106842,
+          19.1130371
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_53",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_63",
+      "active": true,
+      "mesh": "Object_61",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 39,
+      "inside": 39,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -574.83,
+          -121.681076,
+          -228.054962
+        ],
+        "max": [
+          -262.518982,
+          -59.1888924,
+          1.40695953
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_54",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_64",
+      "active": true,
+      "mesh": "Object_62",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 88,
+      "inside": 88,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -576.972,
+          -122.737038,
+          -147.003952
+        ],
+        "max": [
+          -559.914,
+          -83.60923,
+          -130.196945
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_55",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_65",
+      "active": true,
+      "mesh": "Object_63",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 57,
+      "inside": 57,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -593.469,
+          -125.2811,
+          -290.572937
+        ],
+        "max": [
+          -160.549988,
+          0.75541687,
+          19.0717316
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_56",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_66",
+      "active": true,
+      "mesh": "Object_64",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 272,
+      "inside": 272,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -881.517944,
+          -245.823288,
+          -479.465759
+        ],
+        "max": [
+          -446.241943,
+          -119.4673,
+          -172.181992
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_57",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_68",
+      "active": true,
+      "mesh": "Object_66",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 18,
+      "inside": 18,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -518.071,
+          -127.406082,
+          -290.181946
+        ],
+        "max": [
+          -237.819016,
+          -39.3830833,
+          18.20375
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_59",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_69",
+      "active": true,
+      "mesh": "Object_67",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 22,
+      "inside": 0,
+      "cross": 0,
+      "outside": 22,
+      "bounds": {
+        "min": [
+          -140.094,
+          -81.76981,
+          -60.82238
+        ],
+        "max": [
+          37.7986,
+          -28.0464554,
+          115.292015
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_6",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_70",
+      "active": true,
+      "mesh": "Object_68",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 219,
+      "inside": 219,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -594.856,
+          -123.3141,
+          -291.349
+        ],
+        "max": [
+          -159.748978,
+          0.63584137,
+          18.7513275
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_60",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_72",
+      "active": true,
+      "mesh": "Object_70",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 40,
+      "inside": 40,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -450.009,
+          -123.678093,
+          -285.238983
+        ],
+        "max": [
+          -157.899017,
+          -22.58683,
+          -98.4992447
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_68",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_73",
+      "active": true,
+      "mesh": "Object_71",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 48,
+      "inside": 48,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -165.498016,
+          -79.494545,
+          -151.646957
+        ],
+        "max": [
+          -162.444,
+          -74.34675,
+          -146.730942
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_69",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_75",
+      "active": true,
+      "mesh": "Object_73",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 200,
+      "inside": 200,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -433.95,
+          -104.873093,
+          -270.120972
+        ],
+        "max": [
+          -357.404968,
+          -95.39877,
+          -238.820953
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_63",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_76",
+      "active": true,
+      "mesh": "Object_74",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 16,
+      "inside": 16,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -594.007935,
+          -25.3933964,
+          -277.324982
+        ],
+        "max": [
+          -533.786,
+          -15.1877995,
+          -1.91091919
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_64",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_77",
+      "active": true,
+      "mesh": "Object_75",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 340,
+      "inside": 340,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -470.468,
+          -122.538,
+          -35.67486
+        ],
+        "max": [
+          -413.061,
+          -98.9652939,
+          2.398344
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_65",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_78",
+      "active": true,
+      "mesh": "Object_76",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 206,
+      "inside": 206,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -596.404,
+          -124.7211,
+          -292.685974
+        ],
+        "max": [
+          -160.427,
+          1.63488007,
+          20.442627
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_66",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_79",
+      "active": true,
+      "mesh": "Object_77",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 24,
+      "inside": 24,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -580.332,
+          -122.14209,
+          -292.258972
+        ],
+        "max": [
+          -231.898987,
+          -39.945282,
+          17.87294
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_67",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_80",
+      "active": true,
+      "mesh": "Object_78",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 6,
+      "inside": 0,
+      "cross": 0,
+      "outside": 6,
+      "bounds": {
+        "min": [
+          -125.832,
+          -115.949135,
+          -412.78595
+        ],
+        "max": [
+          148.446991,
+          -54.38282,
+          -349.947937
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_7",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_83",
+      "active": true,
+      "mesh": "Object_81",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 131,
+      "inside": 131,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -576.192,
+          -87.11794,
+          -146.909958
+        ],
+        "max": [
+          -560.641968,
+          -71.94294,
+          -130.558945
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_74",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_84",
+      "active": true,
+      "mesh": "Object_82",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 149,
+      "inside": 149,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -592.67,
+          -121.830093,
+          -276.31897
+        ],
+        "max": [
+          -208.232986,
+          -16.7292976,
+          -1.92382813
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_75",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_86",
+      "active": true,
+      "mesh": "Object_84",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 4,
+      "inside": 4,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -335.978,
+          -121.023094,
+          -282.733948
+        ],
+        "max": [
+          -335.978,
+          -105.581093,
+          -280.29895
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_77",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_87",
+      "active": true,
+      "mesh": "Object_85",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 128,
+      "inside": 128,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -595.095,
+          -80.251,
+          -291.265961
+        ],
+        "max": [
+          -297.39502,
+          -22.5195,
+          -5.749237
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_78",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_88",
+      "active": true,
+      "mesh": "Object_86",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 14,
+      "inside": 14,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -594.678,
+          -78.4765,
+          -290.873962
+        ],
+        "max": [
+          -296.56604,
+          -25.4218979,
+          -7.91552734
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_81.002",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_89",
+      "active": true,
+      "mesh": "Object_87",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 120,
+      "inside": 120,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -445.162,
+          -123.132088,
+          -266.299927
+        ],
+        "max": [
+          -343.702026,
+          -107.556038,
+          -132.170959
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_79",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_90",
+      "active": true,
+      "mesh": "Object_88",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 53,
+      "inside": 0,
+      "cross": 0,
+      "outside": 53,
+      "bounds": {
+        "min": [
+          -149.024,
+          -117.686142,
+          -422.988983
+        ],
+        "max": [
+          159.418991,
+          3.485424,
+          115.167023
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_8",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_93",
+      "active": true,
+      "mesh": "Object_91",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 26,
+      "inside": 26,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -591.321,
+          -122.354004,
+          -41.5948639
+        ],
+        "max": [
+          -580.955,
+          -95.43939,
+          15.6600437
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_84",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_94",
+      "active": true,
+      "mesh": "Object_92",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 40,
+      "inside": 40,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -348.10498,
+          -122.051987,
+          -9.151039
+        ],
+        "max": [
+          -256.886,
+          -82.8876953,
+          -8.388826
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_85",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_95",
+      "active": true,
+      "mesh": "Object_93",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 4,
+      "inside": 4,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -584.926,
+          -121.359009,
+          -40.3225632
+        ],
+        "max": [
+          -584.926,
+          -96.53079,
+          14.6803417
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_86",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_88.001",
+      "active": true,
+      "mesh": "Object_86.001",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 14,
+      "inside": 14,
+      "cross": 0,
+      "outside": 0,
+      "bounds": {
+        "min": [
+          -594.678,
+          -78.4765,
+          -290.873962
+        ],
+        "max": [
+          -296.56604,
+          -25.4218979,
+          -7.91552734
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_81.001",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    },
+    {
+      "name": "Object_11.001",
+      "active": true,
+      "mesh": "Object_9.001",
+      "meshPath": "Assets/Molder/Room/room_clean.glb",
+      "triangles": 2,
+      "inside": 0,
+      "cross": 0,
+      "outside": 2,
+      "bounds": {
+        "min": [
+          -146.967957,
+          -116.88063,
+          -133.297241
+        ],
+        "max": [
+          -146.967957,
+          -13.0485268,
+          -118.598213
+        ]
+      },
+      "materials": [
+        {
+          "name": "auto_48.001",
+          "path": "Assets/Molder/Room/room_clean.glb"
+        }
+      ],
+      "components": [
+        "Transform",
+        "MeshFilter",
+        "MeshRenderer"
+      ]
+    }
+  ],
+  "references": []
+}

@@ -67,3 +67,11 @@ Implementação e evidências posteriores à revisão documental acima: [ScopeIn
 ## Terceira atividade — 08/12/2026
 
 Carinho e o tempo compartilhado de confirmação de 2 s são tratados em [AffectionActivity.md](AffectionActivity.md). A solicitação por ícone mantém 1,75 s. Música e Bola permanecem pendentes nesta etapa; os resultados antigos em ScopeInteraction.md mantêm seus tempos históricos.
+
+### Refinamento de Carinho — 09/12/2026
+
+A mão contextual mantém dorso orientado, dedos para baixo e manga à direita. O gesto automático após confirmação é vertical, sem exigir trajetória da criança. A reação usa bases e pontas existentes das orelhas e retorna ao Idle; rig e clipes originais preservados. [Detalhes e evidências](AffectionActivity.md).
+
+### Cena somente com o quarto — 09/12/2026
+
+A usuária autorizou retirar os outros cômodos da instância da casa na SampleScene. Preservar integralmente o quarto aprovado, câmera, Shibi, meshes e materiais compartilhados. A fonte GLB permanece reutilizável; não confundir a limpeza das instâncias da cena com recorte ou exclusão do asset fonte. [Implementação e evidências](BedroomOnlyScene.md).

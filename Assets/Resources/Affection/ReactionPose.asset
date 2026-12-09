@@ -20,6 +20,8 @@ MonoBehaviour:
   - jaw_jnt.41
   - L_ear_base_jnt.66
   - R_ear_base_jnt.64
+  - L_ear_tip_jnt.67
+  - R_ear_tip_jnt.65
   - L_upper_lid_base_jnt.60
   - L_lower_lid_base_jnt.62
   - R_upper_lid_base_jnt.73

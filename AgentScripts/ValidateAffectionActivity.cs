@@ -40,6 +40,8 @@ public static class ValidateAffectionActivity
     {var rt=(RectTransform)icon;Vector2 p=RectTransformUtility.WorldToScreenPoint(null,rt.TransformPoint(rt.rect.center));return new Vector2(p.x/Screen.width,p.y/Screen.height);}
     private static Vector2 Target(AffectionActivity affection,Canvas canvas)
     {if(!affection.ProjectArea(Camera.main,canvas.scaleFactor,out var c,out _))throw new Exception("No projected halo");return new Vector2(c.x/Screen.width,c.y/Screen.height);}
+    private static Task RequestIcon(Pointer input,DwellSelector menu,Transform icon,Func<bool> requested,string label)
+        =>Until(()=>{if(requested())return true;input.position=menu.IsSelecting&&menu.IsArmed?IconCenter(icon):Outside;return false;},label);
     private static async Task Capture(string name)
     {
         string path=Folder+"/"+name+".png";
@@ -70,8 +72,11 @@ public static class ValidateAffectionActivity
             var cursorProgress=(Image)new SerializedObject(view).FindProperty("cursorProgress").objectReferenceValue;
             await Delay(.05f);Check(cursorProgress.fillAmount>0&&cursorProgress.fillAmount<1,"Paw cursor ring fills continuously while dwelling on heart");
             input.position=Outside;await Delay(.15f);Check(menu.Progress==0&&!affection.IsActive,"Leaving heart resets dwell without request or reward");
-            input.position=IconCenter(icon);double start=Time.realtimeSinceStartupAsDouble;
-            await Until(()=>affection.IsActive,"heart invitation");double iconSeconds=Time.realtimeSinceStartupAsDouble-start;
+            double start=Time.realtimeSinceStartupAsDouble;
+            Action<PointerSample> entered=_=>start=Time.realtimeSinceStartupAsDouble;menu.Entered+=entered;
+            try{await RequestIcon(input,menu,icon,()=>affection.IsActive,"heart invitation");}
+            finally{menu.Entered-=entered;}
+            double iconSeconds=Time.realtimeSinceStartupAsDouble-start;
             Check(iconSeconds>=1.75&&iconSeconds<2.3,"Heart requests without click after 1.75 seconds",new{iconSeconds});
             Check(needs.ActiveNeed==PetNeedType.Affection&&progress.Model.Total==0,"Affection invitation opens from free Idle without reward");
             var invitation=rest.EventLog.Records.Last(e=>e.activityId=="affection"&&e.eventName=="request_presented");
@@ -123,9 +128,15 @@ public static class ValidateAffectionActivity
                 "Authored sequence replaces the previous stronger static head pose",new{difference});
             var hand=view.transform.Find("AffectionOpenPalm").GetComponent<Image>();
             var cuff=view.transform.Find("AffectionSleeveHem").GetComponent<Image>();
-            Check(hand.sprite==Resources.Load<Sprite>("Affection/PettingHand")&&Quaternion.Angle(hand.transform.localRotation,Quaternion.Euler(0,0,180))<.1f&&
-                cuff.rectTransform.anchoredPosition.x>hand.rectTransform.anchoredPosition.x,
-                "Downward-facing petting hand keeps sleeve on the right");
+            var rect=hand.rectTransform.rect;
+            Vector3 fingers=hand.rectTransform.TransformPoint(new Vector3(rect.xMin+rect.width*.93f,rect.yMin+rect.height*.57f,0));
+            Vector3 wrist=hand.rectTransform.TransformPoint(new Vector3(rect.xMin+rect.width*.19f,rect.yMin+rect.height*.47f,0));
+            Check(hand.sprite==Resources.Load<Sprite>("Affection/PettingHand")&&hand.rectTransform.TransformVector(Vector3.up).y>0&&
+                fingers.x<wrist.x&&fingers.y<wrist.y&&cuff.rectTransform.anchoredPosition.x>hand.rectTransform.anchoredPosition.x,
+                "Dorsal surface stays upright, fingers point down, and sleeve stays right");
+            var originalHand=view.transform.Find("GivePawOpenPalm").GetComponent<Image>();
+            Check(originalHand.sprite==Resources.Load<Sprite>("GivePaw/OpenPalm")&&Quaternion.Angle(originalHand.transform.localRotation,Quaternion.identity)<.01f&&originalHand.transform.localScale==Vector3.one,
+                "GivePaw hand keeps its original orientation");
             Check(!icon.Find("Pending").gameObject.activeSelf,"Affection exclamation removed after first completion");
             Check(!progress.Complete("affection",selected.attemptId),"Duplicate completion receipt rejected");
             await Capture("ReactionAndRewards");input.position=Outside;
@@ -135,14 +146,14 @@ public static class ValidateAffectionActivity
             rest.Pause();float remaining=rest.FreeSecondsRemaining;await Delay(.5f);
             Check(Mathf.Abs(remaining-rest.FreeSecondsRemaining)<.02f,"Pause freezes automatic interval");rest.Resume();
             await Until(()=>menu.IsArmed,"manual icon ready during interval");input.position=IconCenter(icon);
-            await Until(()=>affection.FollowsPointer,"manual repeat during cooldown");
+            await RequestIcon(input,menu,icon,()=>affection.FollowsPointer,"manual repeat during cooldown");
             Check(rest.FreeSecondsRemaining>0,"Child can request Affection during automatic interval");
             input.position=Outside;await Until(()=>affection.Available&&rest.Selector.IsArmed,"repeat halo");
             rest.Cancel();Check(!affection.IsActive&&progress.Model.Total==5,"Cancelling pending Affection grants no reward");
             input.position=Outside;await Until(()=>menu.IsArmed,"repeat menu rearm");input.position=IconCenter(icon);
-            await Until(()=>affection.FollowsPointer,"repeat invite");input.position=Outside;
+            await RequestIcon(input,menu,icon,()=>affection.FollowsPointer,"repeat invite");input.position=Outside;
             await Until(()=>affection.Available&&rest.Selector.IsArmed,"repeat ready");input.position=Target(affection,canvas);
-            await Until(()=>progress.Model.Total==6,"repeat credit");
+            await Until(()=>{if(progress.Model.Total==6)return true;input.position=affection.FollowsPointer?(rest.Selector.IsArmed?Target(affection,canvas):Outside):Outside;return false;},"repeat credit");
             await Delay(.1f);Check(view.ActiveTokens==1,"Repeated Affection grants one animated paw");input.position=Outside;
             await Until(()=>!affection.IsActive&&view.DisplayedPaws==6,"repeat fully ends");
             // Exercise above-goal balance through real Affection attempts' shared progression rules.
@@ -155,7 +166,7 @@ public static class ValidateAffectionActivity
             // Force the common scheduler sequence using a genuine GivePaw completion next.
             input.position=Outside;var pawMenu=row.Find("Activity-give-paw").GetComponent<DwellSelector>();
             await Until(()=>pawMenu.IsArmed,"paw menu armed");input.position=IconCenter(row.Find("Activity-give-paw"));
-            await Until(()=>paw.IsActive,"paw invitation");input.position=Outside;
+            await RequestIcon(input,pawMenu,row.Find("Activity-give-paw"),()=>paw.IsActive,"paw invitation");input.position=Outside;
             await Until(()=>paw.Available&&rest.Selector.IsArmed,"paw ready");
             paw.ProjectArea(Camera.main,canvas.scaleFactor,out var pc,out _);input.position=new Vector2(pc.x/Screen.width,pc.y/Screen.height);
             await Until(()=>progress.Model.IsCompleted("give-paw"),"paw completes");input.position=Outside;
@@ -164,7 +175,8 @@ public static class ValidateAffectionActivity
             await Until(()=>affection.FollowsPointer,"automatic Affection",15);
             var automatic=rest.EventLog.Records.Last(e=>e.eventName=="request_presented"&&e.activityId=="affection");
             double automaticSeconds=automatic.monotonicSeconds-ended.monotonicSeconds;
-            Check(automatic.requestOrigin=="automatic"&&automaticSeconds>=7&&automaticSeconds<7.6,"Shibi requests Affection spontaneously after stable Idle plus seven seconds",new{automaticSeconds});
+            // Event timestamps and frame-integrated cooldown differ by at most one 60 Hz frame.
+            Check(automatic.requestOrigin=="automatic"&&automaticSeconds>=7-1f/60&&automaticSeconds<7.6,"Shibi requests Affection spontaneously after stable Idle plus seven seconds",new{automaticSeconds});
             affection.Cancel();
             Check(!progress.Complete("music","disabled-music")&&!progress.Complete("play","disabled-ball"),"Music and Ball stay unimplemented");
             File.WriteAllText(Folder+"/events.json",rest.EventLog.ToJson());

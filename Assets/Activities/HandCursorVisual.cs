@@ -18,8 +18,13 @@ namespace Petble.Activities
             Hand.rectTransform.pivot=new Vector2(.60f,.68f);
             Cuff=Create(prefix+"SleeveHem",CreateSleeveHem(),new Vector2(23,28));
             Cuff.transform.SetSiblingIndex(Hand.transform.GetSiblingIndex());
+            if(inverted)
+            {
+                // Keep the dorsal surface upright while pointing the fingers down toward contact.
+                Hand.rectTransform.localRotation=Cuff.rectTransform.localRotation=Quaternion.Euler(0,0,18);
+                Hand.rectTransform.localScale=Cuff.rectTransform.localScale=new Vector3(-1,1,1);
+            }
             Cuff.rectTransform.anchoredPosition=CuffOffset;
-            if(inverted){Hand.rectTransform.localRotation=Quaternion.Euler(0,0,180);Cuff.rectTransform.localRotation=Quaternion.Euler(0,0,180);}
         }
         private Image Create(string name,Sprite sprite,Vector2 size)
         {
@@ -32,7 +37,7 @@ namespace Petble.Activities
             get
             {
                 var offset=new Vector2(Hand.rectTransform.rect.xMin+3,Hand.rectTransform.rect.yMin+16);
-                return inverted?-offset:offset;
+                return (Vector2)(Hand.rectTransform.localRotation*Vector3.Scale(offset,Hand.rectTransform.localScale));
             }
         }
         public void SetVisible(bool visible){Hand.enabled=Cuff.enabled=visible;}

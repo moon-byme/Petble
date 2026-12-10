@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9de3ca17ac98e14aa613a10a39cbba4, type: 3}
+  m_Name: ReactionPose
+  m_EditorClassIdentifier: Assembly-CSharp::Petble.Activities.AffectionReactionPose
+  responseClip: {fileID: 7400000, guid: 9c0557b5c98d11f40b4db86ba4003827, type: 2}
+  animatedJoints:
+  - neck_base_jnt.38
+  - neck_mid_jnt.39
+  - head_jnt.40
+  - jaw_jnt.41
+  - L_ear_base_jnt.66
+  - R_ear_base_jnt.64
+  - L_ear_tip_jnt.67
+  - R_ear_tip_jnt.65
+  - L_upper_lid_base_jnt.60
+  - L_lower_lid_base_jnt.62
+  - R_upper_lid_base_jnt.73
+  - R_lower_lid_base_jnt.75
+  - tail_1_jnt.7
+  - tail_2_jnt.8
+  - tail_3_jnt.9
+  - tail_4_jnt.10
+  - tail_5_jnt.11
+  - tail_6_jnt.12
+  - tail_7_jnt.13
+  blinkSourceSeconds: 1.4166666
+  sourceSeconds: 0.6
+  headBones:
+  - jointName: neck_base_jnt.38
+    localRotation: {x: 0.004976829, y: 0.029797867, z: 0.008784075, w: 0.999505}
+  - jointName: neck_mid_jnt.39
+    localRotation: {x: -0.029436996, y: 0.016425207, z: -0.017006032, w: 0.999287}
+  - jointName: head_jnt.40
+    localRotation: {x: -0.06518084, y: -0.07348525, z: -0.019914677, w: 0.9949647}
+  - jointName: jaw_jnt.41
+    localRotation: {x: 0.027951475, y: -0.000990965, z: 0.0058829193, w: 0.99959147}
+  tailReference:
+  - jointName: tail_1_jnt.7
+    localRotation: {x: 0.0013935711, y: -0.7933281, z: -0.6087274, w: 0.008918137}
+  - jointName: tail_2_jnt.8
+    localRotation: {x: -0.3328683, y: 0.3091559, z: 0.1760852, w: 0.8732785}
+  - jointName: tail_3_jnt.9
+    localRotation: {x: -0.6088324, y: -0.032409396, z: 0.1720042, w: 0.7737488}
+  - jointName: tail_4_jnt.10
+    localRotation: {x: -0.36307085, y: -0.019181654, z: 0.15863448, w: 0.91795796}
+  - jointName: tail_5_jnt.11
+    localRotation: {x: -0.39596844, y: 0.020090789, z: 0.15563068, w: 0.90475655}
+  - jointName: tail_6_jnt.12
+    localRotation: {x: -0.3321583, y: 0.043252338, z: 0.15002817, w: 0.93021053}
+  - jointName: tail_7_jnt.13
+    localRotation: {x: -0.047652632, y: -0.0000000011576708, z: -9.931974e-10, w: 0.998864}

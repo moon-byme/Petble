@@ -9,9 +9,9 @@ namespace Petble.Interaction
         [SerializeField] private MonoBehaviour target;
         [SerializeField] private Camera projectionCamera;
         [SerializeField] private Canvas canvas;
-        [SerializeField, Min(.2f)] private float dwellSeconds=2.75f;
+        [SerializeField, Min(.2f)] private float dwellSeconds=2f;
         private IInteractionPointerSource source;
-        private bool active, armed, inside, completed;
+        private bool active, armed, inside, completed, suspended;
         private float elapsed;
         public event Action<PointerSample> Entered;
         public event Action<PointerSample,float,string> Exited;
@@ -38,25 +38,45 @@ namespace Petble.Interaction
         private void Awake() { if(source==null)source=pointerSource as IInteractionPointerSource; }
         public void SetPointerSource(IInteractionPointerSource input)
         { StopSelection("input_changed");source=input; }
-        public void BeginSelection()
-        { StopSelection("rearmed");active=true;armed=false;completed=false;elapsed=0; }
+        public void BeginSelection()=>StartSelection(false);
+        public void ResumeSelection()=>StartSelection(true);
+        private void StartSelection(bool resume)
+        {
+            bool ready=resume&&suspended&&armed;
+            StopSelection("rearmed");active=true;armed=ready;completed=false;
+        }
+        // While the body is busy, observe valid exits but never accumulate dwell or select.
+        // Pause, reset, configuration changes and input loss still discard the rearm.
+        public void SuspendSelection(string reason="target_busy")
+        {
+            bool ready=armed&&!completed;
+            StopSelection(reason);suspended=true;armed=ready;completed=false;
+            bool valid=ReadHit(out var sample,out bool hit);LastSample=sample;
+            if(!valid)armed=false;
+            else if(!hit)armed=true;
+        }
         public void StopSelection(string reason="stopped")
         {
             if(inside)Exited?.Invoke(LastSample,elapsed,reason);
-            active=armed=inside=false;elapsed=0;
+            active=armed=inside=suspended=false;elapsed=0;
+        }
+        private bool ReadHit(out PointerSample sample,out bool hit)
+        {
+            if(source==null)source=pointerSource as IInteractionPointerSource;
+            sample=source!=null?source.ReadSample():default;hit=false;
+            if(!sample.IsFresh(Time.realtimeSinceStartupAsDouble)||Time.unscaledDeltaTime>.2f||
+                !(target is IDwellTarget area)||canvas==null||
+                !area.ProjectArea(projectionCamera,canvas.scaleFactor,out Vector2 center,out Vector2 radii))return false;
+            Vector2 delta=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height))-center;
+            hit=delta.x*delta.x/(radii.x*radii.x)+delta.y*delta.y/(radii.y*radii.y)<=1;
+            return true;
         }
         private void OnDisable() => StopSelection("disabled");
         private void Update()
         {
             if(!active || completed)return;
-            if(source==null)source=pointerSource as IInteractionPointerSource;
-            PointerSample sample=source!=null?source.ReadSample():default;
+            bool valid=ReadHit(out var sample,out bool hit);
             LastSample=sample;
-            bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble) && Time.unscaledDeltaTime<=.2f &&
-                target is IDwellTarget area && canvas!=null && area.ProjectArea(projectionCamera,canvas.scaleFactor,out _,out _);
-            bool hit=false;
-            if(valid && ((IDwellTarget)target).ProjectArea(projectionCamera,canvas.scaleFactor,out Vector2 center,out Vector2 radii))
-            { Vector2 delta=Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height))-center; hit=delta.x*delta.x/(radii.x*radii.x)+delta.y*delta.y/(radii.y*radii.y)<=1; }
             if(!valid)
             {
                 if(inside)Exited?.Invoke(sample,elapsed,"input_invalid_or_target_unavailable");
@@ -71,8 +91,9 @@ namespace Petble.Interaction
             if(!inside) { inside=true;elapsed=0;Entered?.Invoke(sample);return; }
             elapsed+=Time.unscaledDeltaTime;
             if(elapsed<Mathf.Max(.2f,dwellSeconds))return;
-            completed=true;active=false;inside=false;
-            Selected?.Invoke(sample,elapsed); // Latch before callbacks prevents duplicate selection.
+            float confirmedSeconds=elapsed;
+            completed=true;active=false;inside=false;elapsed=0;
+            Selected?.Invoke(sample,confirmedSeconds); // Latch before callbacks prevents duplicate selection.
         }
     }
 }

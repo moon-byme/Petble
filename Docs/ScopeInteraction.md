@@ -96,3 +96,31 @@ Ao terminar: Play Mode encerrado, auto-tick desligado, preset da Game View resta
 Por solicitação da usuária, o tempo do ícone passa de 2,5 para 1,75 s e o do halo passa de 4 para 2,75 s. Atualizados os padrões de código, a configuração da SampleScene e o roteiro reproduzível. Os resultados de 07/12 acima permanecem históricos e usam os tempos anteriores.
 
 Validação de 08/12 no Play Mode: 38 asserções aprovadas, incluindo duração independente, saída, perda de entrada, pausa/rearme, conclusão única, recompensas e intervalo automático. Medidos 1,794 s entre entrada no ícone e solicitação e 2,758 s de permanência para confirmar o halo. Evidência: [ScopeInteractionTiming20261208.json](Validation/ScopeInteractionTiming20261208.json). A suíte de progressão e as quatro resoluções de 07/12 não foram repetidas neste ajuste restrito a durações.
+
+## Carinho e novo tempo de halo — 08/12/2026
+
+O incremento [AffectionActivity.md](AffectionActivity.md) implementa a terceira atividade usando a mesma entrada, permanência e progressão. Por orientação posterior da usuária, o tempo compartilhado dos halos passa a **2,25 s**; ícones permanecem em **1,75 s**. Os relatórios anteriores acima continuam históricos. O roteiro de regressão foi atualizado para os tempos atuais; Carinho deixa de integrar a lista de ícones sem implementação.
+
+## Recuperação dos ícones após Descanso
+
+Correção do rearme após retorno completo a Idle: [RestMenuRecovery.md](RestMenuRecovery.md). O menu conserva uma saída válida observada durante a ação corporal, sem acumular permanência enquanto indisponível. Pausa, perda de entrada e reset continuam exigindo rearme. Não há alteração dos tempos de 1,75/2,25 s nem do intervalo automático.
+
+## Contrato vigente de convites e confirmação — 08/12/2026
+
+A solicitação posterior da usuária substitui a troca de convites descrita historicamente acima: enquanto há pedido no balão, nenhum ícone solicita outra atividade. O bloqueio considera ActiveNeed, IsRequested e toda a saída visual do balão, além da ocupação corporal. Cancelamento e pausa continuam disponíveis. Sem balão e com Idle disponível, a criança pode escolher durante o intervalo automático de 7 s.
+
+Confirmação compartilhada dos halos: **2 s**. Solicitação nos ícones: **1,75 s**. O valor de 2,25 s da revisão anterior permanece histórico. O rearme conservado durante indisponibilidade não conserva uma seleção consumida: segurar o ícone após cancelar exige saída válida antes de novo convite. Reação e evidências atuais em [AffectionActivity.md](AffectionActivity.md).
+
+## Mão contextual em Carinho — 08/12/2026
+
+A solicitação posterior da usuária estende a mão humana contextual para Carinho: reutilizar a palma de Dar patinha girada 180°, com extremidade da manga à direita. O cursor de patinha retorna ao terminar. A fonte de entrada, progresso e seleção continuam compartilhados; não há gesto adicional nem clique. Permanências de 1,75/2 s, bloqueio de convites, recibos e intervalo automático são preservados. [Nova animação e validação](AffectionActivity.md).
+
+## Progresso consumido e mão voltada para baixo — 09/12/2026
+
+O seletor comum zera o progresso ao consumir a confirmação e entrega a duração completa ao callback. O latch de conclusão continua impedindo duplicação. Isso corrige o anel cheio após Descanso sem mudar a disponibilidade dos ícones; [reprodução antes/depois](RestCursorProgress.md).
+
+Carinho passa a usar uma variação da mão original com palma para baixo, dorso visível e manga à direita. O movimento de carinho em zigue-zague suave é automático após confirmar e congela na pausa. Mantidos 1,75 s no ícone, 2 s no halo e a região real fixa. [Asset, prompt e validação](AffectionActivity.md).
+
+## Simplificação do carinho e articulação das orelhas — 09/12/2026
+
+Por solicitação posterior da usuária, o gesto em zigue-zague acima é substituído por movimento suave somente para cima e para baixo, automático após confirmar. A mão mantém o dorso orientado, dedos inclinados para baixo e manga à direita. A reação articula bases e pontas das orelhas, sem editar o rig; toda a influência retorna ao Idle. Os tempos de 1,75/2 s e o sistema comum permanecem preservados. [Configuração e validação](AffectionActivity.md).

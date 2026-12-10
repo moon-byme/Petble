@@ -1,0 +1,30 @@
+[
+  {
+    "trial": 0,
+    "holdIcon": false,
+    "restState": "Awake",
+    "IsIdle": true,
+    "armedAtWake": false,
+    "canMenu": true,
+    "requested": false,
+    "afterExit": true,
+    "remaining": 4.88563633,
+    "total": 5,
+    "need": "Affection",
+    "menuProgress": 0.0
+  },
+  {
+    "trial": 1,
+    "holdIcon": false,
+    "restState": "Awake",
+    "IsIdle": true,
+    "armedAtWake": false,
+    "canMenu": true,
+    "requested": false,
+    "afterExit": true,
+    "remaining": 4.887686,
+    "total": 6,
+    "need": "GivePaw",
+    "menuProgress": 0.0
+  }
+]

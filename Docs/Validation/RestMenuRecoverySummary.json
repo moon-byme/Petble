@@ -1,0 +1,10 @@
+{
+  "baselineCommit": "49a65e2",
+  "specificScenariosPassed": 8,
+  "regressionAssertionsPassed": 69,
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "input": "SyntheticTest",
+  "playerBuildTested": false,
+  "webcamTested": false
+}

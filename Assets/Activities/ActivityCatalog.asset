@@ -21,7 +21,7 @@ MonoBehaviour:
     implemented: 0
   - id: affection
     mandatory: 1
-    implemented: 0
+    implemented: 1
   - id: give-paw
     mandatory: 1
     implemented: 1

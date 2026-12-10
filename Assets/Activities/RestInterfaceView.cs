@@ -63,6 +63,7 @@ namespace Petble.Activities
         internal Camera ActivityCamera => worldCamera;
         internal Sprite ActivityHalo => cursorHalo != null ? cursorHalo.GetComponent<Image>()?.sprite : null;
         internal GivePawActivity GivePaw { get; set; }
+        internal AffectionActivity Affection { get; set; }
         public int DisplayedPaws=>displayed;
         public int ArrivedTokens {get;private set;}
         public int ActiveTokens=>animating?grant.Amount-arrived:0;
@@ -164,7 +165,8 @@ namespace Petble.Activities
             if(canvas==null){pointer?.SetCustomCursorActive(false);return;}
             float dt=Mathf.Min(.1f,Time.unscaledDeltaTime);if(!paused)visualTime+=dt;
             hud?.Layout();
-            hud?.UpdateInteraction(!paused&&canRequestFromMenu!=null&&canRequestFromMenu(),menuDwellSeconds);
+            hud?.UpdateInteraction(!paused&&canRequestFromMenu!=null&&canRequestFromMenu(),menuDwellSeconds,
+                prepareWhileBusy:!paused&&pose!=null&&pose.Ready);
             UpdateCursor(dt);
             UpdateSleepSignals(dt);
             if(paused)return;
@@ -219,20 +221,25 @@ namespace Petble.Activities
             if(pointer==null||cursor==null){pointer?.SetCustomCursorActive(false);return;}
             var sample=pointer.ReadSample();bool valid=sample.IsFresh(Time.realtimeSinceStartupAsDouble);
             bool show=Application.isFocused;
-            bool hand=GivePaw!=null&&GivePaw.UsesHand;
-            bool cursorVisible=show&&valid&&(!hand||GivePaw.FollowsPointer);
+            bool pawHand=GivePaw!=null&&GivePaw.UsesHand;
+            bool affectionHand=Affection!=null&&Affection.UsesHand;
+            bool hand=pawHand||affectionHand;
+            bool follows= pawHand?GivePaw.FollowsPointer:affectionHand&&Affection.FollowsPointer;
+            bool cursorVisible=show&&valid&&(!hand||follows);
             cursor.gameObject.SetActive(cursorVisible);
             var pawIcon=cursor.Find("Paw");
             if(pawIcon!=null)pawIcon.gameObject.SetActive(!hand);
             Vector2 screen=valid?Vector2.Scale(sample.Position,new Vector2(Screen.width,Screen.height)):Vector2.zero;
             bool handVisible=GivePaw!=null&&GivePaw.DrawPointer(valid,screen,show);
+            handVisible|=Affection!=null&&Affection.DrawPointer(valid,screen,show);
             pointer.SetCustomCursorActive(cursorVisible||handVisible);
+            // Keep progress derived from shared selectors even while the cursor is hidden on focus loss.
+            if(cursorProgress!=null){cursorProgress.fillAmount=Mathf.Max(selector!=null?selector.Progress:0,hud!=null?hud.Progress:0);cursorProgress.enabled=cursorProgress.fillAmount>0;}
             if(!show||!valid)return;
             cursor.anchoredPosition=hand?Local(screen):Clamp(Local(screen),48);
             bool hover=(selector!=null&&selector.IsInside)||(hud!=null&&hud.IsInside);
             cursor.localScale=Vector3.Lerp(cursor.localScale,Vector3.one*(hover?1.07f:1),dt*10);
             if(cursorHalo!=null)cursorHalo.localScale=Vector3.one*(hover?1.08f:1);
-            if(cursorProgress!=null){cursorProgress.fillAmount=Mathf.Max(selector!=null?selector.Progress:0,hud!=null?hud.Progress:0);cursorProgress.enabled=cursorProgress.fillAmount>0;}
         }
         private void OnApplicationFocus(bool focused)
         {
@@ -243,6 +250,7 @@ namespace Petble.Activities
         {
             if(cursor!=null)cursor.gameObject.SetActive(false);
             GivePaw?.DrawPointer(false,Vector2.zero,false);
+            Affection?.DrawPointer(false,Vector2.zero,false);
         }
 
 

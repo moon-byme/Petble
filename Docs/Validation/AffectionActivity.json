@@ -1,0 +1,176 @@
+[
+  {
+    "passed": true,
+    "description": "Real Play Mode frames advance",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Affection assets ready; independent dwell defaults 1.75 / 2.25 seconds",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Paw cursor ring fills continuously while dwelling on heart",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Leaving heart resets dwell without request or reward",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Heart requests without click after 1.75 seconds",
+    "data": {
+      "iconSeconds": 1.7931754000019282
+    }
+  },
+  {
+    "passed": true,
+    "description": "Affection invitation replaces pending Rest without reward",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Affection thought bubble uses pictogram",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Broad halo placed by head",
+    "data": {
+      "center": [
+        930.4631,
+        514.238342
+      ],
+      "radii": [
+        90.0,
+        66.0
+      ]
+    }
+  },
+  {
+    "passed": true,
+    "description": "Halo contracts smoothly, stays visible, and keeps fixed hit area",
+    "data": {
+      "lo": 1.02001321,
+      "hi": 1.1499995,
+      "minAlpha": 0.88
+    }
+  },
+  {
+    "passed": true,
+    "description": "Leaving halo cancels progress without reward",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Input loss resets and disarms halo",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Restored input inside requires rearm",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Shared Pause routes to Affection and resets dwell",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Resume inside halo requires valid exit",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Selection starts reaction before awarding",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Halo confirms after 2.25 seconds",
+    "data": {
+      "selectionSeconds": 2.264403
+    }
+  },
+  {
+    "passed": true,
+    "description": "Pause freezes reaction and postpones reward",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "First Affection awards five tokens without overlapping body activity",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Existing tail overlay gives softer reaction",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Affection exclamation removed after first completion",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Duplicate completion receipt rejected",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Stable Idle restores original tail state and layer weight",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Seven second interval starts after visual response ends at Idle",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Pause freezes automatic interval",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Child can request Affection during automatic interval",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Cancelling pending Affection grants no reward",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Repeated Affection grants one animated paw",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Affection repeats above 25 remain uncapped with mandatory activities pending",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Reward beyond 25 still animates to indicator",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Shibi requests Affection spontaneously after stable Idle plus seven seconds",
+    "data": {
+      "automaticSeconds": 7.0057245999923907
+    }
+  },
+  {
+    "passed": true,
+    "description": "Music and Ball stay unimplemented",
+    "data": null
+  }
+]

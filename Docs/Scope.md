@@ -16,23 +16,23 @@ Não retirar a bola do catálogo obrigatório. Alimentação, banho, amiga human
 
 ## Interação e interface
 
-Ajuste solicitado em 08/12/2026: reduzir a permanência de 2,5 para 1,75 s nos ícones e de 4 para 2,75 s nos halos. Os dois parâmetros continuam independentes e configuráveis.
+Ajuste vigente solicitado em 08/12/2026: reduzir a permanência de 2,5 para 1,75 s nos ícones e de 4 para 2 s nos halos. Os dois parâmetros continuam independentes e configuráveis.
 
 Shibi pode iniciar solicitações automaticamente, e a criança pode escolher a próxima atividade disponível pelos cinco ícones do canto inferior esquerdo. Não exigir clique do mouse nem gesto específico dos dedos. A entrada do mouse é apenas simulação da posição do cursor; o futuro rastreamento motor deve poder executar o mesmo fluxo.
 
 | Parâmetro | Valor inicial proposto | Regra |
 |---|---:|---|
 | Permanência no ícone | 1,75 s | Solicita a atividade e apresenta convite/halo, sem recompensa. |
-| Permanência no halo/alvo | 2,75 s | Confirma a interação, sem clique. |
+| Permanência no halo/alvo | 2 s | Confirma a interação, sem clique. |
 | Intervalo entre solicitações automáticas | 7 s mínimo | Inicia após retorno completo a Idle, sem transições pendentes. |
 
 Os dois tempos de permanência são independentes e configuráveis. São valores técnicos iniciais para avaliação e adaptação, não prescrição clínica. Exibir progresso contínuo; sair, perder validade da entrada ou pausar reinicia a permanência e exige rearme. Evitar ativação por simples passagem do cursor. Não impor prazo de resposta nem penalizar demora.
 
-Durante o intervalo automático, a criança pode iniciar uma atividade pelos ícones se o cachorro estiver disponível. Uma solicitação pendente pode ser substituída de forma segura; não interromper uma ação corporal em execução. Reiniciar o intervalo ao término da atividade seguinte. Pausa congela a contagem. Registrar a origem da solicitação (automática ou iniciativa da criança) separadamente da origem técnica da entrada (mouse, sintética ou rastreamento).
+Durante o intervalo automático, a criança pode iniciar uma atividade pelos ícones se o cachorro estiver disponível. Enquanto houver pedido no balão (incluindo entrada e saída visual), os ícones ficam bloqueados. Pausa e cancelamento continuam disponíveis; não interromper uma ação corporal em execução. Reiniciar o intervalo ao término da atividade seguinte. Pausa congela a contagem. Registrar a origem da solicitação (automática ou iniciativa da criança) separadamente da origem técnica da entrada (mouse, sintética ou rastreamento).
 
 Preservar balões, pictogramas existentes, acabamento dos cinco ícones, exclamação nas atividades não concluídas (desaparece após primeira conclusão), indicador de nível/patinhas na parte superior e ausência de retrato/nome vertical. Não restaurar contornos extras ou marcas de confirmação. Ícones de atividades ainda não implementadas não devem conceder recompensas nem simular conclusão.
 
-Cursor padrão: patinha virtual. Durante Dar patinha: mão humana de palma aberta, manga curta e transição gradual de transparência no punho. Ocultar seta nativa quando cursor personalizado estiver ativo, restaurando-a ao perder foco ou sair.
+Cursor padrão: patinha virtual. Durante Carinho: usar uma variação da mão de Dar patinha com palma voltada para baixo, dorso visível e manga à direita; após confirmar, movimento automático suave de carinho. Durante Dar patinha: mão humana de palma aberta, manga curta e transição gradual de transparência no punho. Ocultar seta nativa quando cursor personalizado estiver ativo, restaurando-a ao perder foco ou sair.
 
 O halo de Dar patinha deve ficar mais próximo da pata (mais baixo em relação à posição observada pela usuária). A contração suave já observada por ela deve ser preservada na versão que a contém; confirmar o código e a cena correspondentes. Não deixar o halo desaparecer durante a contração; brilho perceptível sem flashes. O efeito de orientação não deve reduzir a área real de seleção; manter o alvo alinhado e o progresso de permanência distinguível.
 
@@ -48,7 +48,7 @@ O halo de Dar patinha deve ficar mais próximo da pata (mais baixo em relação 
 
 ## Critérios de aceitação para implementação futura
 
-1. Solicitar pelo ícone mantendo cursor 1,75 s sem botão; sair antes cancela. Confirmação no halo usa 2,75 s independentemente do tempo do ícone. Validar perda de entrada, pausa e rearme.
+1. Solicitar pelo ícone mantendo cursor 1,75 s sem botão; sair antes cancela. Confirmação no halo usa 2 s independentemente do tempo do ícone. Validar perda de entrada, pausa e rearme.
 2. Validar seleção manual durante os 7 s em Idle e impossibilidade de interromper sono, levantamento ou cumprimento em andamento. Medir intervalo automático desde activity_ended.
 3. Cinco primeiras conclusões concedem 5 cada e desbloqueiam nível 1 exatamente ao atingir as condições; repetição concede 1; cancelar sem sucesso não pontua; não duplicar recibos. Conferir cinco ícones visuais de recompensa. Testar também 25 ou mais pontos com atividade obrigatória pendente: barra verde cheia sem contador, nível 0, saldo interno crescente e animações preservadas; concluir a última obrigatória deve liberar o nível uma única vez.
 4. Conferir halo mais baixo e mão contextual em Play Mode, sem alterar o rig, cenário ou animações aprovadas.
@@ -63,3 +63,15 @@ Guias anteriores: [Descanso](RestActivityAndProgression.md), [Dar patinha](GiveP
 ## Incremento de interação e progressão
 
 Implementação e evidências posteriores à revisão documental acima: [ScopeInteraction.md](ScopeInteraction.md). Nenhuma nova atividade integra este incremento.
+
+## Terceira atividade — 08/12/2026
+
+Carinho e o tempo compartilhado de confirmação de 2 s são tratados em [AffectionActivity.md](AffectionActivity.md). A solicitação por ícone mantém 1,75 s. Música e Bola permanecem pendentes nesta etapa; os resultados antigos em ScopeInteraction.md mantêm seus tempos históricos.
+
+### Refinamento de Carinho — 09/12/2026
+
+A mão contextual mantém dorso orientado, dedos para baixo e manga à direita. O gesto automático após confirmação é vertical, sem exigir trajetória da criança. A reação usa bases e pontas existentes das orelhas e retorna ao Idle; rig e clipes originais preservados. [Detalhes e evidências](AffectionActivity.md).
+
+### Cena somente com o quarto — 09/12/2026
+
+A usuária autorizou retirar os outros cômodos da instância da casa na SampleScene. Preservar integralmente o quarto aprovado, câmera, Shibi, meshes e materiais compartilhados. A fonte GLB permanece reutilizável; não confundir a limpeza das instâncias da cena com recorte ou exclusão do asset fonte. [Implementação e evidências](BedroomOnlyScene.md).

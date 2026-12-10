@@ -1,0 +1,12 @@
+{
+  "nativeIdleErrorDegrees": 0.0,
+  "headMotionDegrees": 10.2172813,
+  "earRelaxationDegrees": 14.5353155,
+  "eyeGapRatio": 0.183235,
+  "pauseError": 0.0,
+  "finalHeadDegrees": 0.385629028,
+  "finalEarDegrees": 6.660862,
+  "screenLeftTilt": -0.08959044,
+  "paws": 5,
+  "passed": true
+}

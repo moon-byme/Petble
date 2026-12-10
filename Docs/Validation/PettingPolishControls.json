@@ -1,0 +1,54 @@
+[
+  {
+    "passed": true,
+    "description": "Operator can present Rest invitation",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Rest balloon locks rest icon",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Rest balloon locks affection icon",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Rest balloon locks give-paw icon",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Pause preserves locked invitation",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Held heart does not reopen cancelled invitation without a fresh exit",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Cancel before reaction credit restores Idle and tail without reward",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Authored tail motion advances during reaction",
+    "data": {
+      "moved": 5.91898441
+    }
+  },
+  {
+    "passed": true,
+    "description": "Pause freezes head and tail expression",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Head-up pose is released after smooth return to animated Idle",
+    "data": null
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "passed": true,
+    "description": "Scene rejects completion of unimplemented Music",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 0",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 1",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 2",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 3",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 4",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 5",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 6",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 7",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 8",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 9",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 10",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 11",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 12",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 13",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 14",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 15",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 16",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 17",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 18",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 19",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 20",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Valid rest receipt 21",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "26 paws with mandatory activities pending keeps level 0",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "At 25+ bar is full soft green and numeric counter hidden",
+    "data": {
+      "fillAmount": 1.0,
+      "color": [
+        0.58,
+        0.8,
+        0.65,
+        1.0
+      ],
+      "enabled": false
+    }
+  },
+  {
+    "passed": true,
+    "description": "Reward remains accepted beyond 25",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Extra paw animates and internal total grows with goal display unchanged",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "First synthetic rest +5",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "First synthetic play +5",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "First synthetic affection +5",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "First synthetic give-paw +5",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Four first completions total 20 and do not unlock",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Even all implemented, 26 with Music pending does not unlock",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Pending mandatory exclamation retained at 26",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Last mandatory first completion accepted",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Last mandatory unlocks level and accessory exactly once above threshold",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Duplicate final receipt rejected",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Post unlock reward still animates without duplicate unlock",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Reset restores numeric counter and empty original bar",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Five first completions unlock exactly at 25 in a new session",
+    "data": null
+  }
+]

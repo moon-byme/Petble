@@ -1,0 +1,12 @@
+{
+  "partial": 0.255589277,
+  "atRest": 1.0,
+  "ringAtRest": 1.0,
+  "after": 1.0,
+  "ringAfter": 1.0,
+  "ringEnabled": true,
+  "nextFill": 1.0,
+  "nextRequest": true,
+  "preservedSelectionSeconds": 2.01985,
+  "passed": false
+}

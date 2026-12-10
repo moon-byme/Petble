@@ -1,0 +1,215 @@
+[
+  {
+    "passed": true,
+    "description": "Default icon 1.75 s and halo 2.25 s independently configured",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Initial balance 0 and level 0",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Changing icon duration preserves halo duration",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Changing halo duration preserves icon duration",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Five approved activity icons retained",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Brief icon hover grants no invitation or reward",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Leaving icon cancels dwell",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Icon input loss resets and disarms",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Returning input inside icon requires exit",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Pause resets icon dwell",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Resume inside icon requires exit",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Icon requests without click after 1.75 s",
+    "data": {
+      "iconSeconds": 1.7750412000023061
+    }
+  },
+  {
+    "passed": true,
+    "description": "Icon only opens original pictogram and invitation",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Request origin separate from synthetic input source",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Halo lowered from 32 to 12 reference pixels without moving rig",
+    "data": {
+      "center": [
+        937.119446,
+        304.86792
+      ],
+      "projected": [
+        937.119446,
+        292.86792
+      ],
+      "radii": [
+        60.0,
+        40.0
+      ]
+    }
+  },
+  {
+    "passed": true,
+    "description": "Local implosion remains visible with fixed accessible area",
+    "data": {
+      "minScale": 1.58579826,
+      "maxScale": 1.8083086,
+      "minAlpha": 0.8900063
+    }
+  },
+  {
+    "passed": true,
+    "description": "Halo does not confirm at icon dwell duration",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Halo input loss resets and disarms",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Halo validity restoration inside requires exit",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Paw pause clears halo progress",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Paw resume inside requires exit",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Halo confirms after 2.25 seconds",
+    "data": {
+      "selectionSeconds": 2.255476
+    }
+  },
+  {
+    "passed": true,
+    "description": "First Give Paw conclusion grants five animated paws",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Duplicate completion receipt rejected",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Icon cannot interrupt the greeting",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Five reward tokens reached badge",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Automatic interval begins only at stable Idle",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Pause freezes automatic seven-second interval",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Manual dwell request accepted during automatic cooldown",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "First Rest conclusion grants five paws",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Icon cannot interrupt sleep",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Eight Z emissions and natural wake return to Idle",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Natural waking is not cancellation",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Automatic invitation waits seven seconds after full Idle",
+    "data": {
+      "automaticSeconds": 7.0011722000053851
+    }
+  },
+  {
+    "passed": true,
+    "description": "Automatic request origin logged independently",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Repeated activity grants and animates one paw",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Only completed activity exclamations removed",
+    "data": null
+  },
+  {
+    "passed": true,
+    "description": "Unimplemented icons cannot complete activities or grant rewards",
+    "data": null
+  }
+]

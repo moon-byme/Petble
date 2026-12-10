@@ -27,16 +27,16 @@ O primeiro nível deve conter cinco atividades obrigatórias: dar patinha, bola,
 |---|---|---|
 | Dar patinha (GivePaw) | Shibi apresenta o pictograma de cachorro oferecendo a pata à mão humana; halo próximo à pata dianteira; a criança aproxima a mão virtual e confirma por permanência; só então Shibi levanta a pata, cumprimenta e retorna a Idle. | Animator já possui GivePawEnter/Hold/Exit; validar sincronização com a janela de seleção; não exigir contato físico preciso. |
 | Bola (Fetch) | Shibi solicita a bola por pictograma; a criança seleciona o objeto destacado por permanência; feedback positivo; depois introduzir cor, tamanho e posição. | Preservar a bola e o fluxo existente de seleção por permanência, sem introduzir nova mecânica de lançamento ou busca. Integrar ao catálogo e à progressão comum. Caminhada/corrida/busca não estão implementadas; usar resposta disponível até existir animação validada. |
-| Carinho (Affection) | Pictograma de carinho; região ampla indicada junto à cabeça; cursor em forma de patinha; interação acessível de aproximação/permanência ou movimento simples, configurável. | Reaproveitar TailWag como feedback; não exigir gesto de dedos ou trajetória precisa. |
+| Carinho (Affection) | Pictograma de carinho; região ampla indicada junto à cabeça; mão contextual com palma para baixo durante Carinho; interação acessível de aproximação/permanência ou movimento simples, configurável. | Reaproveitar TailWag como feedback; não exigir gesto de dedos ou trajetória precisa. |
 | Descanso (Rest) | Shibi solicita repouso; criança confirma por alvo acessível; Shibi deita e depois retorna a Idle por tempo configurável ou nova interação. Pausa real continua disponível e não depende de completar a atividade. | RestMode 1/2 e transições já documentados; não presumir sono clínico nem penalizar interrupção. |
 | Música (Music) | Pictograma musical; elementos grandes, como notas, selecionáveis pela patinha-cursor; cada seleção produz som suave; padrões e sequências opcionais em etapas posteriores. | Criar interação sonora e alvos; volume independente, possibilidade de silenciar e evitar exigência de ritmo. |
 
 ### Core loop
 
 1. Iniciar sessão supervisionada com rastreamento ativo quando disponível; durante o desenvolvimento, utilizar mouse/debug pelo mesmo contrato de entrada.
-2. Shibi apresenta uma solicitação no balão pictográfico, ou a criança solicita uma atividade disponível permanecendo sobre seu ícone por 1,75 s. O balão é uma pista, não o alvo. Uma solicitação pendente pode ser substituída com segurança; uma atividade em execução não pode ser interrompida por outra.
-3. Destacar o alvo acessível da atividade. O cursor principal é uma patinha virtual; durante Dar patinha, usar temporariamente a mão humana de palma aberta, com manga curta e desvanecimento suave do punho. Ocultar a seta nativa enquanto o cursor personalizado estiver ativo e restaurá-la ao perder foco ou sair. Usar guias contextuais apenas quando úteis.
-4. Receber tentativa motora, validar entrada e progressão. Usar seleção por permanência (dwell) configurável: 1,75 s no ícone para solicitar e 2,75 s no halo/alvo para confirmar, como valores iniciais de desenvolvimento sujeitos a validação. Exibir progresso, reiniciar ao sair ou perder entrada válida, exigir rearme e evitar ativações duplicadas; não exigir clique, arrastar ou destreza fina.
+2. Shibi apresenta uma solicitação no balão pictográfico, ou a criança solicita uma atividade disponível permanecendo sobre seu ícone por 1,75 s. O balão é uma pista, não o alvo. Enquanto houver solicitação no balão, os ícones não iniciam nem substituem atividades. Pausa e cancelamento continuam disponíveis; uma atividade em execução não pode ser interrompida por outra.
+3. Destacar o alvo acessível da atividade. O cursor principal é uma patinha virtual; durante Carinho, usar uma variação da mão de Dar patinha com palma para baixo e manga à direita. Após confirmar, o movimento suave de carinho é automático, sem exigir gesto adicional da criança. Durante Dar patinha, usar temporariamente a mão humana de palma aberta, com manga curta e desvanecimento suave do punho. Ocultar a seta nativa enquanto o cursor personalizado estiver ativo e restaurá-la ao perder foco ou sair. Usar guias contextuais apenas quando úteis.
+4. Receber tentativa motora, validar entrada e progressão. Usar seleção por permanência (dwell) configurável: 1,75 s no ícone para solicitar e 2 s no halo/alvo para confirmar, como valores iniciais de desenvolvimento sujeitos a validação. Exibir progresso, reiniciar ao sair ou perder entrada válida, exigir rearme e evitar ativações duplicadas; não exigir clique, arrastar ou destreza fina.
 5. Oferecer assistência graduada e possibilidade de repetir, recusar, pausar ou parar. Distinguir ausência de resposta e perda de rastreamento.
 6. Confirmar uma única conclusão, oferecer feedback positivo, registrar o resultado e creditar patinhas conforme as regras do MVP.
 7. Mostrar patinhas indo ao indicador como feedback visual. Registrar sucesso motor e recompensa no momento adequado à atividade (repouso acomodado ou GivePaw.Hold, por exemplo), separadamente de activity_ended. O intervalo automático mínimo de 7 s inicia somente após retorno estável a Idle, sem transição; pausa congela a contagem. A criança pode solicitar manualmente por dwell no ícone durante esse intervalo se Shibi estiver disponível; nova atividade não pode interromper outra em execução. Após o encerramento da nova atividade, reiniciar o intervalo automático.
@@ -100,7 +100,7 @@ Research prototype only; no validated therapy or medical device claims. Obtain e
 ## Incremental plan
 
 1. Base Unity, Animator, balões, entrada comum, Descanso e Dar patinha já desenvolvidos; verificar integração e regressões.
-2. Consolidar o HUD final, seleção por permanência sem clique (1,75 s no ícone, 2,75 s no alvo), halo de Dar patinha e exceção manual ao intervalo automático.
+2. Consolidar o HUD final, seleção por permanência sem clique (1,75 s no ícone, 2 s no alvo), halo de Dar patinha e exceção manual ao intervalo automático.
 3. Preservar e reintegrar a bola existente; implementar Carinho e Música com a mesma infraestrutura até completar as cinco atividades.
 4. Atualizar progressão para +5/+1, cinco primeiras conclusões = 25, desbloqueio condicionado a todas as obrigatórias, e validar eventos e recompensas sem duplicação.
 5. Implementar configurações motoras, educativas e comunicativas independentes e assistência por regras com supervisão.
@@ -130,3 +130,11 @@ Critérios mínimos de aceitação do primeiro incremento: alvo acessível, prog
 - Recompensa pode ocorrer durante a atividade no momento visual adequado; activity_ended é separado e inicia o intervalo automático somente ao retornar a Idle estável. Solicitações pela criança podem ocorrer durante esse intervalo se o cachorro estiver disponível.
 - Não confundir requisito vigente com implementação atual. Consultar [escopo e critérios de aceitação](Docs/Scope.md); documentos de implementação e relatórios históricos registram versões anteriores.
 - Não alterar cenário, câmera, modelos ou animações aprovadas sem autorização. Commit e PR para revisão; não realizar merge automático.
+
+### Refinamento de Carinho — 09/12/2026
+
+A orientação solicitada posteriormente mantém a mão dorsal com dedos voltados para baixo e manga à direita, usando espelhamento horizontal e inclinação em vez da rotação de 180°. Após confirmar, o gesto automático é somente vertical, suave, sem exigir movimento adicional da criança. Articular bases e pontas existentes das orelhas para relaxamento discreto, restaurando o Idle e preservando rig e clipes originais. [Detalhes e evidências](Docs/AffectionActivity.md).
+
+### Cena somente com o quarto — 09/12/2026
+
+A usuária autorizou retirar os outros cômodos da instância da casa na SampleScene. Preservar integralmente o quarto aprovado, câmera, Shibi, meshes e materiais compartilhados. A fonte GLB permanece reutilizável; não confundir a limpeza das instâncias da cena com recorte ou exclusão do asset fonte. [Implementação e evidências](Docs/BedroomOnlyScene.md).

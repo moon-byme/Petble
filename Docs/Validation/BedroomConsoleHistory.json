@@ -1,0 +1,27 @@
+[
+  {
+    "seq": 28,
+    "level": "error",
+    "message": "ExecuteCommandByName: No command named 'refresh' is available. Run 'unity command' to list the commands this instance exposes."
+  },
+  {
+    "seq": 48,
+    "level": "error",
+    "message": "Releasing render texture that is set as Camera.targetTexture!"
+  },
+  {
+    "seq": 49,
+    "level": "error",
+    "message": "Releasing render texture that is set as Camera.targetTexture!"
+  },
+  {
+    "seq": 50,
+    "level": "error",
+    "message": "Releasing render texture that is set as Camera.targetTexture!"
+  },
+  {
+    "seq": 51,
+    "level": "error",
+    "message": "Releasing render texture that is set as Camera.targetTexture!"
+  }
+]
